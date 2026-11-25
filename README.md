@@ -43,3 +43,8 @@ An Executive tier above the door offer exists in Lum's figures (Lum has final sa
 3. [PLAN.md](PLAN.md), [TODO.md](TODO.md), [HANDOFF.md](HANDOFF.md).
 
 Clone with submodules: `git clone --recurse-submodules https://github.com/UnitedBeatsLLC/shiftbeat.git`
+
+## Note — no frontend in this repo
+
+The app frontend lives inside IronBeat (`ironbeat/frontend/` web, `ironbeat/apps/` phone). ShiftBeat is the service layer around it: offer, delivery, and operation. See `ironbeat/README.md`.
+
