@@ -1,0 +1,45 @@
+# ShiftBeat — Agentic Hierarchies as a Service
+
+**Owner:** United Beats LLC (Michigan Entity #900307241)
+**Repo:** `UnitedBeatsLLC/shiftbeat`
+**Version:** see [VERSION.md](VERSION.md)
+
+ShiftBeat is the United Beats LLC **service business**: we put a client business on an *agentic hierarchy* — a governed team of AI agents, scoped by role, working under human approval — and we run it live for them. Tagline offer on record: **"live in 14 days"** ops assistant for SMBs.
+
+## The hierarchy (how the pieces nest)
+
+```
+United Beats LLC (umbrella: unitedbeats/)
+└── ShiftBeat          ← THIS REPO: the service offer sold to clients
+    └── IronBeat       ← submodule: our own agentic hierarchy / whitelabel platform (the product ShiftBeat runs on)
+        └── HyperNexus ← submodule of IronBeat: the governance/control-plane engine underneath
+```
+
+- **ShiftBeat (service):** discovery, setup, staff onboarding, scoped agent roles, ongoing operation. The client buys an outcome and a working hierarchy, not software seats alone.
+- **IronBeat (platform):** model-agnostic, whitelabel agentic platform (muse.ai-class: backend, frontend, phone apps, VM/sandbox, system-prompt layer) that each client's hierarchy runs on, branded for that business. See `ironbeat/README.md`.
+- **HyperNexus (engine):** cross-device operational router, shared L2 memory, role-scoped MCP gateway on the open-core MDMAtk/TormentNexus engine. See `ironbeat/HyperNexus/README.md` after `git submodule update --init --recursive`.
+
+## Pricing on record
+
+ShiftBeat pricing was **Robert-approved 2026-11-22** (confirmed by Bobbi, muse.ai lane, 2026-11-23):
+
+| Item | Price |
+|---|---|
+| Consult | $150 |
+| Setup tiers | $500 / $950 / $1,900 |
+| Per-seat | $59 / $99 per seat/mo |
+
+An Executive tier above the door offer exists in Lum's figures (Lum has final say on his tier); a known open conflict between a "$5,000 from" multi-site setup figure and the Executive $1,500–$3,500 range is **Robert/Lum's call, unresolved** — see the umbrella business plan. IronBeat has **no separate price**: it is the platform ShiftBeat runs on. HyperNexus B2B tiers live in `unitedbeats/docs/BUSINESS.md` and remain Robert-confirm before external use.
+
+## Status
+
+- Pilot: **READY** since the RealEstateCRM anonymous-access P0 closed (2026-11-23); gated only by the first client's signature (Excel Legacy / Hank — Robert's call).
+- Sales assets (tier sheet, demo printout, print packs, binder) were authored in the muse.ai UnitedBeats thread — indexed in `unitedbeats/docs/PRESENTATIONS.md`; canonical service docs live in [docs/](docs/) here.
+
+## Start here
+
+1. [docs/SERVICE.md](docs/SERVICE.md) — what a client gets, week by week to "live in 14 days".
+2. [docs/HIERARCHY.md](docs/HIERARCHY.md) — how an agentic hierarchy is structured (roles, scopes, approval gates).
+3. [PLAN.md](PLAN.md), [TODO.md](TODO.md), [HANDOFF.md](HANDOFF.md).
+
+Clone with submodules: `git clone --recurse-submodules https://github.com/UnitedBeatsLLC/shiftbeat.git`
