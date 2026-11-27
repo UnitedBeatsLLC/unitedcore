@@ -1,7 +1,19 @@
 # ShiftBeat — TODO
 
+## Robert (or Robert/Lum) decisions — the only true blockers to revenue
+
 - [ ] Robert: confirm Executive tier vs $5,000 multi-site setup conflict (Lum final say on his tier)
 - [ ] Robert: first-client signature gate (Excel Legacy / Hank pilot)
-- [ ] Import muse.ai-thread sales PDFs (tier sheet, Demo Printout, Print Pack, Pavement Binder) into `docs/` — source is Bobbi's muse.ai Library
-- [ ] Bump `ironbeat` submodule pin whenever IronBeat releases; keep `ironbeat/HyperNexus` pin in IronBeat's repo, not here
-- [ ] Delivery checklist + Shadow Week leave-behind template (P3)
+- [ ] Robert: Mercury payout access (blocks Stripe payouts; check/ACH unaffected)
+- [ ] Robert: confirm 3-tier HyperNexus pricing before any external use (GTM guardrail)
+
+## Sales assets — import into repo (blocked on muse.ai login)
+
+- [ ] Import muse.ai-thread sales PDFs (Tier Sheet, Demo Printout, Print Pack v3, Pavement Binder v4, Print Packet) into `docs/assets/` — source is Bobbi's muse.ai Library. **Blocked 2026-11-27: muse.ai/CDP browser was logged out.** Re-login in the CDP browser, then import + record each path/date in `docs/PRESENTATIONS.md`.
+- [ ] Print the binder (see `docs/STATUS.md` → "What to print"): Pavement Binder v4 (32 pp) + Tier sheet + Shadow Week leave-behind ×5.
+
+## Repo hygiene
+
+- [ ] Bump `ironbeat` submodule pin whenever IronBeat releases; keep `ironbeat/HyperNexus` pin in IronBeat's repo, not here. (Pin is currently fresh @ 6178510 = HEAD.)
+- [ ] Delivery checklist + Shadow Week leave-behind template (P3).
+- [ ] Record each imported PDF's source thread/date + matching doc version in `docs/PRESENTATIONS.md`.

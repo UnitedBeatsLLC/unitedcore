@@ -1,5 +1,14 @@
 # Handoff — ShiftBeat
 
+## 2026-11-27 — Cross-harness consolidation + status refresh (Muse / leader lane)
+
+- Caught up across all harnesses for this repo: HyperNexus/TormentNexus L2 memory, past sessions, the umbrella `unitedbeats/` docs hub (BUSINESS/STRUCTURE/IDEAS/PRESENTATIONS + `docs/sources/`), the `UNITED_BEATS_BUSINESS_PLAN.md` working draft, and the `unitedbeats_hypernexus_gtm` 30-day plan.
+- Consolidated everything into `docs/STATUS.md` (single state-of-the-union: pilot, pricing, delivery shape, sales-asset inventory + print list, open decisions) and added this repo's first `CHANGELOG.md`. Bumped to **v1.1.0**.
+- Refreshed platform status: **IronBeat is v0.9.0** (2026-11-25, full backend + PWA + kernel wiring + 37 tests) — no longer "scaffold only". Submodule pin `ironbeat @ 6178510` is current vs `robertpelloni/ironbeat` HEAD; no pin bump needed this session.
+- Pricing/offer/delivery unchanged (Robert-approved 2026-11-22 model stands).
+- **Browser blocker:** muse.ai, gemini.google.com, and chatgpt.com were all logged out when connected via Edge CDP 9222 (confirmed no login cookies for ChatGPT/Muse on any Edge/Chrome profile; Google cookies present in Edge "Profile 2"/Chrome "Profile 3" only). So the sales PDFs in Bobbi's muse.ai Library and the Gemini/ChatGPT thread texts could NOT be downloaded this session. Next agent/user: log in to muse.ai + ChatGPT (and Gemini) in the CDP browser, then run the PDF import into `shiftbeat/docs/assets/` (see TODO).
+- Git synced to GitHub (`UnitedBeatsLLC/shiftbeat`) at v1.1.0.
+
 ## 2026-11-24 — Repo created (Muse / muse-wonder-1.0)
 
 Created at Robert's direction as the United Beats LLC service-business repo in the new hierarchy: `unitedbeats` (umbrella) → `shiftbeat` (service) → `ironbeat` (platform, submodule) → `HyperNexus` (engine, submodule of IronBeat). Each level is also a direct submodule of `unitedbeats` and of `robertpelloni/workspace` for easy reference.

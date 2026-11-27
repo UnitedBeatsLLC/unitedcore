@@ -1,0 +1,69 @@
+# ShiftBeat — Status & Consolidation v1.1.0
+
+Single source of truth for the ShiftBeat service business, consolidated 2026-11-27 from the umbrella `unitedbeats/` docs hub, the business plan working draft, the HyperNexus 30-day GTM plan, and cross-harness session memory. Read this first; the canonical long-form docs are linked inline.
+
+## What ShiftBeat sells (unchanged)
+
+ShiftBeat is United Beats LLC's **service business**: put a client business on an *agentic hierarchy* — scoped AI agents arranged like an org chart, under human approval, sharing memory across phone / office PCs / contractor lanes — and run it live for them. Offer on record: **"live in 14 days"**. Detail: [SERVICE.md](SERVICE.md), [HIERARCHY.md](HIERARCHY.md).
+
+## Pricing on record (Robert-approved 2026-11-22, Bobbi-confirmed 2026-11-23)
+
+| Item | Price |
+|---|---|
+| Consult | $150 |
+| Setup tiers | $500 / $950 / $1,900 |
+| Per-seat | $59 / $99 per seat/mo |
+
+- **IronBeat has no separate price** — it is the platform ShiftBeat runs on (not a second offer).
+- **Open pricing conflict (Robert/Lum, unresolved):** the "$5,000 from" multi-site setup figure vs the Executive tier's $1,500–$3,500 range for the same altitude. Lum has final say on his Executive tier. Nothing price-bearing is externally usable until this is settled.
+
+## Pilot status
+
+- **READY** since the RealEstateCRM anonymous-access P0 closed (2026-11-23).
+- Gated only by the **first client's signature** — Excel Legacy Realty / Hank. Robert's binary call.
+- No cash collected to date; honest baseline carries $2,100 + Dec 5 rent (see umbrella business plan).
+
+## Platform underneath (refreshed 2026-11-27)
+
+- **IronBeat** — whitelabel, model-agnostic agentic platform each hierarchy runs on. Now **v0.9.0** (2026-11-25): zero-dependency Node backend, PWA frontend, TormentNexus kernel wiring, subagents + transcripts, hybrid vector memory, scheduler/objectives, gateway auth, eager compaction — 37 tests. Submodule pin in this repo (`ironbeat @ 6178510`) is current vs `robertpelloni/ironbeat` HEAD.
+- **HyperNexus** — the governance engine (cross-device router, shared L2 memory, role-scoped MCP gateway, open-core MDMAtk/TormentNexus AGPL-3.0), nested under IronBeat.
+- **RealEstateCRM** — first vertical, v0.67.29, pilot-ready on the same gating signature.
+
+## Delivery shape ("live in 14 days")
+
+| Phase | Days | Output |
+|---|---|---|
+| Consult | Day 0 | $150: workflow audit, hierarchy map, fixed quote |
+| Setup | Days 1–7 | Tenant provisioned on IronBeat, roles/scopes, integrations |
+| Shadow Week | Days 8–12 | Agents in supervised/leave-behind mode; staff review every action |
+| Live | Days 13–14 | Gates tuned, go live, handover + training |
+
+## Sales & print assets
+
+Canonical inventory is [umbrella `docs/PRESENTATIONS.md`](../unitedbeats/docs/PRESENTATIONS.md). **The PDFs still live only in Bobbi's muse.ai Library — they are not yet files in any repo.** Text-canonical versions live in this repo's `docs/`; PDFs are renderings, not sources.
+
+### What to print (the binder)
+
+1. **Pavement Binder v4 — 32 pp.** The complete demo edition. This is the primary physical piece.
+2. **Tier sheet** (ShiftBeat tiers, approved pricing) — also folded into Print Pack v3 p.4.
+3. **Shadow Week leave-behind ×5** — one per print-map slot, matching the delivery shape above.
+4. Supporting (print only if needed at the meeting): Print Pack v3 (12 pp, incl. demo/second-meeting playbook), Print Packet revised (20 pp, office set).
+
+### Open TODO on assets
+
+Import the PDFs into `shiftbeat/docs/assets/` from Bobbi's muse.ai Library (source = the muse.ai UnitedBeats thread), then record each file path + source date here. Blocked 2026-11-27: muse.ai browser session was logged out (see TODO).
+
+## Open decisions — Robert (or Robert/Lum) only
+
+1. Executive tier vs $5,000 multi-site setup conflict (Lum final say on his tier).
+2. First-client signature gate (Excel Legacy / Hank).
+3. Mercury payout access (blocks Stripe payouts; check/ACH unaffected).
+4. Confirm 3-tier HyperNexus pricing before any external use (GTM guardrail).
+5. Launch order + authorization flags (FWBer etc.).
+6. Disposition of duplicate direct submodule pins in `robertpelloni/workspace`.
+
+## Repo hygiene
+
+- Submodule: `ironbeat` (gitlink only; init on demand with `git submodule update --init ironbeat`). Pin is current.
+- Clone: `git clone --recurse-submodules https://github.com/UnitedBeatsLLC/shiftbeat.git`.
+- Edit-at-source rule: change IronBeat in its own repo and push, then bump the pin upward (IronBeat → ShiftBeat → unitedbeats → workspace), one commit per parent.

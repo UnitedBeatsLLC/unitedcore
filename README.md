@@ -34,17 +34,18 @@ An Executive tier above the door offer exists in Lum's figures (Lum has final sa
 ## Status
 
 - Pilot: **READY** since the RealEstateCRM anonymous-access P0 closed (2026-11-23); gated only by the first client's signature (Excel Legacy / Hank — Robert's call).
-- Sales assets (tier sheet, demo printout, print packs, binder) were authored in the muse.ai UnitedBeats thread — indexed in `unitedbeats/docs/PRESENTATIONS.md`; canonical service docs live in [docs/](docs/) here.
+- Sales assets (tier sheet, demo printout, print packs, binder) were authored in the muse.ai UnitedBeats thread — indexed in `unitedbeats/docs/PRESENTATIONS.md`; canonical service docs live in [docs/](docs/) here. The print list lives in [docs/STATUS.md](docs/STATUS.md).
+- Platform: IronBeat is now **v0.9.0** (2026-11-25) — submodule pin current. See [docs/STATUS.md](docs/STATUS.md).
 
 ## Start here
 
+0. [docs/STATUS.md](docs/STATUS.md) — the consolidated "state of the union": pilot, pricing, delivery, print list, open decisions.
 1. [docs/SERVICE.md](docs/SERVICE.md) — what a client gets, week by week to "live in 14 days".
 2. [docs/HIERARCHY.md](docs/HIERARCHY.md) — how an agentic hierarchy is structured (roles, scopes, approval gates).
-3. [PLAN.md](PLAN.md), [TODO.md](TODO.md), [HANDOFF.md](HANDOFF.md).
+3. [PLAN.md](PLAN.md), [TODO.md](TODO.md), [HANDOFF.md](HANDOFF.md), [CHANGELOG.md](CHANGELOG.md).
 
 Clone with submodules: `git clone --recurse-submodules https://github.com/UnitedBeatsLLC/shiftbeat.git`
 
-## Note � no frontend in this repo
+## Note — no frontend in this repo
 
 The app frontend lives inside IronBeat (`ironbeat/frontend/` web, `ironbeat/apps/` phone). ShiftBeat is the service layer around it: offer, delivery, and operation. See `ironbeat/README.md`.
-
