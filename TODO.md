@@ -9,7 +9,7 @@
 
 ## Sales assets — import into repo (blocked on muse.ai login)
 
-- [ ] Import muse.ai-thread sales PDFs (Tier Sheet, Demo Printout, Print Pack v3, Pavement Binder v4, Print Packet) into `docs/assets/` — source is Bobbi's muse.ai Library. **Blocked 2026-11-27: muse.ai/CDP browser was logged out.** Re-login in the CDP browser, then import + record each path/date in `docs/PRESENTATIONS.md`.
+- [x] Import muse.ai-thread sales PDFs into `docs/assets/` — DONE 2026-11-30 (Muse lane via CDP blob capture from Bobbi's re-attached copies, byte-size verified: binder v5 408266, print pack v4 284209, print packet 337715, demo printout 239421). Recorded in unitedbeats `docs/PRESENTATIONS.md` as dated Nov-25 historical (pre-rename) assets. Tier Sheet has no standalone PDF (pricing-model §8) — not imported, not a phantom.
 - [ ] Print the binder (see `docs/STATUS.md` → "What to print"): Pavement Binder v4 (32 pp) + Tier sheet + Shadow Week leave-behind ×5.
 
 ## Dashboard / platform (from ROADMAP.md)
