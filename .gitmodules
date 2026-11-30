@@ -1,3 +1,6 @@
 [submodule "ironbeat"]
 	path = ironbeat
 	url = https://github.com/robertpelloni/ironbeat.git
+[submodule "aicrm"]
+	path = aicrm
+	url = https://github.com/RealEstateCRMLLC/aicrm.git

@@ -1,5 +1,9 @@
 # Handoff — ShiftBeat
 
+## 2026-11-30 (later) — aicrm submodule + owner-console integration (v1.3.0)
+
+- Added `aicrm` submodule (RealEstateCRMLLC/aicrm @ 517b984, v0.13.1 — same pin as RealEstateCRM) and integrated it as the business-owner CRM console per `docs/AICRM-INTEGRATION.md`: dashboard CRM Pipeline view (`/api/pipelines/board`, login-gated by aicrm), scoped `aicrm.*` MCP tools in `hierarchy/example-business.json`, Agent/Team/Brokerage ↔ role-agent/coordinator/owner mapping, shared HyperNexus kernel :7778. aicrm itself was not modified; its local run/tests were not executed here (fresh clone, deps not installed).
+
 ## 2026-11-30 — Owner dashboard + hierarchy config + IronBeat coordination (Muse / muse-wonder-1.0)
 
 - Shipped v1.2.0: owner dashboard in `dashboard/` (IronBeat-API client, demo fallback, hierarchy editor/export, privacy: approvals+aggregates only), hierarchy contract in `hierarchy/` + `docs/HIERARCHY-CONFIG.md`, hierarchy-aware onboarding in `onboarding/hierarchy-onboarding.md`, parity matrix in `docs/IRONBEAT-PARITY.md` (IronBeat v0.10.0 inspected in the sibling checkout).
