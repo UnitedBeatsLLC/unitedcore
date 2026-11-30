@@ -1,6 +1,6 @@
 # IronBeat ↔ muse.ai / Muse App — Feature Parity & Stack Choices
 
-Goal: IronBeat (agentic platform, in its own repo) is capable of everything muse.ai and the Muse app are capable of, model-agnostic and whitelabel. UnitedCore owns the service side (offer, hierarchy config, onboarding, owner dashboard); IronBeat owns the platform; HyperNexus is the governance engine. Status below is IronBeat **v0.21.0 as inspected 2026-11-30** (submodule pin `ece331a` in this repo; v0.19 SSO, v0.20 Postgres/pgvector live, v0.21 Cloud Hypervisor sandbox driver — boot gated only on WSL kvm-group permission, 49 tests) — not aspirational.
+Goal: IronBeat (agentic platform, in its own repo) is capable of everything muse.ai and the Muse app are capable of, model-agnostic and whitelabel. UnitedCore owns the service side (offer, hierarchy config, onboarding, owner dashboard); IronBeat owns the platform; HyperNexus is the governance engine. Status below is IronBeat **v0.22.0 as inspected 2026-11-30** (submodule pin `cf0bcd9` in this repo; v0.20 Postgres/pgvector live, v0.22 real Cloud Hypervisor guest boot verified in WSL2, 49 tests) — not aspirational.
 
 ## Parity matrix
 
@@ -30,4 +30,4 @@ Goal: IronBeat (agentic platform, in its own repo) is capable of everything muse
 
 ## Open gaps (honest)
 
-Full-VM hypervisor driver (needs a Linux/KVM host), multi-model council reconciliation UI, hosting decision — IronBeat-repo items, Robert/hosting-gated; tracked in `../ironbeat/TODO.md`, not duplicated here. (Web Push closed v0.11.0; Postgres/pgvector memory closed v0.20.0 — Postgres 18 was on this host all along, dev cluster on :55433.)
+Guest agent for in-guest exec, per-user persistent VM disks, multi-model council reconciliation UI, hosting decision — IronBeat-repo items, Robert/hosting-gated; tracked in `../ironbeat/TODO.md`, not duplicated here. (Closed along the way: Web Push v0.11.0, Postgres/pgvector v0.20.0, real Cloud Hypervisor guest boot v0.22.0.)
