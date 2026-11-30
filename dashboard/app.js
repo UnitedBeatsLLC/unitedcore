@@ -44,7 +44,11 @@ $("aicrmLoad").onclick=async()=>{const b=$("aicrmBase").value.replace(/\/$/,"");
   $("crmBoard").innerHTML=`<pre>${JSON.stringify(j,null,1).slice(0,3000)}</pre>`;}
  catch(e){$("crmBoard").innerHTML=`aicrm not reachable or login required (${e.message}). Start it: <code>npm --prefix aicrm install &amp;&amp; npm --prefix aicrm run dev</code> (port 3007, login via aicrm), then retry. Pipeline data is login-gated in aicrm by design.`;}};
 $("addRole").onsubmit=e=>{e.preventDefault();H.layers.push({id:$("roleName").value.toLowerCase().replace(/[^a-z0-9]+/g,"-"),kind:$("roleKind").value,name:$("roleName").value,coordinatorId:"coordinator",tools:$("roleTools").value.split(",").map(s=>s.trim()).filter(Boolean),approver:$("roleApprover").value,approvalRequiredFor:["send","delete"]});save();};
-$("exportBtn").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(H,null,2)],{type:"application/json"}));a.download=H.tenantId+"-hierarchy.json";a.click();};
+$("exportBtn").onclick=()=>{// Mirror of scripts/validate-hierarchy.mjs: never export a config IronBeat provisioning would reject.
+ const bad=H.layers.filter(l=>l.kind!=="owner"&&(!l.approver||/^\{\{/.test(l.approver)||!(l.tools||[]).length)).map(l=>l.id);
+ const noExp=H.layers.filter(l=>l.kind==="contractor-lane"&&!l.expires).map(l=>l.id);
+ if(bad.length||noExp.length){alert("Fix before export — unnamed/placeholder approver or empty tools: "+bad.join(", ")+(noExp.length?"; contractor lane without expiry: "+noExp.join(", "):""));return;}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(H,null,2)],{type:"application/json"}));a.download=H.tenantId+"-hierarchy.json";a.click();};
 $("resetBtn").onclick=()=>{H=structuredClone(FALLBACK);save();};
 fetch("../hierarchy/example-business.json").then(r=>r.ok?r.json():null).then(j=>{if(j&&!localStorage.getItem("unitedcore-hierarchy")){H=j;save();}}).catch(()=>{});
 render();

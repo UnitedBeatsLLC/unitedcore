@@ -1,5 +1,10 @@
 # Handoff — ShiftBeat
 
+## 2026-11-30 (autopilot run 3) — Hierarchy validator (v1.6.0)
+
+- Added `scripts/validate-hierarchy.mjs` (pre-provisioning contract enforcement; exit 1 on any violation) and mirrored its core checks in the dashboard Export button. Verified: bundled template fails with exactly the 6 placeholder-approver errors, a name-filled copy passes (`7 layers, 4 flow rules`), JS syntax OK. This is the client half of R3; IronBeat's server-side endpoint is still theirs.
+- Second cron job scheduled this run: `a00a5c56` every 30 min (in addition to hourly `f2f9d101`). Still no IronBeat reply; CDP tabs still none.
+
 ## 2026-11-30 (autopilot run 2) — Actionable approvals, parity refresh (v1.5.0)
 
 - Dashboard approval queue now has Approve/Deny buttons wired to IronBeat `POST /api/approvals/{id}/decide` (`by: owner-dashboard`; tool-loop checkpoints resume on decision, per IronBeat). Live-verified: approvals list OK, fake-id decide correctly returns 404 `approval not found`. A real pending-approval decision was not exercised (queue was empty).

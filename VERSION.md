@@ -1,5 +1,7 @@
 # Version
 
+**1.6.0** — 2026-11-30. Hierarchy validation: `scripts/validate-hierarchy.mjs` enforces the provisioning contract (named non-placeholder approvers, non-empty tool allowlists, contractor-lane expiry, valid parents, employee-shown flow rules) and the dashboard Export button applies the same guard. Template fails only on its placeholders, as designed; a filled config passes.
+
 **1.5.0** — 2026-11-30. Dashboard approval queue is now actionable (Approve/Deny → IronBeat `POST /api/approvals/{id}/decide`, verified live; fake id correctly 404s). Parity refreshed to IronBeat v0.12.0 (Web Push closed). aicrm tests verified green at the pinned commit (50/50, sibling clone with deps installed).
 
 **1.4.0** — 2026-11-30. Owner dashboard consolidated onto one page (value-ordered sections, anchor nav, tooltips, aicrm CRM view, system/privacy section); added ROADMAP/VISION/MEMORY/DEPLOY/IDEAS governance docs. No pricing/offer change.
