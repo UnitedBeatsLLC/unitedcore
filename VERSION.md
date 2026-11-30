@@ -1,5 +1,7 @@
 # Version
 
+**1.12.2** — 2026-11-30. IronBeat pin bumped to v0.24.0 (`e1c3333`, 50/50): in-guest exec live — the sandbox now runs real shell commands inside the VM, completing the muse.ai-class VM story on this host.
+
 **1.12.1** — 2026-11-30. IronBeat pin bumped to v0.23.1 (`97067f5`, 49/49; persistent VM disks). Dashboard System section now shows the memory backend (`/api/memory/backend`, live-verified).
 
 **1.12.0** — 2026-11-30. IronBeat pin bumped to v0.22.0 (`cf0bcd9`, 49/49): real Cloud Hypervisor guest boot verified in WSL2 after the KVM gate was cleared. Platform parity is now effectively complete except guest-agent/persistent-disk depth, council UI, and hosting.
