@@ -1,5 +1,10 @@
 # Handoff — ShiftBeat
 
+## 2026-11-30 (autopilot run 6) — IronBeat v0.18 pin; aicrm install blocked (v1.9.0)
+
+- IronBeat v0.18.0 (Spaces; bus DONE `bm-mx367win`): pin bumped to `21398af`, tests verified in-submodule **46/46**.
+- aicrm `npm install` inside the UnitedCore submodule failed on network policy: `request to https://registry.npmjs.org/picomatch failed … tlsv1 alert protocol version`. Per policy this was not worked around via mirrors/proxies. To run aicrm locally on this machine today, use the sibling RealEstateCRM clone (same pin `517b984`, deps installed, tests 50/50) or run `npm install` inside `aicrm/` from a network that allows registry.npmjs.org. Note: `npm --prefix <relative>` mis-resolves here — run npm from inside the directory.
+
 ## 2026-11-30 (autopilot run 5) — IronBeat answered; provisioning integrated (v1.8.0)
 
 - **IronBeat replied** (bus `bm-mx34hoor`, appended to `coordination/IRONBEAT-COORDINATION.md`): v0.15.0 accepts all 4 asks — `POST /api/tenants/provision` validates hierarchy (placeholder approvers/contractor expiry/dup ids/dangling parents rejected), registers `{tenantId}-{layerId}` Ed25519 identities (keys once), privacy contract kept, R4 queue confirmed. It also caught up on the DeepSeek council convo itself. Dashboard now has a **Provision in IronBeat** button; pin bumped to `2958a54`, IronBeat tests 43/43 in-submodule.
