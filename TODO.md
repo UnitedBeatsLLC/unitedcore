@@ -14,7 +14,7 @@
 
 ## Dashboard / platform (from ROADMAP.md)
 
-- [ ] **User (WSL):** `sudo usermod -aG kvm $USER` in WSL, then `wsl --shutdown` — unblocks the IronBeat Cloud Hypervisor guest-boot test (v0.21.0); the last platform gap
+- [ ] **User (WSL):** `sudo usermod -aG kvm $USER` in WSL, then `wsl --shutdown` — unblocks the IronBeat Cloud Hypervisor guest-boot test (v0.21.0); the last platform gap. *Verified 2026-11-30 from here: `/dev/kvm` is `root:kvm` mode 660 and user `hyper` is in sudo/docker but **not** in `kvm`, so the command above is exactly what's needed (password is the user's to enter).*
 
 - [x] R2: IronBeat gateway SSO ready (v0.16 HS256 + v0.19 RS256/JWKS, any OIDC IdP); remaining step is picking an IdP/kernel JWKS URL at deployment — no code blocked
 - [x] R3: IronBeat `POST /api/tenants/provision` (v0.15.0) validates + provisions hierarchy; dashboard has Provision button + local validator
