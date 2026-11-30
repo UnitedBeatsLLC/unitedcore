@@ -14,6 +14,8 @@
 
 ## Dashboard / platform (from ROADMAP.md)
 
+- [ ] **User (WSL):** `sudo usermod -aG kvm $USER` in WSL, then `wsl --shutdown` — unblocks the IronBeat Cloud Hypervisor guest-boot test (v0.21.0); the last platform gap
+
 - [x] R2: IronBeat gateway SSO ready (v0.16 HS256 + v0.19 RS256/JWKS, any OIDC IdP); remaining step is picking an IdP/kernel JWKS URL at deployment — no code blocked
 - [x] R3: IronBeat `POST /api/tenants/provision` (v0.15.0) validates + provisions hierarchy; dashboard has Provision button + local validator
 - [x] R4: unified approval queue served by IronBeat `/api/approvals` + decide (dashboard consumes same queue; aicrm tasks mirror it)

@@ -1,6 +1,6 @@
 # IronBeat ↔ muse.ai / Muse App — Feature Parity & Stack Choices
 
-Goal: IronBeat (agentic platform, in its own repo) is capable of everything muse.ai and the Muse app are capable of, model-agnostic and whitelabel. UnitedCore owns the service side (offer, hierarchy config, onboarding, owner dashboard); IronBeat owns the platform; HyperNexus is the governance engine. Status below is IronBeat **v0.20.0 as inspected 2026-11-30** (submodule pin `4de1b30` in this repo; v0.15 hierarchy provisioning, v0.18 Spaces, v0.19 RS256/JWKS SSO, v0.20 Postgres/pgvector memory live on this host, 48 tests) — not aspirational.
+Goal: IronBeat (agentic platform, in its own repo) is capable of everything muse.ai and the Muse app are capable of, model-agnostic and whitelabel. UnitedCore owns the service side (offer, hierarchy config, onboarding, owner dashboard); IronBeat owns the platform; HyperNexus is the governance engine. Status below is IronBeat **v0.21.0 as inspected 2026-11-30** (submodule pin `ece331a` in this repo; v0.19 SSO, v0.20 Postgres/pgvector live, v0.21 Cloud Hypervisor sandbox driver — boot gated only on WSL kvm-group permission, 49 tests) — not aspirational.
 
 ## Parity matrix
 

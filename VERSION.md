@@ -1,5 +1,7 @@
 # Version
 
+**1.11.0** — 2026-11-30. IronBeat pin bumped to v0.21.0 (`ece331a`, 49/49; Cloud Hypervisor driver, boot gated only on WSL kvm-group permission — a user-side WSL command, noted in TODO). Dashboard audit trail is now its own readable section.
+
 **1.10.0** — 2026-11-30. IronBeat pin bumped to v0.20.0 (`4de1b30`, 48/48; Postgres/pgvector memory live). Dashboard onboarding phases are now checkable progress (persisted per-browser, drives the exported hierarchy phase; signed acceptance test remains authoritative).
 
 **1.9.1** — 2026-11-30. Dashboard System section now lists published Spaces (IronBeat `/api/spaces`, live-verified publish → list round-trip; test space was local-only and not retained).
