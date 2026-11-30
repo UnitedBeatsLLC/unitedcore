@@ -1,5 +1,11 @@
 # Changelog — shiftbeat
 
+## 1.1.1 — 2026-11-27 (pilot contract + onboarding runbook)
+
+- Added `agreements/pilot-msa.md` — a template Master Service Agreement for the first pilot (scope, 14-day delivery, fees with rail caveats, term/termination, data/isolation, IP, human-in-the-loop, liability cap, signatures). **Robert must review before external use.**
+- Added `onboarding/pilot-onboarding-runbook.md` — the repeatable "live in 14 days" execution playbook (pre-kickoff → consult → setup → Shadow Week → go-live, with exit checks, an acceptance-test template, and rollback/offboarding).
+- No pricing, offer, or delivery-shape changes.
+
 ## 1.1.0 — 2026-11-27 (documentation consolidation + status refresh)
 
 - Consolidated every ShiftBeat source of truth into one coherent set after a cross-harness review (HyperNexus/TormentNexus L2 memory, past sessions, and the umbrella `unitedbeats/` docs hub).

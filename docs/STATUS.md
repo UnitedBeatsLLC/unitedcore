@@ -38,6 +38,8 @@ ShiftBeat is United Beats LLC's **service business**: put a client business on a
 | Shadow Week | Days 8–12 | Agents in supervised/leave-behind mode; staff review every action |
 | Live | Days 13–14 | Gates tuned, go live, handover + training |
 
+Execution playbook: [onboarding/pilot-onboarding-runbook.md](onboarding/pilot-onboarding-runbook.md) (signature → go-live, checklists, acceptance test, rollback/offboarding). Contract template: [agreements/pilot-msa.md](agreements/pilot-msa.md) — Robert-review before external use.
+
 ## Sales & print assets
 
 Canonical inventory is [umbrella `docs/PRESENTATIONS.md`](../unitedbeats/docs/PRESENTATIONS.md). **The PDFs still live only in Bobbi's muse.ai Library — they are not yet files in any repo.** Text-canonical versions live in this repo's `docs/`; PDFs are renderings, not sources.

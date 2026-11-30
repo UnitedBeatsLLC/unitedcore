@@ -1,5 +1,10 @@
 # Handoff — ShiftBeat
 
+## 2026-11-27 (later) — Pilot contract + onboarding runbook (pi / deepseek-v4-pro)
+
+- Added the two missing delivery docs the cross-model council flagged: `agreements/pilot-msa.md` (pilot MSA template — **Robert review before external use**) and `onboarding/pilot-onboarding-runbook.md` (the "live in 14 days" execution playbook with acceptance test + rollback/offboarding).
+- Bumped to **v1.1.1**; linked both from `docs/STATUS.md` and `TODO.md`. No pricing/offer change.
+
 ## 2026-11-27 — Cross-harness consolidation + status refresh (Muse / leader lane)
 
 - Caught up across all harnesses for this repo: HyperNexus/TormentNexus L2 memory, past sessions, the umbrella `unitedbeats/` docs hub (BUSINESS/STRUCTURE/IDEAS/PRESENTATIONS + `docs/sources/`), the `UNITED_BEATS_BUSINESS_PLAN.md` working draft, and the `unitedbeats_hypernexus_gtm` 30-day plan.
