@@ -1,5 +1,11 @@
 # Handoff — ShiftBeat
 
+## 2026-11-30 (autopilot) — Dashboard consolidation + governance docs (v1.4.0)
+
+- Cron job `f2f9d101` (hourly, permanent) now runs the continuous-execution directive for this repo. Dashboard consolidated to **one page**: Decide → Hierarchy → CRM Pipeline (aicrm) → Onboarding → Agents → System & privacy, sticky anchor nav, `?` tooltips on major controls (title text). Verified: all JS-referenced element ids present, JS syntax OK, IronBeat APIs OK below-normal, IronBeat test run completed (0 skipped/cancelled in tail).
+- Added `ROADMAP.md`, `VISION.md`, `MEMORY.md`, `DEPLOY.md`, `IDEAS.md`; TODO gained the R2–R4 + tray/aicrm-test items. System tray answer: it is a **HyperNexus** component (`tormentnexus-tray.exe`, `go/internal/systray` with full-shutdown path), not UnitedCore — live menu verification belongs to a HyperNexus lane (TODO).
+- CDP 9222 is up (Edge 158) but had **no muse.ai/Gemini/ChatGPT tabs open**, so coordination went over the kernel bus as usual: v1.4.0 message `bm-mx31024x-0c2c45` to `muse-wonder-ironbeat`, identifying as [muse-wonder-1.0 in Muse Code in unitedcore on laptop]. Note: a leader-lane Protocol commit had already tracked the earlier v1.2/v1.3 files before this commit.
+
 ## 2026-11-30 (later) — aicrm submodule + owner-console integration (v1.3.0)
 
 - Added `aicrm` submodule (RealEstateCRMLLC/aicrm @ 517b984, v0.13.1 — same pin as RealEstateCRM) and integrated it as the business-owner CRM console per `docs/AICRM-INTEGRATION.md`: dashboard CRM Pipeline view (`/api/pipelines/board`, login-gated by aicrm), scoped `aicrm.*` MCP tools in `hierarchy/example-business.json`, Agent/Team/Brokerage ↔ role-agent/coordinator/owner mapping, shared HyperNexus kernel :7778. aicrm itself was not modified; its local run/tests were not executed here (fresh clone, deps not installed).
