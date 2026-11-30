@@ -1,0 +1,47 @@
+const FALLBACK={tenantId:"example-business",businessName:"Example Business (template)",layers:[
+{id:"owner",kind:"owner",name:"Business Owner",human:"{{OWNER}}",approvalRequiredFor:["send","purchase","delete","publish"]},
+{id:"coordinator",kind:"coordinator",name:"Coordinator",coordinatorId:"owner",tools:["tasks","approvals","reporting"],approver:"{{OWNER}}"},
+{id:"intake",kind:"role-agent",name:"Intake Agent",coordinatorId:"coordinator",tools:["crm.read","calendar.read"],approver:"{{MANAGER}}",approvalRequiredFor:["send","delete"]},
+{id:"followup",kind:"role-agent",name:"Follow-up Agent",coordinatorId:"coordinator",tools:["crm.read","messaging.draft"],approver:"{{MANAGER}}",approvalRequiredFor:["send"]},
+{id:"contractor-example",kind:"contractor-lane",name:"Contractor Lane",coordinatorId:"coordinator",tools:["tasks.assigned"],approver:"{{MANAGER}}",expires:"2027-01-31"}],
+flowRules:[{topic:"private-chats",visibility:"employee-only",shownToEmployees:true},{topic:"approvals",visibility:"owner-visible",shownToEmployees:true},{topic:"usage-totals",visibility:"owner-aggregate",shownToEmployees:true}],onboarding:{phase:"consult"}};
+let H=JSON.parse(localStorage.getItem("unitedcore-hierarchy")||"null")||structuredClone(FALLBACK);
+const $=id=>document.getElementById(id);
+async function api(path){const b=$("apiBase").value.replace(/\/$/,"");const h={};const t=$("apiToken").value;if(t)h.Authorization="Bearer "+t;
+ const r=await fetch(b+path,{headers:h});if(!r.ok)throw new Error(r.status);return r.json();}
+function save(){localStorage.setItem("unitedcore-hierarchy",JSON.stringify(H));render();}
+function depth(l){let d=0,c=l;while(c&&c.coordinatorId){d++;c=H.layers.find(x=>x.id===c.coordinatorId);}return d;}
+function render(){
+ $("bizName").textContent=H.businessName+" — Owner Dashboard";
+ $("tree").innerHTML=H.layers.map((l,i)=>`<div class="layer" style="--d:${depth(l)}"><b>${l.name}</b> <small>${l.kind}${l.expires?" · expires "+l.expires:""}</small><br>
+ <small>tools: ${(l.tools||[]).join(", ")||"—"} · memory: ${l.memoryScope||"—"} · approvals: ${(l.approvalRequiredFor||[]).join(", ")||"—"}</small><br>
+ <label>Approver <input data-i="${i}" data-k="approver" value="${l.approver||l.human||""}"></label>
+ <label>Tools <input data-i="${i}" data-k="tools" value="${(l.tools||[]).join(", ")}"></label>
+ ${l.kind!=="owner"?`<button data-del="${i}">Remove</button>`:""}</div>`).join("");
+ document.querySelectorAll("[data-i]").forEach(e=>e.onchange=()=>{const l=H.layers[+e.dataset.i];l[e.dataset.k]=e.dataset.k==="tools"?e.value.split(",").map(s=>s.trim()).filter(Boolean):e.value;save();});
+ document.querySelectorAll("[data-del]").forEach(e=>e.onclick=()=>{H.layers.splice(+e.dataset.del,1);save();});
+ $("cards").innerHTML=[["Layers",H.layers.length],["Role agents",H.layers.filter(l=>l.kind==="role-agent").length],["Contractor lanes",H.layers.filter(l=>l.kind==="contractor-lane").length],["Onboarding phase",H.onboarding?.phase||"consult"]].map(([k,v])=>`<div class="card"><small>${k}</small><h3>${v}</h3></div>`).join("");
+ const steps=[["Day 0 Consult","Map org chart → hierarchy layers, named approvers, acceptance test"],["Days 1–7 Setup","Provision IronBeat tenant per layer: scoped MCP tools, memory scope, prompt overlays"],["Days 8–12 Shadow Week","Every external action approved; tune gates per role daily"],["Days 13–14 Live","Narrow gates to irreversible actions; owner acceptance sign-off"]];
+ $("onboardingSteps").innerHTML=steps.map(([t,d],i)=>`<div class="card"><b>${i+1}. ${t}</b><p>${d}</p></div>`).join("");
+ $("flowRules").innerHTML=(H.flowRules||[]).map(r=>`<div class="layer" style="--d:0"><b>${r.topic}</b> → ${r.visibility} <small>shown to employees: ${r.shownToEmployees}</small></div>`).join("");
+}
+async function connect(){
+ try{const [a,t,m,ag,fr]=await Promise.all([api("/api/approvals"),api("/api/tenant"),api("/api/meter"),api("/api/agents"),api("/api/flow-rules")]);
+  $("connStatus").textContent="live: IronBeat";$("connStatus").className="badge ok";
+  $("approvals").innerHTML=(a||[]).map(x=>`<div class="layer" style="--d:0">${JSON.stringify(x)}</div>`).join("")||"No pending approvals";
+  $("meter").textContent=JSON.stringify(m,null,1).slice(0,2000);
+  $("agents").innerHTML=(ag.agents||ag||[]).map(x=>`<div class="layer" style="--d:0"><b>${x.id}</b> ${x.role||""} · ${x.platform||""}/${x.machine||""} · stale: ${!!x.stale}</div>`).join("")||"—";
+  if(fr.rules||fr.flowRules)H.flowRules=fr.rules||fr.flowRules; if(t.name)H.businessName=t.name; save();
+ }catch(e){$("connStatus").textContent="demo data ("+e.message+")";$("approvals").textContent="Connect IronBeat (npm --prefix ../ironbeat/backend start) to see the live approval queue.";$("agents").textContent="Offline: register agents via POST /api/agents/register when IronBeat is running.";}
+}
+$("connectBtn").onclick=connect;
+$("aicrmBase").onchange=()=>{$("aicrmOpen").href=$("aicrmBase").value;};
+$("aicrmLoad").onclick=async()=>{const b=$("aicrmBase").value.replace(/\/$/,"");$("aicrmOpen").href=b;
+ try{const r=await fetch(b+"/api/pipelines/board");if(!r.ok)throw new Error(r.status);const j=await r.json();
+  $("crmBoard").innerHTML=`<pre>${JSON.stringify(j,null,1).slice(0,3000)}</pre>`;}
+ catch(e){$("crmBoard").innerHTML=`aicrm not reachable or login required (${e.message}). Start it: <code>npm --prefix aicrm install &amp;&amp; npm --prefix aicrm run dev</code> (port 3007, login via aicrm), then retry. Pipeline data is login-gated in aicrm by design.`;}};
+$("addRole").onsubmit=e=>{e.preventDefault();H.layers.push({id:$("roleName").value.toLowerCase().replace(/[^a-z0-9]+/g,"-"),kind:$("roleKind").value,name:$("roleName").value,coordinatorId:"coordinator",tools:$("roleTools").value.split(",").map(s=>s.trim()).filter(Boolean),approver:$("roleApprover").value,approvalRequiredFor:["send","delete"]});save();};
+$("exportBtn").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(H,null,2)],{type:"application/json"}));a.download=H.tenantId+"-hierarchy.json";a.click();};
+$("resetBtn").onclick=()=>{H=structuredClone(FALLBACK);save();};
+fetch("../hierarchy/example-business.json").then(r=>r.ok?r.json():null).then(j=>{if(j&&!localStorage.getItem("unitedcore-hierarchy")){H=j;save();}}).catch(()=>{});
+render();

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UnitedCore Hierarchy Config",
+  "description": "Machine-readable agentic hierarchy for one client business. Consumed by the UnitedCore owner dashboard (editor/export) and IronBeat tenant provisioning (roles, scopes, approval gates, flow rules). Employee-private default: owner surfaces get approvals + aggregates, never private chat content.",
+  "type": "object",
+  "required": ["tenantId", "businessName", "layers"],
+  "properties": {
+    "tenantId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "businessName": { "type": "string" },
+    "brand": { "type": "object", "properties": { "logoUrl": {"type":"string"}, "color": {"type":"string"}, "domain": {"type":"string"} } },
+    "layers": {
+      "type": "array", "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["owner", "coordinator", "role-agent", "contractor-lane"] },
+          "name": { "type": "string" },
+          "human": { "type": "string", "description": "Named human holding this seat (owner/coordinator layers)" },
+          "coordinatorId": { "type": "string", "description": "Parent layer id; coordinators observe descendants only" },
+          "tools": { "type": "array", "items": { "type": "string" }, "description": "Role-scoped MCP tool names only" },
+          "memoryScope": { "enum": ["tenant", "role", "session", "none"] },
+          "approver": { "type": "string", "description": "Named human approver for send/purchase/delete actions" },
+          "approvalRequiredFor": { "type": "array", "items": { "enum": ["send", "purchase", "delete", "publish"] } },
+          "expires": { "type": "string", "description": "Contractor lanes only: ISO date the narrow scope expires" }
+        }
+      }
+    },
+    "flowRules": {
+      "type": "array",
+      "items": { "type": "object", "required": ["topic", "visibility"],
+        "properties": { "topic": {"type":"string"}, "visibility": {"enum":["employee-only","owner-visible","tenant-visible","owner-aggregate"]}, "shownToEmployees": {"type":"boolean"} } }
+    },
+    "onboarding": { "type": "object", "properties": { "phase": {"enum":["consult","setup","shadow","live"]}, "acceptanceTest": {"type":"string"} } }
+  }
+}

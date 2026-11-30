@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UnitedCore — Business Owner Dashboard</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div><h1 id="bizName">Business Owner Dashboard</h1><p class="sub">UnitedCore (service) · runs on IronBeat · CRM console aicrm · governed by HyperNexus</p></div>
+<span id="connStatus" class="badge demo">demo data</span></header>
+<nav class="anchors"><a href="#s-decide">Decide</a><a href="#s-hierarchy">Hierarchy</a><a href="#s-crm">CRM Pipeline</a><a href="#s-onboarding">Onboarding</a><a href="#s-agents">Agents</a><a href="#s-system">System &amp; privacy</a></nav>
+<main>
+<!-- Highest value first: what the owner must decide, then what the business is doing. -->
+<section id="s-decide"><h2>1 · Decide <span class="tip" title="Highest-value owner work: approve or deny irreversible agent actions (send/purchase/delete). Nothing external happens without a named human's yes.">?</span></h2>
+<div id="cards" class="cards"></div><h3>Approval queue <span class="tip" title="Live from IronBeat GET /api/approvals when connected. Demo mode shows where live items will appear.">?</span></h3><div id="approvals">—</div></section>
+
+<section id="s-hierarchy"><h2>2 · Configure hierarchy <span class="tip" title="Owner → Coordinator → Role agents → Contractor lanes. Coordinators observe descendants only. Edit approver/tools, add a layer, export JSON for IronBeat provisioning. Saved in your browser.">?</span></h2><div id="tree"></div>
+<form id="addRole"><input id="roleName" placeholder="New layer name" required title="Display name, e.g. Dispatch Agent"><select id="roleKind" title="role-agent = scoped AI worker; contractor-lane = narrow expiring external access; coordinator = routes work, observes descendants"><option>role-agent</option><option>contractor-lane</option><option>coordinator</option></select><input id="roleTools" placeholder="tools, comma separated" title="Least-privilege MCP tool allowlist, e.g. aicrm.list_contacts, calendar.read"><input id="roleApprover" placeholder="approver (named human)" title="The one named human who approves this layer's send/purchase/delete actions"><button>Add layer</button></form>
+<button id="exportBtn" title="Download the hierarchy JSON consumed by IronBeat tenant provisioning">Export hierarchy JSON</button> <button id="resetBtn" title="Restore the bundled example-business template">Reset to template</button></section>
+
+<section id="s-crm"><h2>3 · CRM Pipeline (aicrm) <span class="tip" title="aicrm (submodule, Next.js :3007) is the owner CRM console: pipeline, contacts, tasks, vault. Its MCP tools are scoped per hierarchy layer; pipeline data is login-gated in aicrm by design.">?</span></h2>
+<p><a id="aicrmOpen" href="http://localhost:3007" target="_blank" rel="noopener"><button>Open aicrm</button></a> <button id="aicrmLoad" title="Fetch GET /api/pipelines/board from the aicrm URL in System">Load pipeline</button></p><div id="crmBoard">—</div>
+<h3>aicrm MCP tools available for hierarchy scoping</h3><pre id="crmTools">list_contacts · get_contact · create_contact · update_lead_stage · list_properties · create_task · list_tasks · summarize_brokerage · search_contacts · log_activity</pre></section>
+
+<section id="s-onboarding"><h2>4 · Onboarding — live in 14 days <span class="tip" title="Hierarchy-aware: provision owner first, then coordinator, then each role, contractors last. Full runbook: onboarding/hierarchy-onboarding.md">?</span></h2><div id="onboardingSteps" class="cards"></div></section>
+
+<section id="s-agents"><h2>5 · Agents &amp; secure messages <span class="tip" title="Ed25519-signed envelopes via IronBeat /api/agents, /api/channels, /api/messages. HyperNexus session-bus is a bridged transport, not the trust layer. Direct messages are never third-party observable; coordinators observe descendants only.">?</span></h2><div id="agents">—</div></section>
+
+<section id="s-system"><h2>6 · System &amp; privacy <span class="tip" title="Privacy invariant on every surface: owner sees approvals + aggregates + pipeline, never employee private-chat content. Flow-rule changes require employees to be shown first (IronBeat enforces notifyEmployees=true).">?</span></h2>
+<div class="conn"><label>IronBeat API <span class="tip" title="IronBeat backend, default http://localhost:4173 (npm --prefix ../ironbeat/backend start)">?</span> <input id="apiBase" value="http://localhost:4173" size="22"></label>
+<label>Gateway token <span class="tip" title="Optional IRONBEAT_AUTH_TOKEN shared token; stored only in this page">?</span> <input id="apiToken" type="password" placeholder="optional" size="10"></label>
+<label>aicrm <span class="tip" title="aicrm owner console, default http://localhost:3007 (npm --prefix aicrm run dev)">?</span> <input id="aicrmBase" value="http://localhost:3007" size="20"></label>
+<button id="connectBtn" title="Fetch approvals, tenant, meter, agents and flow rules from IronBeat">Connect</button></div>
+<h3>Information-flow rules</h3><div id="flowRules">—</div><h3>Meter (recent usage) <span class="tip" title="Aggregate usage only — counts and costs, never chat content">?</span></h3><pre id="meter">—</pre></section>
+</main><footer>UnitedCore dashboard v1.4.0 · One page, highest value first · Data: IronBeat/aicrm APIs when connected, otherwise bundled template/demo data.</footer>
+<script src="app.js"></script></body></html>

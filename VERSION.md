@@ -1,5 +1,7 @@
 # Version
 
+**1.4.0** — 2026-11-30. Owner dashboard consolidated onto one page (value-ordered sections, anchor nav, tooltips, aicrm CRM view, system/privacy section); added ROADMAP/VISION/MEMORY/DEPLOY/IDEAS governance docs. No pricing/offer change.
+
 **1.3.0** — 2026-11-30. Added `aicrm` submodule (RealEstateCRMLLC/aicrm @ 517b984, v0.13.1) and integrated it as the owner CRM console: dashboard CRM Pipeline view, scoped `aicrm.*` MCP tools in the hierarchy, `docs/AICRM-INTEGRATION.md`. No pricing/offer change.
 
 **1.2.0** — 2026-11-30. Business-owner dashboard (`dashboard/`), hierarchy config contract (`hierarchy/` + `docs/HIERARCHY-CONFIG.md`), hierarchy-aware onboarding (`onboarding/hierarchy-onboarding.md`), IronBeat parity matrix (`docs/IRONBEAT-PARITY.md`), IronBeat coordination file (`coordination/`). No pricing/offer change.

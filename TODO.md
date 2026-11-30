@@ -12,6 +12,14 @@
 - [ ] Import muse.ai-thread sales PDFs (Tier Sheet, Demo Printout, Print Pack v3, Pavement Binder v4, Print Packet) into `docs/assets/` — source is Bobbi's muse.ai Library. **Blocked 2026-11-27: muse.ai/CDP browser was logged out.** Re-login in the CDP browser, then import + record each path/date in `docs/PRESENTATIONS.md`.
 - [ ] Print the binder (see `docs/STATUS.md` → "What to print"): Pavement Binder v4 (32 pp) + Tier sheet + Shadow Week leave-behind ×5.
 
+## Dashboard / platform (from ROADMAP.md)
+
+- [ ] R2: single owner sign-on across dashboard/aicrm/IronBeat (HyperNexus gateway session)
+- [ ] R3: dashboard Export → direct IronBeat provisioning call with schema validation
+- [ ] R4: unified approval queue ID across IronBeat intents, aicrm tasks, dashboard
+- [ ] Run aicrm's own test suite once in this repo (`npm --prefix aicrm install; npm --prefix aicrm test`) and record the result
+- [ ] System tray: HyperNexus `tormentnexus-tray.exe` exists (`../HyperNexus/go/internal/systray`, has full-shutdown path) — verify its menu (start/stop/quit servers) live in a HyperNexus lane, not here
+
 ## Repo hygiene
 
 - [ ] Bump `ironbeat` submodule pin whenever IronBeat releases; keep `ironbeat/HyperNexus` pin in IronBeat's repo, not here. (Pin is currently fresh @ 6178510 = HEAD.)

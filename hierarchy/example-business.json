@@ -1,0 +1,28 @@
+{
+  "tenantId": "example-business",
+  "businessName": "Example Business (template — rename per client)",
+  "brand": { "color": "#4f46e5", "domain": "", "logoUrl": "" },
+  "layers": [
+    { "id": "owner", "kind": "owner", "name": "Business Owner", "human": "{{OWNER NAME}}", "memoryScope": "tenant",
+      "approvalRequiredFor": ["send", "purchase", "delete", "publish"] },
+    { "id": "coordinator", "kind": "coordinator", "name": "Coordinator", "human": "{{MANAGER NAME}}", "coordinatorId": "owner", "memoryScope": "tenant",
+      "tools": ["tasks", "approvals", "reporting"], "approver": "{{OWNER NAME}}", "approvalRequiredFor": ["send", "purchase", "delete"] },
+    { "id": "intake", "kind": "role-agent", "name": "Intake Agent", "coordinatorId": "coordinator", "memoryScope": "role",
+      "tools": ["aicrm.list_contacts", "aicrm.search_contacts", "calendar.read"], "approver": "{{MANAGER NAME}}", "approvalRequiredFor": ["send", "delete"] },
+    { "id": "followup", "kind": "role-agent", "name": "Follow-up Agent", "coordinatorId": "coordinator", "memoryScope": "role",
+      "tools": ["aicrm.list_contacts", "aicrm.create_task", "messaging.draft"], "approver": "{{MANAGER NAME}}", "approvalRequiredFor": ["send"] },
+    { "id": "scheduling", "kind": "role-agent", "name": "Scheduling Agent", "coordinatorId": "coordinator", "memoryScope": "role",
+      "tools": ["calendar.read", "calendar.write"], "approver": "{{MANAGER NAME}}", "approvalRequiredFor": ["delete"] },
+    { "id": "reporting", "kind": "role-agent", "name": "Reporting Agent", "coordinatorId": "coordinator", "memoryScope": "role",
+      "tools": ["aicrm.summarize_brokerage", "reports.generate"], "approver": "{{OWNER NAME}}", "approvalRequiredFor": ["publish"] },
+    { "id": "contractor-example", "kind": "contractor-lane", "name": "Contractor Lane (example)", "coordinatorId": "coordinator", "memoryScope": "session",
+      "tools": ["tasks.assigned"], "approver": "{{MANAGER NAME}}", "approvalRequiredFor": ["send", "purchase", "delete"], "expires": "2027-01-31" }
+  ],
+  "flowRules": [
+    { "topic": "private-chats", "visibility": "employee-only", "shownToEmployees": true },
+    { "topic": "approvals", "visibility": "owner-visible", "shownToEmployees": true },
+    { "topic": "shared-work", "visibility": "tenant-visible", "shownToEmployees": true },
+    { "topic": "usage-totals", "visibility": "owner-aggregate", "shownToEmployees": true }
+  ],
+  "onboarding": { "phase": "consult", "acceptanceTest": "Lead -> qualified -> appointment booked, owner approved each send" }
+}
