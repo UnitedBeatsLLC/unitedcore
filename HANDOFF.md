@@ -1,5 +1,11 @@
 # Handoff — ShiftBeat
 
+## 2026-11-30 (autopilot run 4) — IronBeat v0.13 surface integrated (v1.7.0)
+
+- IronBeat shipped v0.13.0 (`eca43b4`, apparently answering our coordination): `/api/aggregates` + `/api/audit` (counts/actions only, no chat content) + tenant/channel UI. Bumped the `ironbeat` submodule pin c3655a2 → eca43b4 and wired aggregates+audit into the dashboard System section (graceful fallback on older backends). Verified via IronBeat's own suite in the submodule (fail 0, incl. its aicrm-surface test on an ephemeral port).
+- Added committed tests: `tests/validate-hierarchy.test.mjs` — 5/5 (`node --test tests/validate-hierarchy.test.mjs`; note `node --test tests/` mis-resolves on this Node 22 install, use the explicit file).
+- Finding: ports 4173/4174 both have pre-existing listeners that answer `not found` even to `/api/health` (not IronBeat; PIDs 68192/67432, command lines not provably ours) — left untouched per protected-process rule; use a free PORT for local IronBeat boots and verify owner before stopping anything.
+
 ## 2026-11-30 (autopilot run 3) — Hierarchy validator (v1.6.0)
 
 - Added `scripts/validate-hierarchy.mjs` (pre-provisioning contract enforcement; exit 1 on any violation) and mirrored its core checks in the dashboard Export button. Verified: bundled template fails with exactly the 6 placeholder-approver errors, a name-filled copy passes (`7 layers, 4 flow rules`), JS syntax OK. This is the client half of R3; IronBeat's server-side endpoint is still theirs.
