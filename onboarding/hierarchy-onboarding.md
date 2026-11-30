@@ -25,6 +25,7 @@ Extends [pilot-onboarding-runbook.md](pilot-onboarding-runbook.md): same 14-day 
 
 - [ ] Agents act in shadow mode; **the named approver for that role** approves/denies daily (not a generic admin).
 - [ ] Tune per role: over-scoped tools removed, missing tools added via approval, gates narrowed.
+- [ ] Leave the client their Shadow Week leave-behind: `docs/SHADOW_WEEK_LEAVE_BEHIND.md` (printable `docs/assets/shadow-week-leave-behind.html`), filled in per role with its approver and gate summary.
 - [ ] **Exit check:** workflow passes end-to-end, 100% of external actions approved by the correct role approver, zero unapproved sends.
 
 ## 4. Days 13–14 — Go-live & handover
