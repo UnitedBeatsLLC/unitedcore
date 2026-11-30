@@ -1,5 +1,7 @@
 # Version
 
+**1.9.1** — 2026-11-30. Dashboard System section now lists published Spaces (IronBeat `/api/spaces`, live-verified publish → list round-trip; test space was local-only and not retained).
+
 **1.9.0** — 2026-11-30. IronBeat pin bumped to v0.18.0 (`21398af`, 46/46 tests; Spaces, MCP stdio, tenant export/import since v0.13). aicrm local install in the UnitedCore submodule is blocked by the registry TLS policy on this machine (`tlsv1 alert protocol version` from registry.npmjs.org) — not retried via other mirrors; aicrm's suite stands verified 50/50 at the same pin in the sibling clone with dependencies installed.
 
 **1.8.1** — 2026-11-30. Live-verified the provisioning flow against IronBeat v0.15.0: template correctly rejected (placeholder approvers), name-filled hierarchy provisioned with per-layer identities (private keys returned once, not stored here). Dashboard Connect failure hint now covers the stray-listener port case.

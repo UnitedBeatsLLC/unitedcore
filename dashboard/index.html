@@ -27,6 +27,7 @@
 <label>Gateway token <span class="tip" title="Optional IRONBEAT_AUTH_TOKEN shared token; stored only in this page">?</span> <input id="apiToken" type="password" placeholder="optional" size="10"></label>
 <label>aicrm <span class="tip" title="aicrm owner console, default http://localhost:3007 (npm --prefix aicrm run dev)">?</span> <input id="aicrmBase" value="http://localhost:3007" size="20"></label>
 <button id="connectBtn" title="Fetch approvals, tenant, meter, agents and flow rules from IronBeat">Connect</button></div>
+<h3>Published Spaces <span class="tip" title="Small web apps published by tenant agents (IronBeat Spaces, /api/spaces). Served with a sandbox CSP; owners can review what agents have made public here.">?</span></h3><div id="spaces">—</div>
 <h3>Information-flow rules</h3><div id="flowRules">—</div><h3>Meter (recent usage) <span class="tip" title="Aggregate usage only — counts and costs, never chat content">?</span></h3><pre id="meter">—</pre></section>
 </main><footer>UnitedCore dashboard v1.4.0 · One page, highest value first · Data: IronBeat/aicrm APIs when connected, otherwise bundled template/demo data.</footer>
 <script src="app.js"></script></body></html>
