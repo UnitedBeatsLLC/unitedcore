@@ -3,7 +3,10 @@
 <title>UnitedCore — Business Owner Dashboard</title><link rel="stylesheet" href="styles.css"></head>
 <body>
 <header><div><h1 id="bizName">Business Owner Dashboard</h1><p class="sub">UnitedCore (service) · runs on IronBeat · CRM console aicrm · governed by HyperNexus</p></div>
-<span id="connStatus" class="badge demo">demo data</span></header>
+<span id="connStatus" class="badge demo">demo data</span>
+<div class="conn"><label>Business <span class="tip" title="Each business has its own hierarchy, stored per business in your browser. Switching never mixes layers, approvers, or onboarding progress.">?</span> <select id="bizSwitch" title="Switch the active business"></select></label>
+<button id="bizNew" title="Create a new business from the example template">New business</button>
+<button id="bizDelete" title="Delete the active business (keeps at least one)">Delete</button></div></header>
 <nav class="anchors"><a href="#s-decide">Decide</a><a href="#s-hierarchy">Hierarchy</a><a href="#s-crm">CRM Pipeline</a><a href="#s-onboarding">Onboarding</a><a href="#s-agents">Agents</a><a href="#s-system">System &amp; privacy</a></nav>
 <main>
 <!-- Highest value first: what the owner must decide, then what the business is doing. -->

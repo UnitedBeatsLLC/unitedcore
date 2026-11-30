@@ -5,11 +5,24 @@ const FALLBACK={tenantId:"example-business",businessName:"Example Business (temp
 {id:"followup",kind:"role-agent",name:"Follow-up Agent",coordinatorId:"coordinator",tools:["crm.read","messaging.draft"],approver:"{{MANAGER}}",approvalRequiredFor:["send"]},
 {id:"contractor-example",kind:"contractor-lane",name:"Contractor Lane",coordinatorId:"coordinator",tools:["tasks.assigned"],approver:"{{MANAGER}}",expires:"2027-01-31"}],
 flowRules:[{topic:"private-chats",visibility:"employee-only",shownToEmployees:true},{topic:"approvals",visibility:"owner-visible",shownToEmployees:true},{topic:"usage-totals",visibility:"owner-aggregate",shownToEmployees:true}],onboarding:{phase:"consult"}};
-let H=JSON.parse(localStorage.getItem("unitedcore-hierarchy")||"null")||structuredClone(FALLBACK);
+// Per-business storage: every business owns its hierarchy. The legacy
+// single-hierarchy key migrates in as the first business, untouched.
+function loadBizStore(){
+ try{const raw=JSON.parse(localStorage.getItem("unitedcore-businesses")||"null");if(raw&&raw.byId&&raw.byId[raw.activeId])return raw;}catch{}
+ const legacy=JSON.parse(localStorage.getItem("unitedcore-hierarchy")||"null")||structuredClone(FALLBACK);
+ const id=legacy.tenantId||"example-business";
+ return {activeId:id,byId:{[id]:legacy}};
+}
+let BIZ=loadBizStore();
+let H=BIZ.byId[BIZ.activeId];
 const $=id=>document.getElementById(id);
 async function api(path){const b=$("apiBase").value.replace(/\/$/,"");const h={};const t=$("apiToken").value;if(t)h.Authorization="Bearer "+t;
  const r=await fetch(b+path,{headers:h});if(!r.ok)throw new Error(r.status);return r.json();}
-function save(){localStorage.setItem("unitedcore-hierarchy",JSON.stringify(H));render();}
+function save(){BIZ.byId[BIZ.activeId]=H;localStorage.setItem("unitedcore-businesses",JSON.stringify(BIZ));localStorage.setItem("unitedcore-hierarchy",JSON.stringify(H));renderBizSwitch();render();}
+function renderBizSwitch(){
+ const sel=$("bizSwitch");if(!sel)return;
+ sel.innerHTML=Object.values(BIZ.byId).map(b=>`<option value="${b.tenantId}" ${b.tenantId===BIZ.activeId?"selected":""}>${b.businessName}</option>`).join("");
+}
 function depth(l){let d=0,c=l;while(c&&c.coordinatorId){d++;c=H.layers.find(x=>x.id===c.coordinatorId);}return d;}
 function render(){
  $("bizName").textContent=H.businessName+" — Owner Dashboard";
@@ -58,5 +71,19 @@ $("provisionBtn").onclick=async()=>{const base=$("apiBase").value.replace(/\/$/,
   $("provisionOut").textContent="Provisioned tenant "+(j.id||H.tenantId)+". Per-layer messaging identities registered. If private keys were returned, move them to the vault now — they are shown exactly once.\n"+JSON.stringify(j,null,1).slice(0,1500);}
  catch(e){$("provisionOut").textContent="Provision failed: "+e.message+" (fill every approver with a real name, give contractor lanes an expiry, and Connect first)."}};
 $("resetBtn").onclick=()=>{H=structuredClone(FALLBACK);save();};
+$("bizSwitch").onchange=e=>{BIZ.activeId=e.target.value;H=BIZ.byId[BIZ.activeId];save();};
+$("bizNew").onclick=()=>{
+ const name=prompt("New business name:");if(!name)return;
+ const id=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||("biz-"+Date.now());
+ if(BIZ.byId[id]){alert("A business with that id already exists");return;}
+ const fresh=structuredClone(FALLBACK);fresh.tenantId=id;fresh.businessName=name;
+ BIZ.byId[id]=fresh;BIZ.activeId=id;H=fresh;save();
+};
+$("bizDelete").onclick=()=>{
+ if(Object.keys(BIZ.byId).length<=1){alert("Keep at least one business");return;}
+ if(!confirm("Delete business \""+H.businessName+"\" and its hierarchy?"))return;
+ delete BIZ.byId[BIZ.activeId];BIZ.activeId=Object.keys(BIZ.byId)[0];H=BIZ.byId[BIZ.activeId];save();
+};
+renderBizSwitch();
 fetch("../hierarchy/example-business.json").then(r=>r.ok?r.json():null).then(j=>{if(j&&!localStorage.getItem("unitedcore-hierarchy")){H=j;save();}}).catch(()=>{});
 render();
