@@ -1,6 +1,6 @@
 # IronBeat ↔ muse.ai / Muse App — Feature Parity & Stack Choices
 
-Goal: IronBeat (agentic platform, in its own repo) is capable of everything muse.ai and the Muse app are capable of, model-agnostic and whitelabel. UnitedCore owns the service side (offer, hierarchy config, onboarding, owner dashboard); IronBeat owns the platform; HyperNexus is the governance engine. Status below is IronBeat **v0.10.0 as inspected 2026-11-30** in `../ironbeat` — not aspirational.
+Goal: IronBeat (agentic platform, in its own repo) is capable of everything muse.ai and the Muse app are capable of, model-agnostic and whitelabel. UnitedCore owns the service side (offer, hierarchy config, onboarding, owner dashboard); IronBeat owns the platform; HyperNexus is the governance engine. Status below is IronBeat **v0.12.0 as inspected 2026-11-30** in `../ironbeat` (v0.11.0 Web Push, v0.12.0 full PWA UI coverage, 39 tests) — not aspirational.
 
 ## Parity matrix
 
@@ -14,7 +14,7 @@ Goal: IronBeat (agentic platform, in its own repo) is capable of everything muse
 | Connectors (external tools in/out) | MCP client/server, OAuth, vault `credentialsRef` only | Done: registry, secret fields rejected 400, probe | IronBeat/HyperNexus |
 | Memory L1/L2, search | Postgres+pgvector (prod lock); 384-dim local embedder interim | Hybrid search done; pgvector is a deployment swap (no Postgres on this host) | IronBeat |
 | Multi-model routing / council | LiteLLM (Bifrost as Go-embed candidate) | LiteLLM sidecar live-verified; council = kernel option, not yet reconciled UI | IronBeat |
-| Approvals pushed to clients | REST approvals + Web Push (phone phase) | REST done; push open with phone phase | IronBeat |
+| Approvals pushed to clients | REST approvals + Web Push | Done: REST + Web Push (v0.11.0, decrypt round-trip proven); owner decides from the UnitedCore dashboard queue too | IronBeat/UnitedCore |
 | Phone app | PWA first; native wrapper under client's own store account (Apple 4.3) | PWA done | IronBeat |
 | Secure agent↔agent messaging | Ed25519 signed envelopes, registry/discovery, HyperNexus bus bridge | Done v0.10.0, live-verified incl. bus inbox | IronBeat/HyperNexus |
 | Hierarchical observation | `coordinatorId` chains, `observe=true` | Done: descendants only; DMs never observable | IronBeat |
@@ -30,4 +30,4 @@ Goal: IronBeat (agentic platform, in its own repo) is capable of everything muse
 
 ## Open gaps (honest)
 
-Full-VM hypervisor driver, per-VM Postgres/pgvector, Web Push, multi-model council reconciliation UI, hosting decision — all IronBeat-repo items, Robert/hosting-gated; tracked in `../ironbeat/TODO.md`, not duplicated here.
+Full-VM hypervisor driver, per-VM Postgres/pgvector, multi-model council reconciliation UI, hosting decision — all IronBeat-repo items, Robert/hosting-gated; tracked in `../ironbeat/TODO.md`, not duplicated here. (Web Push closed in IronBeat v0.11.0.)

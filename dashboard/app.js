@@ -28,7 +28,10 @@ function render(){
 async function connect(){
  try{const [a,t,m,ag,fr]=await Promise.all([api("/api/approvals"),api("/api/tenant"),api("/api/meter"),api("/api/agents"),api("/api/flow-rules")]);
   $("connStatus").textContent="live: IronBeat";$("connStatus").className="badge ok";
-  $("approvals").innerHTML=(a||[]).map(x=>`<div class="layer" style="--d:0">${JSON.stringify(x)}</div>`).join("")||"No pending approvals";
+  $("approvals").innerHTML=(a||[]).map(x=>`<div class="layer" style="--d:0"><b>${x.kind||"action"}</b> ${x.summary||x.id} <small>status: ${x.status||"pending"} · role: ${x.role||"-"}</small> ${x.status==="pending"?`<button data-appr="${x.id}" data-d="approved" title="Approve: the agent executes this exact action; tool-loop turns resume from their checkpoint">Approve</button> <button data-appr="${x.id}" data-d="denied" title="Deny: the refusal is fed back to the agent and the action never runs">Deny</button>`:""}</div>`).join("")||"No pending approvals";
+  document.querySelectorAll("[data-appr]").forEach(b=>b.onclick=async()=>{const base=$("apiBase").value.replace(/\/$/,"");const h={"content-type":"application/json"};const t=$("apiToken").value;if(t)h.Authorization="Bearer "+t;
+   try{const r=await fetch(`${base}/api/approvals/${b.dataset.appr}/decide`,{method:"POST",headers:h,body:JSON.stringify({decision:b.dataset.d,by:"owner-dashboard"})});if(!r.ok)throw new Error(r.status);b.parentElement.querySelector("small").textContent="status: "+b.dataset.d+" (by owner-dashboard)";b.parentElement.querySelectorAll("button").forEach(x=>x.remove());}
+   catch(e){alert("Decision failed: "+e.message);}});
   $("meter").textContent=JSON.stringify(m,null,1).slice(0,2000);
   $("agents").innerHTML=(ag.agents||ag||[]).map(x=>`<div class="layer" style="--d:0"><b>${x.id}</b> ${x.role||""} · ${x.platform||""}/${x.machine||""} · stale: ${!!x.stale}</div>`).join("")||"—";
   if(fr.rules||fr.flowRules)H.flowRules=fr.rules||fr.flowRules; if(t.name)H.businessName=t.name; save();

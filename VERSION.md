@@ -1,5 +1,7 @@
 # Version
 
+**1.5.0** — 2026-11-30. Dashboard approval queue is now actionable (Approve/Deny → IronBeat `POST /api/approvals/{id}/decide`, verified live; fake id correctly 404s). Parity refreshed to IronBeat v0.12.0 (Web Push closed). aicrm tests verified green at the pinned commit (50/50, sibling clone with deps installed).
+
 **1.4.0** — 2026-11-30. Owner dashboard consolidated onto one page (value-ordered sections, anchor nav, tooltips, aicrm CRM view, system/privacy section); added ROADMAP/VISION/MEMORY/DEPLOY/IDEAS governance docs. No pricing/offer change.
 
 **1.3.0** — 2026-11-30. Added `aicrm` submodule (RealEstateCRMLLC/aicrm @ 517b984, v0.13.1) and integrated it as the owner CRM console: dashboard CRM Pipeline view, scoped `aicrm.*` MCP tools in the hierarchy, `docs/AICRM-INTEGRATION.md`. No pricing/offer change.

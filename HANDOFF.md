@@ -1,5 +1,10 @@
 # Handoff — ShiftBeat
 
+## 2026-11-30 (autopilot run 2) — Actionable approvals, parity refresh (v1.5.0)
+
+- Dashboard approval queue now has Approve/Deny buttons wired to IronBeat `POST /api/approvals/{id}/decide` (`by: owner-dashboard`; tool-loop checkpoints resume on decision, per IronBeat). Live-verified: approvals list OK, fake-id decide correctly returns 404 `approval not found`. A real pending-approval decision was not exercised (queue was empty).
+- Parity refreshed: IronBeat is **v0.12.0** (v0.11 Web Push DONE per leader bus ACK, v0.12 PWA UI coverage; 39/39 tests re-run green this run). aicrm tests green 50/50 at pin `517b984` (sibling clone). Still no direct IronBeat reply; leader ACK'd the Bobbi rename + push only. CDP tabs still none open.
+
 ## 2026-11-30 (autopilot) — Dashboard consolidation + governance docs (v1.4.0)
 
 - Cron job `f2f9d101` (hourly, permanent) now runs the continuous-execution directive for this repo. Dashboard consolidated to **one page**: Decide → Hierarchy → CRM Pipeline (aicrm) → Onboarding → Agents → System & privacy, sticky anchor nav, `?` tooltips on major controls (title text). Verified: all JS-referenced element ids present, JS syntax OK, IronBeat APIs OK below-normal, IronBeat test run completed (0 skipped/cancelled in tail).
