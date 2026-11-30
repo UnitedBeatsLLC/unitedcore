@@ -1,5 +1,10 @@
 # Handoff — ShiftBeat
 
+## 2026-11-30 — Owner dashboard + hierarchy config + IronBeat coordination (Muse / muse-wonder-1.0)
+
+- Shipped v1.2.0: owner dashboard in `dashboard/` (IronBeat-API client, demo fallback, hierarchy editor/export, privacy: approvals+aggregates only), hierarchy contract in `hierarchy/` + `docs/HIERARCHY-CONFIG.md`, hierarchy-aware onboarding in `onboarding/hierarchy-onboarding.md`, parity matrix in `docs/IRONBEAT-PARITY.md` (IronBeat v0.10.0 inspected in the sibling checkout).
+- Coordination: HyperNexus MCP stdio was **down all session** (`pipe is being closed, os error 232`), but the kernel HTTP bus on :7778 (hypernexus-go v1.0.88) worked: registered `muse-wonder-unitedcore`, delivered to `muse-wonder-ironbeat` (msg `bm-mx2wwofs-835d73`, verified in its inbox; leader mirror `bm-mx2wwsi2-86d89b`), and stored L2 memory `mem-add-1796021620593754000`. Full text in `coordination/IRONBEAT-COORDINATION.md`; IronBeat's reply is pending there/on the bus.
+
 ## 2026-11-27 (later) — Pilot contract + onboarding runbook (pi / deepseek-v4-pro)
 
 - Added the two missing delivery docs the cross-model council flagged: `agreements/pilot-msa.md` (pilot MSA template — **Robert review before external use**) and `onboarding/pilot-onboarding-runbook.md` (the "live in 14 days" execution playbook with acceptance test + rollback/offboarding).

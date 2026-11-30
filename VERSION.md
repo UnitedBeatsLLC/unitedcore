@@ -1,5 +1,7 @@
 # Version
 
+**1.2.0** — 2026-11-30. Business-owner dashboard (`dashboard/`), hierarchy config contract (`hierarchy/` + `docs/HIERARCHY-CONFIG.md`), hierarchy-aware onboarding (`onboarding/hierarchy-onboarding.md`), IronBeat parity matrix (`docs/IRONBEAT-PARITY.md`), IronBeat coordination file (`coordination/`). No pricing/offer change.
+
 **1.1.1** — 2026-11-27. Added pilot contract template (`agreements/pilot-msa.md`) + onboarding runbook (`onboarding/pilot-onboarding-runbook.md`). No pricing/offer change.
 
 Prior: **1.1.0** — 2026-11-27. Documentation consolidation + status refresh: added CHANGELOG and `docs/STATUS.md`, refreshed IronBeat platform status to v0.9.0, confirmed submodule pin current. No pricing/offer change.

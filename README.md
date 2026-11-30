@@ -46,6 +46,6 @@ An Executive tier above the door offer exists in Lum's figures (Lum has final sa
 
 Clone with submodules: `git clone --recurse-submodules https://github.com/UnitedBeatsLLC/shiftbeat.git`
 
-## Note — no frontend in this repo
+## Note — frontends
 
-The app frontend lives inside IronBeat (`ironbeat/frontend/` web, `ironbeat/apps/` phone). ShiftBeat is the service layer around it: offer, delivery, and operation. See `ironbeat/README.md`.
+The **employee** app frontend lives inside IronBeat (`ironbeat/frontend/` web, `ironbeat/apps/` phone). The **business-owner dashboard** lives here: [dashboard/](dashboard/index.html) (approvals, aggregates, hierarchy editor, onboarding — never employee private chats; see [docs/IRONBEAT-PARITY.md](docs/IRONBEAT-PARITY.md) for the placement rule). Hierarchy config: [docs/HIERARCHY-CONFIG.md](docs/HIERARCHY-CONFIG.md) · `hierarchy/`. IronBeat coordination: [coordination/IRONBEAT-COORDINATION.md](coordination/IRONBEAT-COORDINATION.md).
