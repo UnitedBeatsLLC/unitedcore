@@ -1,6 +1,6 @@
 # IronBeat ↔ muse.ai / Muse App — Feature Parity & Stack Choices
 
-Goal: IronBeat (agentic platform, in its own repo) is capable of everything muse.ai and the Muse app are capable of, model-agnostic and whitelabel. UnitedCore owns the service side (offer, hierarchy config, onboarding, owner dashboard); IronBeat owns the platform; HyperNexus is the governance engine. Status below is IronBeat **v0.25.0 as inspected 2026-11-30** (submodule pin `aa0ae79` in this repo; v0.24 in-guest exec, v0.25 multi-VM supervisor — concurrent per-user VMs with snapshot pause/resume proven, 51 tests) — not aspirational.
+Goal: IronBeat (agentic platform, in its own repo) is capable of everything muse.ai and the Muse app are capable of, model-agnostic and whitelabel. UnitedCore owns the service side (offer, hierarchy config, onboarding, owner dashboard); IronBeat owns the platform; HyperNexus is the governance engine. Status below is IronBeat **v0.26.0 as inspected 2026-11-30** (submodule pin `f20b650` in this repo; v0.25 multi-VM, v0.26 snapshot rollback/restore through the API — `ROLLBACK_PROOF_OK`, 51 tests) — not aspirational.
 
 ## Parity matrix
 
@@ -30,4 +30,4 @@ Goal: IronBeat (agentic platform, in its own repo) is capable of everything muse
 
 ## Open gaps (honest)
 
-Snapshot restore/rollback, per-VM Postgres, council reconciliation UI, hosting decision — IronBeat-repo items, Robert/hosting-gated; tracked in `../ironbeat/TODO.md`, not duplicated here. (Closed along the way: Web Push v0.11.0, pgvector v0.20.0, guest boot v0.22.0, persistent disks v0.23.0, in-guest exec v0.24.0, multi-VM v0.25.0.)
+Per-VM Postgres guest rootfs, council reconciliation UI, hosting decision — IronBeat-repo items, Robert/hosting-gated; tracked in `../ironbeat/TODO.md`, not duplicated here. (Closed along the way: Web Push v0.11.0, pgvector v0.20.0, guest boot v0.22.0, persistent disks v0.23.0, in-guest exec v0.24.0, multi-VM v0.25.0, snapshot rollback v0.26.0.)
