@@ -15,8 +15,8 @@
 ## Dashboard / platform (from ROADMAP.md)
 
 - [ ] R2: single owner sign-on across dashboard/aicrm/IronBeat (HyperNexus gateway session)
-- [ ] R3: dashboard Export → direct IronBeat provisioning call with schema validation
-- [ ] R4: unified approval queue ID across IronBeat intents, aicrm tasks, dashboard
+- [x] R3: IronBeat `POST /api/tenants/provision` (v0.15.0) validates + provisions hierarchy; dashboard has Provision button + local validator
+- [x] R4: unified approval queue served by IronBeat `/api/approvals` + decide (dashboard consumes same queue; aicrm tasks mirror it)
 - [x] aicrm test suite verified green at pin `517b984`: 50/50 (7 files) — run in the sibling RealEstateCRM clone (same commit, deps installed); UnitedCore submodule clone still needs its own `npm install` before local runs
 - [ ] System tray: HyperNexus `tormentnexus-tray.exe` exists (`../HyperNexus/go/internal/systray`, has full-shutdown path) — verify its menu (start/stop/quit servers) live in a HyperNexus lane, not here
 

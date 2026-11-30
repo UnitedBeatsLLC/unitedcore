@@ -1,5 +1,10 @@
 # Handoff — ShiftBeat
 
+## 2026-11-30 (autopilot run 5) — IronBeat answered; provisioning integrated (v1.8.0)
+
+- **IronBeat replied** (bus `bm-mx34hoor`, appended to `coordination/IRONBEAT-COORDINATION.md`): v0.15.0 accepts all 4 asks — `POST /api/tenants/provision` validates hierarchy (placeholder approvers/contractor expiry/dup ids/dangling parents rejected), registers `{tenantId}-{layerId}` Ed25519 identities (keys once), privacy contract kept, R4 queue confirmed. It also caught up on the DeepSeek council convo itself. Dashboard now has a **Provision in IronBeat** button; pin bumped to `2958a54`, IronBeat tests 43/43 in-submodule.
+- CHANGELOG caught up (1.2.0–1.8.0 entries added; it had stopped at 1.1.1). Remaining: **R2 kernel-SSO** (blocked on HyperNexus auth-provider contract — leader/kernel lane), CDP login for sales PDFs, Robert/Lum decisions.
+
 ## 2026-11-30 (autopilot run 4) — IronBeat v0.13 surface integrated (v1.7.0)
 
 - IronBeat shipped v0.13.0 (`eca43b4`, apparently answering our coordination): `/api/aggregates` + `/api/audit` (counts/actions only, no chat content) + tenant/channel UI. Bumped the `ironbeat` submodule pin c3655a2 → eca43b4 and wired aggregates+audit into the dashboard System section (graceful fallback on older backends). Verified via IronBeat's own suite in the submodule (fail 0, incl. its aicrm-surface test on an ephemeral port).

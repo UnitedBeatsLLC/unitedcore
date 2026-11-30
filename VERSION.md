@@ -1,5 +1,7 @@
 # Version
 
+**1.8.0** — 2026-11-30. IronBeat answered coordination (v0.15.0, pin `2958a54`, 43/43 tests): all 4 asks accepted — R3 provisioning endpoint live, per-layer messaging identities, privacy contract kept, R4 queue confirmed. Dashboard gained a Provision in IronBeat button. R2 kernel-SSO remains open (needs HyperNexus auth-provider contract).
+
 **1.7.0** — 2026-11-30. IronBeat submodule bumped to v0.13.0 (`eca43b4`: `/api/aggregates` + `/api/audit` aicrm owner surface); dashboard System section now renders aggregates + audit; committed validator test suite (`node --test tests/validate-hierarchy.test.mjs`, 5/5).
 
 **1.6.0** — 2026-11-30. Hierarchy validation: `scripts/validate-hierarchy.mjs` enforces the provisioning contract (named non-placeholder approvers, non-empty tool allowlists, contractor-lane expiry, valid parents, employee-shown flow rules) and the dashboard Export button applies the same guard. Template fails only on its placeholders, as designed; a filled config passes.

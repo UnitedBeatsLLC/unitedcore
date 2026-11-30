@@ -49,6 +49,10 @@ $("exportBtn").onclick=()=>{// Mirror of scripts/validate-hierarchy.mjs: never e
  const noExp=H.layers.filter(l=>l.kind==="contractor-lane"&&!l.expires).map(l=>l.id);
  if(bad.length||noExp.length){alert("Fix before export — unnamed/placeholder approver or empty tools: "+bad.join(", ")+(noExp.length?"; contractor lane without expiry: "+noExp.join(", "):""));return;}
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(H,null,2)],{type:"application/json"}));a.download=H.tenantId+"-hierarchy.json";a.click();};
+$("provisionBtn").onclick=async()=>{const base=$("apiBase").value.replace(/\/$/,"");const h={"content-type":"application/json"};const t=$("apiToken").value;if(t)h.Authorization="Bearer "+t;
+ try{const r=await fetch(base+"/api/tenants/provision",{method:"POST",headers:h,body:JSON.stringify(H)});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
+  $("provisionOut").textContent="Provisioned tenant "+(j.id||H.tenantId)+". Per-layer messaging identities registered. If private keys were returned, move them to the vault now — they are shown exactly once.\n"+JSON.stringify(j,null,1).slice(0,1500);}
+ catch(e){$("provisionOut").textContent="Provision failed: "+e.message+" (fill every approver with a real name, give contractor lanes an expiry, and Connect first)."}};
 $("resetBtn").onclick=()=>{H=structuredClone(FALLBACK);save();};
 fetch("../hierarchy/example-business.json").then(r=>r.ok?r.json():null).then(j=>{if(j&&!localStorage.getItem("unitedcore-hierarchy")){H=j;save();}}).catch(()=>{});
 render();

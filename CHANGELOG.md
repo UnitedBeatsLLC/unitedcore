@@ -1,5 +1,26 @@
 # Changelog — shiftbeat
 
+## 1.8.0 — 2026-11-30 (IronBeat coordination answered)
+- IronBeat v0.15.0 accepted all coordination asks (R3 provisioning, per-layer identities, privacy, R4 queue); pin bumped to `2958a54`; dashboard Provision button; reply in `coordination/IRONBEAT-COORDINATION.md`.
+
+## 1.7.0 — 2026-11-30 (IronBeat v0.13 surface)
+- IronBeat `/api/aggregates` + `/api/audit` wired into dashboard; validator test suite 5/5.
+
+## 1.6.0 — 2026-11-30 (hierarchy validator)
+- `scripts/validate-hierarchy.mjs` + dashboard export guard.
+
+## 1.5.0 — 2026-11-30 (actionable approvals)
+- Approve/Deny buttons via IronBeat `/api/approvals/{id}/decide`; aicrm tests 50/50 at pin.
+
+## 1.4.0 — 2026-11-30 (one-page dashboard)
+- Dashboard consolidated to one value-ordered page with tooltips; ROADMAP/VISION/MEMORY/DEPLOY/IDEAS added; hourly cron scheduled.
+
+## 1.3.0 — 2026-11-30 (aicrm submodule)
+- `aicrm` submodule @ `517b984` integrated as owner CRM console (dashboard CRM view, scoped `aicrm.*` tools).
+
+## 1.2.0 — 2026-11-30 (owner dashboard + hierarchy)
+- Owner dashboard, hierarchy config contract, hierarchy-aware onboarding, IronBeat parity matrix, coordination file.
+
 ## 1.1.1 — 2026-11-27 (pilot contract + onboarding runbook)
 
 - Added `agreements/pilot-msa.md` — a template Master Service Agreement for the first pilot (scope, 14-day delivery, fees with rail caveats, term/termination, data/isolation, IP, human-in-the-loop, liability cap, signatures). **Robert must review before external use.**
