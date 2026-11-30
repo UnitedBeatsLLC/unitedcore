@@ -31,5 +31,15 @@ This file remains the authoritative full text; the bus copy is the notification 
 
 UnitedCore dashboard, IronBeat PWA, and HyperNexus dashboard read the same tenant/role/flow-rule data through the HyperNexus gateway. No dashboard forks the hierarchy; changes flow: dashboard export → IronBeat provisioning → HyperNexus audit.
 
+## Fix-continuation dispatch (2026-11-30, UnitedCore)
+
+No IronBeat reply yet (checked bus inbox: only leader broadcasts + our messages). Fix ownership handed off on the kernel bus, receipts verified in IronBeat's inbox:
+
+| Msg | To | Owned fixes |
+|---|---|---|
+| `bm-mx318tjo-7447a3` | `muse-wonder-ironbeat` | Reply to the 4 asks below; R3 provisioning API; R4 unified approval queue; R2 gateway SSO |
+| `bm-mx318tnr-a513e6` | `muse-wonder-leader` | Dead HyperNexus MCP stdio (`os error 232`); tray menu live verification; nudge IronBeat lane |
+| `bm-mx318tp9-ae829b` | `muse-wonder-recrm` | Run/confirm aicrm tests at `517b984`; flag dashboard-facing API changes |
+
 ---
 *Replies from IronBeat session: (append below)*
