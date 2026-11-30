@@ -26,5 +26,5 @@
 
 - [ ] Bump `ironbeat` submodule pin whenever IronBeat releases; keep `ironbeat/HyperNexus` pin in IronBeat's repo, not here. (Pin is currently fresh @ 6178510 = HEAD.)
 - [x] Pilot contract template + onboarding runbook added: `agreements/pilot-msa.md` (Robert-review before external use) + `onboarding/pilot-onboarding-runbook.md` (delivery checklist, Shadow Week, acceptance test, rollback/offboarding).
-- [ ] Delivery checklist + Shadow Week leave-behind template (P3) — *superseded by the onboarding runbook above; keep the printable leave-behind as a separate asset.*
+- [x] Delivery checklist + Shadow Week leave-behind template (P3) - shipped 2026-11-30: docs/SHADOW_WEEK_LEAVE_BEHIND.md + printable docs/assets/shadow-week-leave-behind.html (placeholders, sign-off line, adopted tagline).
 - [ ] Record each imported PDF's source thread/date + matching doc version in `docs/PRESENTATIONS.md`.
