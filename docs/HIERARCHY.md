@@ -1,6 +1,6 @@
 # Agentic Hierarchies — How ShiftBeat Structures a Client's Agent Team v1.0.0
 
-An *agentic hierarchy* is an org chart where some seats are AI agents. ShiftBeat designs, provisions, and operates these hierarchies on IronBeat/HyperNexus.
+An *agentic hierarchy* is an org chart where some seats are AI agents. ShiftBeat designs, provisions, and operates these hierarchies on AngelAgent/HyperNexus.
 
 ## Layers
 

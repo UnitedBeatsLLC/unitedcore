@@ -1,33 +1,33 @@
-# IronBeat ↔ muse.ai / Muse App — Feature Parity & Stack Choices
+# AngelAgent ↔ muse.ai / Muse App — Feature Parity & Stack Choices
 
-Goal: IronBeat (agentic platform, in its own repo) is capable of everything muse.ai and the Muse app are capable of, model-agnostic and whitelabel. UnitedCore owns the service side (offer, hierarchy config, onboarding, owner dashboard); IronBeat owns the platform; HyperNexus is the governance engine. Status below is IronBeat **v0.26.0 as inspected 2026-11-30** (submodule pin `f20b650` in this repo; v0.25 multi-VM, v0.26 snapshot rollback/restore through the API — `ROLLBACK_PROOF_OK`, 51 tests) — not aspirational.
+Goal: AngelAgent (agentic platform, in its own repo) is capable of everything muse.ai and the Muse app are capable of, model-agnostic and whitelabel. UnitedCore owns the service side (offer, hierarchy config, onboarding, owner dashboard); AngelAgent owns the platform; HyperNexus is the governance engine. Status below is AngelAgent **v0.26.0 as inspected 2026-11-30** (submodule pin `f20b650` in this repo; v0.25 multi-VM, v0.26 snapshot rollback/restore through the API — `ROLLBACK_PROOF_OK`, 51 tests) — not aspirational.
 
 ## Parity matrix
 
-| Capability (muse.ai / Muse app) | Best-chosen library / SDK / API | IronBeat today | Owner |
+| Capability (muse.ai / Muse app) | Best-chosen library / SDK / API | AngelAgent today | Owner |
 |---|---|---|---|
-| Threads + side chats, streaming | TormentNexus Go kernel `/v1/messages` SSE; Node tenant API | Done: sessions, `parentId` side chats, SSE + streaming tool loop | IronBeat |
-| Autonomous tool-calling agent loop | Kernel MCP (`/api/mcp/tools/call`), fail-closed approvals | Done: checkpointed loop, resume on approval | IronBeat |
-| Per-user VM workspace (shell/files/browser) | Cloud Hypervisor full VM (locked); workspace dev driver interim | Contract + dev driver; full-VM hypervisor needs Linux/KVM host | IronBeat |
-| Scheduled tasks, heartbeat, objectives | Kernel scheduler + Node heartbeat tick | Done: durable runner, objective workers | IronBeat |
-| Config files + layered system prompt | Workspace files (AGENTS/SOUL/…-style), prompt stack | Done: seeded per tenant, `/api/workspace`, layer order verified | IronBeat |
-| Connectors (external tools in/out) | MCP client/server, OAuth, vault `credentialsRef` only | Done: registry, secret fields rejected 400, probe | IronBeat/HyperNexus |
-| Memory L1/L2, search | Postgres+pgvector (prod lock); 384-dim local embedder interim | Hybrid search done; pgvector is a deployment swap (no Postgres on this host) | IronBeat |
-| Multi-model routing / council | LiteLLM (Bifrost as Go-embed candidate) | LiteLLM sidecar live-verified; council = kernel option, not yet reconciled UI | IronBeat |
-| Approvals pushed to clients | REST approvals + Web Push | Done: REST + Web Push (v0.11.0, decrypt round-trip proven); owner decides from the UnitedCore dashboard queue too | IronBeat/UnitedCore |
-| Phone app | PWA first; native wrapper under client's own store account (Apple 4.3) | PWA done | IronBeat |
-| Secure agent↔agent messaging | Ed25519 signed envelopes, registry/discovery, HyperNexus bus bridge | Done v0.10.0, live-verified incl. bus inbox | IronBeat/HyperNexus |
-| Hierarchical observation | `coordinatorId` chains, `observe=true` | Done: descendants only; DMs never observable | IronBeat |
-| Owner console (approvals, aggregates, audit, vault) | aicrm (submodule, :3007) + this dashboard consuming IronBeat `/api/approvals /api/meter /api/flow-rules /api/agents` | **Done:** aicrm integrated per [AICRM-INTEGRATION.md](AICRM-INTEGRATION.md); dashboard CRM Pipeline view + scoped `aicrm.*` MCP tools in the hierarchy | **UnitedCore/aicrm** |
+| Threads + side chats, streaming | TormentNexus Go kernel `/v1/messages` SSE; Node tenant API | Done: sessions, `parentId` side chats, SSE + streaming tool loop | AngelAgent |
+| Autonomous tool-calling agent loop | Kernel MCP (`/api/mcp/tools/call`), fail-closed approvals | Done: checkpointed loop, resume on approval | AngelAgent |
+| Per-user VM workspace (shell/files/browser) | Cloud Hypervisor full VM (locked); workspace dev driver interim | Contract + dev driver; full-VM hypervisor needs Linux/KVM host | AngelAgent |
+| Scheduled tasks, heartbeat, objectives | Kernel scheduler + Node heartbeat tick | Done: durable runner, objective workers | AngelAgent |
+| Config files + layered system prompt | Workspace files (AGENTS/SOUL/…-style), prompt stack | Done: seeded per tenant, `/api/workspace`, layer order verified | AngelAgent |
+| Connectors (external tools in/out) | MCP client/server, OAuth, vault `credentialsRef` only | Done: registry, secret fields rejected 400, probe | AngelAgent/HyperNexus |
+| Memory L1/L2, search | Postgres+pgvector (prod lock); 384-dim local embedder interim | Hybrid search done; pgvector is a deployment swap (no Postgres on this host) | AngelAgent |
+| Multi-model routing / council | LiteLLM (Bifrost as Go-embed candidate) | LiteLLM sidecar live-verified; council = kernel option, not yet reconciled UI | AngelAgent |
+| Approvals pushed to clients | REST approvals + Web Push | Done: REST + Web Push (v0.11.0, decrypt round-trip proven); owner decides from the UnitedCore dashboard queue too | AngelAgent/UnitedCore |
+| Phone app | PWA first; native wrapper under client's own store account (Apple 4.3) | PWA done | AngelAgent |
+| Secure agent↔agent messaging | Ed25519 signed envelopes, registry/discovery, HyperNexus bus bridge | Done v0.10.0, live-verified incl. bus inbox | AngelAgent/HyperNexus |
+| Hierarchical observation | `coordinatorId` chains, `observe=true` | Done: descendants only; DMs never observable | AngelAgent |
+| Owner console (approvals, aggregates, audit, vault) | aicrm (submodule, :3007) + this dashboard consuming AngelAgent `/api/approvals /api/meter /api/flow-rules /api/agents` | **Done:** aicrm integrated per [AICRM-INTEGRATION.md](AICRM-INTEGRATION.md); dashboard CRM Pipeline view + scoped `aicrm.*` MCP tools in the hierarchy | **UnitedCore/aicrm** |
 | Hierarchy structuring + onboarding | Schema + dashboard editor + 14-day runbook | **Done here:** `hierarchy/`, `onboarding/hierarchy-onboarding.md` | **UnitedCore** |
 
 ## Placement rule
 
-- **IronBeat:** anything an employee/agent touches — chat, tools, VM, memory, messaging, PWA.
+- **AngelAgent:** anything an employee/agent touches — chat, tools, VM, memory, messaging, PWA.
 - **UnitedCore:** anything the business buys/configures — hierarchy, onboarding, owner dashboard, pricing, agreements.
 - **HyperNexus:** tenancy/auth/audit gateway, L2 memory, MCP gateway, session bus (transport; signed envelopes are the trust layer).
-- Dashboards stay compatible: UnitedCore dashboard, IronBeat PWA, and HyperNexus dashboard all read the same tenant/role/flow-rule data through the gateway; none forks the hierarchy.
+- Dashboards stay compatible: UnitedCore dashboard, AngelAgent PWA, and HyperNexus dashboard all read the same tenant/role/flow-rule data through the gateway; none forks the hierarchy.
 
 ## Open gaps (honest)
 
-Per-VM Postgres guest rootfs, council reconciliation UI, hosting decision — IronBeat-repo items, Robert/hosting-gated; tracked in `../ironbeat/TODO.md`, not duplicated here. (Closed along the way: Web Push v0.11.0, pgvector v0.20.0, guest boot v0.22.0, persistent disks v0.23.0, in-guest exec v0.24.0, multi-VM v0.25.0, snapshot rollback v0.26.0.)
+Per-VM Postgres guest rootfs, council reconciliation UI, hosting decision — AngelAgent-repo items, Robert/hosting-gated; tracked in `../angelagent/TODO.md`, not duplicated here. (Closed along the way: Web Push v0.11.0, pgvector v0.20.0, guest boot v0.22.0, persistent disks v0.23.0, in-guest exec v0.24.0, multi-VM v0.25.0, snapshot rollback v0.26.0.)

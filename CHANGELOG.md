@@ -1,5 +1,9 @@
 # Changelog — shiftbeat
 
+## 1.12.6 — 2026-11-30 (AngelAgent rename landed)
+
+- Platform rename **IronBeat → AngelAgent** adopted (upstream `e2316d6`, `UnitedBeatsLLC/AngelAgent`, ex-`robertpelloni/ironbeat`): structural rename landed from a concurrent lane as `0117666` (submodule dir/URL + pin bump to `e2316d6`, 51/51 verified via `node tools/verify.mjs backend`), completed here by sweeping all live references across 21 files — including the broken `../ironbeat/backend` run paths, now `../AngelAgent/backend`. Historical entries in this file keep the old name.
+
 ## 1.12.5 — 2026-11-30 (per-business onboarding + render hardening)
 
 - **Fix:** onboarding progress was a single global browser key while the business switcher promised "switching never mixes … onboarding progress" — now stored per business (`unitedcore-onboarding:<tenantId>`) with a one-time legacy migration, and the toggle persists the exported `onboarding.phase`.

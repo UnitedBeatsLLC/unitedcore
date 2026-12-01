@@ -13,7 +13,7 @@
 
 ## 1. What we deliver (scope)
 
-United Beats will design, provision, and operate an **agentic hierarchy** for the Client on the IronBeat platform (running on the HyperNexus engine), branded for the Client and using the Client's choice of model provider. The pilot scope is **one** named workflow:
+United Beats will design, provision, and operate an **agentic hierarchy** for the Client on the AngelAgent platform (running on the HyperNexus engine), branded for the Client and using the Client's choice of model provider. The pilot scope is **one** named workflow:
 
 - **Pilot workflow:** {{ONE NAMED WORKFLOW, e.g. "lead intake → qualification → follow-up → appointment booking for {{TEAM}}"}}
 - **Roles provisioned:** {{ROLE LIST, e.g. intake, follow-up, scheduling, reporting}}
@@ -56,7 +56,7 @@ The 14-day clock starts **when the Client has provided the agreed access and inp
 ## 6. Intellectual property
 
 - **Client data & prompts:** remain the Client's.
-- **Platform (IronBeat / HyperNexus):** remains United Beats LLC's (open-core components under their own licenses — AGPL-3.0 for the HyperNexus engine).
+- **Platform (AngelAgent / HyperNexus):** remains United Beats LLC's (open-core components under their own licenses — AGPL-3.0 for the HyperNexus engine).
 - **Deliverables produced for the pilot workflow:** assigned to the Client on full payment.
 
 ## 7. Human-in-the-loop (core of the offer)

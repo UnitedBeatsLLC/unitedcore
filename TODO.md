@@ -14,17 +14,17 @@
 
 ## Dashboard / platform (from ROADMAP.md)
 
-- [x] WSL KVM gate cleared (`hyper` now in `kvm` group, verified from here) and IronBeat v0.22.0 verified a **real Cloud Hypervisor guest boot** in WSL2 (`IRONBEAT_VM_BOOT_OK`, full lifecycle driven). Remaining VM work is IronBeat-side: guest agent for in-guest exec, per-user persistent disks.
+- [x] WSL KVM gate cleared (`hyper` now in `kvm` group, verified from here) and AngelAgent v0.22.0 verified a **real Cloud Hypervisor guest boot** in WSL2 (`ANGELAGENT_VM_BOOT_OK`, full lifecycle driven). Remaining VM work is AngelAgent-side: guest agent for in-guest exec, per-user persistent disks.
 
-- [x] R2: IronBeat gateway SSO ready (v0.16 HS256 + v0.19 RS256/JWKS, any OIDC IdP); remaining step is picking an IdP/kernel JWKS URL at deployment — no code blocked
-- [x] R3: IronBeat `POST /api/tenants/provision` (v0.15.0) validates + provisions hierarchy; dashboard has Provision button + local validator
-- [x] R4: unified approval queue served by IronBeat `/api/approvals` + decide (dashboard consumes same queue; aicrm tasks mirror it)
+- [x] R2: AngelAgent gateway SSO ready (v0.16 HS256 + v0.19 RS256/JWKS, any OIDC IdP); remaining step is picking an IdP/kernel JWKS URL at deployment — no code blocked
+- [x] R3: AngelAgent `POST /api/tenants/provision` (v0.15.0) validates + provisions hierarchy; dashboard has Provision button + local validator
+- [x] R4: unified approval queue served by AngelAgent `/api/approvals` + decide (dashboard consumes same queue; aicrm tasks mirror it)
 - [x] aicrm test suite verified green at pin `517b984`: 50/50 (7 files) — run in the sibling RealEstateCRM clone (same commit, deps installed); UnitedCore submodule clone still needs its own `npm install` before local runs
 - [ ] System tray: HyperNexus `tormentnexus-tray.exe` exists (`../HyperNexus/go/internal/systray`, has full-shutdown path) — verify its menu (start/stop/quit servers) live in a HyperNexus lane, not here
 
 ## Repo hygiene
 
-- [ ] Bump `ironbeat` submodule pin whenever IronBeat releases; keep `ironbeat/HyperNexus` pin in IronBeat's repo, not here. (Pin is currently fresh @ 6178510 = HEAD.)
+- [ ] Bump `AngelAgent` submodule pin whenever AngelAgent releases; keep `AngelAgent/HyperNexus` pin in AngelAgent's repo, not here. (Pin is currently fresh @ `e2316d6` = HEAD — the IronBeat → AngelAgent rename release.)
 - [x] Pilot contract template + onboarding runbook added: `agreements/pilot-msa.md` (Robert-review before external use) + `onboarding/pilot-onboarding-runbook.md` (delivery checklist, Shadow Week, acceptance test, rollback/offboarding).
 - [x] Delivery checklist + Shadow Week leave-behind template (P3) - shipped 2026-11-30: docs/SHADOW_WEEK_LEAVE_BEHIND.md + printable docs/assets/shadow-week-leave-behind.html (placeholders, sign-off line, adopted tagline).
 - [ ] Record each imported PDF's source thread/date + matching doc version in `docs/PRESENTATIONS.md`.

@@ -1,6 +1,6 @@
 # Shadow Week — Leave-Behind (printable template)
 
-*UnitedCore service · Runs on IronBeat · For: {{BUSINESS_NAME}} · Owner: {{OWNER_NAME}} · Week of: {{WEEK_OF}}*
+*UnitedCore service · Runs on AngelAgent · For: {{BUSINESS_NAME}} · Owner: {{OWNER_NAME}} · Week of: {{WEEK_OF}}*
 
 ---
 
@@ -12,7 +12,7 @@ This is deliberate. This week is how the system learns your judgment, and how yo
 
 ## Your one job: the approval queue
 
-- **Where:** IronBeat app → **Approvals** (or your CRM console).
+- **Where:** AngelAgent app → **Approvals** (or your CRM console).
 - **What you will see:** each pending action with what it is, why, and who (which agent role) wants to do it.
 - **Approve** = it happens exactly as shown. **Deny** = it never happens, and the agent learns from the refusal.
 - **Rule of thumb:** if you would not let a new hire do it unsupervised on day one, deny it and tell us why at the check-in.

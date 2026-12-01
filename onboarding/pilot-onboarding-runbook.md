@@ -21,7 +21,7 @@
 
 ## 3. Days 1–7 — Setup
 
-- [ ] Provision tenant on IronBeat (brand, domain, persona, RBAC).
+- [ ] Provision tenant on AngelAgent (brand, domain, persona, RBAC).
 - [ ] Configure roles + role-scoped tool sets via the HyperNexus MCP gateway.
 - [ ] Wire integrations; verify each with a read-only smoke test.
 - [ ] Set approval-gate defaults (send / purchase / delete → named approver).

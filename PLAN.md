@@ -1,6 +1,6 @@
 # ShiftBeat — Plan (Seed)
 
-**Brief:** ShiftBeat is United Beats LLC's service business: getting client businesses onto agentic hierarchies, live in 14 days, running on IronBeat (submodule) over HyperNexus.
+**Brief:** ShiftBeat is United Beats LLC's service business: getting client businesses onto agentic hierarchies, live in 14 days, running on AngelAgent (submodule) over HyperNexus.
 
 ## Phases (proposed — Robert confirms order)
 

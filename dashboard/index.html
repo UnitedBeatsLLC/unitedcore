@@ -11,7 +11,7 @@
       <div>
         <h1 id="bizName">Business Owner Dashboard</h1>
         <p class="sub">
-          UnitedCore (service) · runs on IronBeat · CRM console aicrm · governed
+          UnitedCore (service) · runs on AngelAgent · CRM console aicrm · governed
           by HyperNexus
         </p>
       </div>
@@ -62,7 +62,7 @@
           Approval queue
           <span
             class="tip"
-            title="Live from IronBeat GET /api/approvals when connected. Demo mode shows where live items will appear."
+            title="Live from AngelAgent GET /api/approvals when connected. Demo mode shows where live items will appear."
             >?</span
           >
         </h3>
@@ -74,7 +74,7 @@
           2 · Configure hierarchy
           <span
             class="tip"
-            title="Owner → Coordinator → Role agents → Contractor lanes. Coordinators observe descendants only. Edit approver/tools, add a layer, export JSON for IronBeat provisioning. Saved in your browser."
+            title="Owner → Coordinator → Role agents → Contractor lanes. Coordinators observe descendants only. Edit approver/tools, add a layer, export JSON for AngelAgent provisioning. Saved in your browser."
             >?</span
           >
         </h2>
@@ -104,15 +104,15 @@
         </form>
         <button
           id="exportBtn"
-          title="Download the hierarchy JSON consumed by IronBeat tenant provisioning"
+          title="Download the hierarchy JSON consumed by AngelAgent tenant provisioning"
         >
           Export hierarchy JSON
         </button>
         <button
           id="provisionBtn"
-          title="Send this hierarchy to IronBeat POST /api/tenants/provision (validates server-side, registers one messaging identity per layer; private keys are returned exactly once — store them in the vault immediately)"
+          title="Send this hierarchy to AngelAgent POST /api/tenants/provision (validates server-side, registers one messaging identity per layer; private keys are returned exactly once — store them in the vault immediately)"
         >
-          Provision in IronBeat
+          Provision in AngelAgent
         </button>
         <button
           id="resetBtn"
@@ -171,7 +171,7 @@ list_contacts · get_contact · create_contact · update_lead_stage · list_prop
           5 · Agents &amp; secure messages
           <span
             class="tip"
-            title="Ed25519-signed envelopes via IronBeat /api/agents, /api/channels, /api/messages. HyperNexus session-bus is a bridged transport, not the trust layer. Direct messages are never third-party observable; coordinators observe descendants only."
+            title="Ed25519-signed envelopes via AngelAgent /api/agents, /api/channels, /api/messages. HyperNexus session-bus is a bridged transport, not the trust layer. Direct messages are never third-party observable; coordinators observe descendants only."
             >?</span
           >
         </h2>
@@ -183,16 +183,16 @@ list_contacts · get_contact · create_contact · update_lead_stage · list_prop
           6 · System &amp; privacy
           <span
             class="tip"
-            title="Privacy invariant on every surface: owner sees approvals + aggregates + pipeline, never employee private-chat content. Flow-rule changes require employees to be shown first (IronBeat enforces notifyEmployees=true)."
+            title="Privacy invariant on every surface: owner sees approvals + aggregates + pipeline, never employee private-chat content. Flow-rule changes require employees to be shown first (AngelAgent enforces notifyEmployees=true)."
             >?</span
           >
         </h2>
         <div class="conn">
           <label
-            >IronBeat API
+            >AngelAgent API
             <span
               class="tip"
-              title="IronBeat backend, default http://localhost:4173 (npm --prefix ../ironbeat/backend start)"
+              title="AngelAgent backend, default http://localhost:4173 (npm --prefix ../AngelAgent/backend start)"
               >?</span
             >
             <input id="apiBase" value="http://localhost:4173" size="22"
@@ -201,7 +201,7 @@ list_contacts · get_contact · create_contact · update_lead_stage · list_prop
             >Gateway token
             <span
               class="tip"
-              title="Optional IRONBEAT_AUTH_TOKEN shared token; stored only in this page"
+              title="Optional ANGELAGENT_AUTH_TOKEN shared token; stored only in this page"
               >?</span
             >
             <input
@@ -221,7 +221,7 @@ list_contacts · get_contact · create_contact · update_lead_stage · list_prop
           /></label>
           <button
             id="connectBtn"
-            title="Fetch approvals, tenant, meter, agents and flow rules from IronBeat"
+            title="Fetch approvals, tenant, meter, agents and flow rules from AngelAgent"
           >
             Connect
           </button>
@@ -230,7 +230,7 @@ list_contacts · get_contact · create_contact · update_lead_stage · list_prop
           Published Spaces
           <span
             class="tip"
-            title="Small web apps published by tenant agents (IronBeat Spaces, /api/spaces). Served with a sandbox CSP; owners can review what agents have made public here."
+            title="Small web apps published by tenant agents (AngelAgent Spaces, /api/spaces). Served with a sandbox CSP; owners can review what agents have made public here."
             >?</span
           >
         </h3>
@@ -241,7 +241,7 @@ list_contacts · get_contact · create_contact · update_lead_stage · list_prop
           Audit trail
           <span
             class="tip"
-            title="Newest first from IronBeat /api/audit: who (role) did what, traceable to a prompt version and approver. Actions only — never chat content."
+            title="Newest first from AngelAgent /api/audit: who (role) did what, traceable to a prompt version and approver. Actions only — never chat content."
             >?</span
           >
         </h3>
@@ -259,7 +259,7 @@ list_contacts · get_contact · create_contact · update_lead_stage · list_prop
     </main>
     <footer>
       UnitedCore dashboard v1.4.0 · One page, highest value first · Data:
-      IronBeat/aicrm APIs when connected, otherwise bundled template/demo data.
+      AngelAgent/aicrm APIs when connected, otherwise bundled template/demo data.
     </footer>
     <script src="app.js"></script>
   </body>

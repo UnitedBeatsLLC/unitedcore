@@ -238,7 +238,7 @@ function render() {
 		],
 		[
 			"Days 1–7 Setup",
-			"Provision IronBeat tenant per layer: scoped MCP tools, memory scope, prompt overlays",
+			"Provision AngelAgent tenant per layer: scoped MCP tools, memory scope, prompt overlays",
 		],
 		[
 			"Days 8–12 Shadow Week",
@@ -309,7 +309,7 @@ async function connect() {
 			api("/api/spaces").catch(() => null),
 			api("/api/memory/backend").catch(() => null),
 		]);
-		$("connStatus").textContent = "live: IronBeat";
+		$("connStatus").textContent = "live: AngelAgent";
 		$("connStatus").className = "badge ok";
 		$("approvals").replaceChildren(
 			...(a && a.length
@@ -404,7 +404,7 @@ async function connect() {
 				? `Memory backend: ${mb.backend || mb.store || "unknown"}${mb.healthy != null ? " · healthy: " + mb.healthy : ""}${mb.facts != null ? " · facts: " + mb.facts : ""}\n\n`
 				: "") +
 			(agg
-				? `Aggregates (IronBeat /api/aggregates): sessions ${agg.sessions} (${agg.sideChats} side chats) · approvals ${agg.approvals.pending} pending/${agg.approvals.approved} approved/${agg.approvals.denied} denied · tasks ${agg.tasks.total} (${agg.tasks.objectives} objectives) · usage ${agg.usage.calls} calls, ${agg.usage.inputTokens} in/${agg.usage.outputTokens} out tokens, ${agg.usage.errors} errors · agents ${agg.agents} · push subs ${agg.pushSubscriptions}\n\n`
+				? `Aggregates (AngelAgent /api/aggregates): sessions ${agg.sessions} (${agg.sideChats} side chats) · approvals ${agg.approvals.pending} pending/${agg.approvals.approved} approved/${agg.approvals.denied} denied · tasks ${agg.tasks.total} (${agg.tasks.objectives} objectives) · usage ${agg.usage.calls} calls, ${agg.usage.inputTokens} in/${agg.usage.outputTokens} out tokens, ${agg.usage.errors} errors · agents ${agg.agents} · push subs ${agg.pushSubscriptions}\n\n`
 				: "") +
 			JSON.stringify(m, null, 1).slice(0, 1500);
 		const agentList = ag.agents || ag || [];
@@ -453,7 +453,7 @@ async function connect() {
 							),
 						),
 					)
-				: ["No Spaces published yet (agents publish via IronBeat)."]),
+				: ["No Spaces published yet (agents publish via AngelAgent)."]),
 		);
 		if (fr.rules || fr.flowRules) H.flowRules = fr.rules || fr.flowRules;
 		if (t.name) H.businessName = t.name;
@@ -461,9 +461,9 @@ async function connect() {
 	} catch (e) {
 		$("connStatus").textContent = "demo data (" + e.message + ")";
 		$("approvals").textContent =
-			"Connect IronBeat (npm --prefix ../ironbeat/backend start) to see the live approval queue. If this port answers 'not found', an unrelated listener holds it — start IronBeat with PORT=4180 and set IronBeat API to http://localhost:4180.";
+			"Connect AngelAgent (npm --prefix ../AngelAgent/backend start) to see the live approval queue. If this port answers 'not found', an unrelated listener holds it — start AngelAgent with PORT=4180 and set AngelAgent API to http://localhost:4180.";
 		$("agents").textContent =
-			"Offline: register agents via POST /api/agents/register when IronBeat is running.";
+			"Offline: register agents via POST /api/agents/register when AngelAgent is running.";
 	}
 }
 $("connectBtn").onclick = connect;
@@ -515,7 +515,7 @@ $("addRole").onsubmit = (e) => {
 	save();
 };
 $("exportBtn").onclick = () => {
-	// Mirror of scripts/validate-hierarchy.mjs: never export a config IronBeat provisioning would reject.
+	// Mirror of scripts/validate-hierarchy.mjs: never export a config AngelAgent provisioning would reject.
 	const bad = H.layers
 		.filter(
 			(l) =>

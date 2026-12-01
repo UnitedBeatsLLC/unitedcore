@@ -11,12 +11,12 @@ Extends [pilot-onboarding-runbook.md](pilot-onboarding-runbook.md): same 14-day 
 
 - [ ] Map the org chart into `hierarchy/<tenant>-hierarchy.json` in the [owner dashboard](../dashboard/index.html): owner → coordinator(s) → role agents → contractor lanes.
 - [ ] For each role agent: scoped MCP tools (least privilege), memory scope, approval classes, named approver.
-- [ ] Set flow rules with staff present (private chats employee-only; approvals owner-visible; usage owner-aggregate) — IronBeat rejects un-shown changes later.
+- [ ] Set flow rules with staff present (private chats employee-only; approvals owner-visible; usage owner-aggregate) — AngelAgent rejects un-shown changes later.
 - [ ] Write the acceptance test against **one role's** end-to-end workflow.
 
 ## 2. Days 1–7 — Setup: provision per layer, top-down
 
-- [ ] Tenant + brand in IronBeat; prompt stack platform → tenant persona → workspace → **role overlay per layer**.
+- [ ] Tenant + brand in AngelAgent; prompt stack platform → tenant persona → workspace → **role overlay per layer**.
 - [ ] Owner first: dashboard login, approval queue, aggregates. Then coordinator (descendant observation only). Then each role agent (sees only its tools/memory). Contractor lanes last, with `expires` set.
 - [ ] Messaging identities registered per layer (`coordinatorId` = parent); coordinator-main channel created; HyperNexus bus `transportId` linked where the agent has a kernel session.
 - [ ] **Exit check:** each layer logs in and sees exactly its scope; coordinator cannot open a non-descendant channel; owner cannot open a private chat.
@@ -31,5 +31,5 @@ Extends [pilot-onboarding-runbook.md](pilot-onboarding-runbook.md): same 14-day 
 ## 4. Days 13–14 — Go-live & handover
 
 - [ ] Gates narrowed to irreversible actions only; acceptance test demonstrated to the business owner on the owner dashboard.
-- [ ] Training by layer: owner (dashboard/approvals), coordinator (observation + escalation), staff (IronBeat employee app/PWA), contractors (assigned tasks only).
+- [ ] Training by layer: owner (dashboard/approvals), coordinator (observation + escalation), staff (AngelAgent employee app/PWA), contractors (assigned tasks only).
 - [ ] Post-live: seat/role changes follow request → owner approval → re-export hierarchy JSON → re-provision. Offboarding per runbook §8, including per-layer memory/audit export.

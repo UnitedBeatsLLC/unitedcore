@@ -14,7 +14,7 @@ ShiftBeat is United Beats LLC's **service business**: put a client business on a
 | Setup tiers | $500 / $950 / $1,900 |
 | Per-seat | $59 / $99 per seat/mo |
 
-- **IronBeat has no separate price** — it is the platform ShiftBeat runs on (not a second offer).
+- **AngelAgent has no separate price** — it is the platform ShiftBeat runs on (not a second offer).
 - **Open pricing conflict (Robert/Lum, unresolved):** the "$5,000 from" multi-site setup figure vs the Executive tier's $1,500–$3,500 range for the same altitude. Lum has final say on his Executive tier. Nothing price-bearing is externally usable until this is settled.
 
 ## Pilot status
@@ -23,10 +23,10 @@ ShiftBeat is United Beats LLC's **service business**: put a client business on a
 - Gated only by the **first client's signature** — Excel Legacy Realty / Hank. Robert's binary call.
 - No cash collected to date; honest baseline carries $2,100 + Dec 5 rent (see umbrella business plan).
 
-## Platform underneath (refreshed 2026-11-27)
+## Platform underneath (refreshed 2026-11-30)
 
-- **IronBeat** — whitelabel, model-agnostic agentic platform each hierarchy runs on. Now **v0.9.0** (2026-11-25): zero-dependency Node backend, PWA frontend, TormentNexus kernel wiring, subagents + transcripts, hybrid vector memory, scheduler/objectives, gateway auth, eager compaction — 37 tests. Submodule pin in this repo (`ironbeat @ 6178510`) is current vs `robertpelloni/ironbeat` HEAD.
-- **HyperNexus** — the governance engine (cross-device router, shared L2 memory, role-scoped MCP gateway, open-core MDMAtk/TormentNexus AGPL-3.0), nested under IronBeat.
+- **AngelAgent** (renamed from IronBeat at `e2316d6`, 2026-11-30) — whitelabel, model-agnostic agentic platform each hierarchy runs on. Now **v0.26.0**: zero-dependency Node backend + PWA, provisioning with hierarchy validation + per-layer Ed25519 identities, unified approvals, aggregates/audit, Spaces, Postgres/pgvector memory, Cloud Hypervisor multi-VM sandbox (guest boot, in-guest exec, snapshots/rollback), SSO-ready gateway — 51 tests. Submodule pin in this repo (`AngelAgent @ e2316d6`) is current vs `UnitedBeatsLLC/AngelAgent` HEAD.
+- **HyperNexus** — the governance engine (cross-device router, shared L2 memory, role-scoped MCP gateway, open-core MDMAtk/TormentNexus AGPL-3.0), nested under AngelAgent.
 - **RealEstateCRM** — first vertical, v0.67.29, pilot-ready on the same gating signature.
 
 ## Delivery shape ("live in 14 days")
@@ -34,7 +34,7 @@ ShiftBeat is United Beats LLC's **service business**: put a client business on a
 | Phase | Days | Output |
 |---|---|---|
 | Consult | Day 0 | $150: workflow audit, hierarchy map, fixed quote |
-| Setup | Days 1–7 | Tenant provisioned on IronBeat, roles/scopes, integrations |
+| Setup | Days 1–7 | Tenant provisioned on AngelAgent, roles/scopes, integrations |
 | Shadow Week | Days 8–12 | Agents in supervised/leave-behind mode; staff review every action |
 | Live | Days 13–14 | Gates tuned, go live, handover + training |
 
@@ -66,6 +66,6 @@ Import the PDFs into `shiftbeat/docs/assets/` from Bobbi's muse.ai Library (sour
 
 ## Repo hygiene
 
-- Submodule: `ironbeat` (gitlink only; init on demand with `git submodule update --init ironbeat`). Pin is current.
-- Clone: `git clone --recurse-submodules https://github.com/UnitedBeatsLLC/shiftbeat.git`.
-- Edit-at-source rule: change IronBeat in its own repo and push, then bump the pin upward (IronBeat → ShiftBeat → unitedbeats → workspace), one commit per parent.
+- Submodule: `AngelAgent` (gitlink only; init on demand with `git submodule update --init AngelAgent`). Pin is current.
+- Clone: `git clone --recurse-submodules https://github.com/UnitedBeatsLLC/unitedcore.git`.
+- Edit-at-source rule: change AngelAgent in its own repo and push, then bump the pin upward (AngelAgent → ShiftBeat → unitedbeats → workspace), one commit per parent.

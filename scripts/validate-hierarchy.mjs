@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Validate a UnitedCore hierarchy config before IronBeat provisioning.
+// Validate a UnitedCore hierarchy config before AngelAgent provisioning.
 // Rules are the provisioning contract in docs/HIERARCHY-CONFIG.md, enforced
-// here (client-side) and requested server-side as IronBeat R3. Fail closed:
+// here (client-side) and requested server-side as AngelAgent R3. Fail closed:
 // any error exits 1 so a bad config can never be exported/provisioned silently.
 // Usage: node scripts/validate-hierarchy.mjs [file]   (default hierarchy/example-business.json)
 import { readFileSync } from "node:fs";
@@ -31,7 +31,7 @@ for (const l of h.layers || []) {
 for (const l of h.layers || []) if (l.coordinatorId && !ids.has(l.coordinatorId)) errors.push(`${l.id}: coordinatorId '${l.coordinatorId}' is not a layer`);
 if (!(h.layers || []).some(l => l.kind === "owner")) errors.push("no owner layer");
 if (!(h.layers || []).some(l => l.kind === "coordinator")) errors.push("no coordinator layer");
-for (const r of h.flowRules || []) if (r.shownToEmployees !== true) errors.push(`flowRule ${r.topic}: shownToEmployees must be true before IronBeat accepts it`);
+for (const r of h.flowRules || []) if (r.shownToEmployees !== true) errors.push(`flowRule ${r.topic}: shownToEmployees must be true before AngelAgent accepts it`);
 
 if (errors.length) { console.error(`FAIL ${file}:\n- ${errors.join("\n- ")}`); process.exit(1); }
 console.log(`OK ${file}: ${h.layers.length} layers, ${h.flowRules?.length || 0} flow rules`);
