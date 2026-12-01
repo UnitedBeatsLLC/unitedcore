@@ -1,5 +1,12 @@
 # Changelog — shiftbeat
 
+## 1.12.9 — 2026-12-01 (cross-model consensus + pin lock + served origins)
+
+- **Consensus round via Edge CDP 9222** (muse.ai UnitedBeats hub + Gemini "Carbon"; ChatGPT open): verdict *business-ready to sign Pilot #1, not engineering-parked*; freeze net-new UI/council work. Record + decided plan: `docs/ai/planning/CONSENSUS_PLAN.md`.
+- **Pin advanced + locked:** `AngelAgent a06074c → 5de5a16` (v0.32.0) — verified **64/64 from a clean clone** (reproducibility check closed for the platform). Upstream closures reflected in the parity doc: per-VM Postgres rootfs (v0.28), system tray (v0.27), whitelabel admin (v0.29), MCP client runtime (v0.30), system-prompt stack v2 (v0.31), A2A interop spec (v0.32).
+- **`scripts/serve-dashboard.mjs`** — served localhost origin for the dashboard; `file://` downgraded to demo-only (consensus: Origin: null is an anti-pattern).
+- **Disputed-facts block** added to `docs/STATUS.md` (hub intel contradicts repo docs on payout rail, pilot prospects, $5k form — verify with Robert/Bobbi before acting).
+
 ## 1.12.8 — 2026-12-01 (coordination-channels probe card)
 
 - Dashboard System section gained a **probe card** for the coordination channels (closes the Codex-review false-green item): Edge CDP 9222 (honest reachability — CDP `/json/*` sends no CORS headers), HyperNexus kernel :7778 REST (live version/uptime from localhost origins; honest "reachable but unreadable here" from `file://` — kernel doesn't echo CORS for `Origin: null`), and HyperNexus MCP stdio (kernel's `mcpStatus` report — surfaces the real degraded state: 4 servers/4 tools, 0 connected, bridge fallback `go-local-mcp-inventory`).

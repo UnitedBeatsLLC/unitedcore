@@ -1,5 +1,12 @@
 # Handoff — ShiftBeat
 
+## 2026-12-01 (pi / gemini-3-flash-preview) — Cross-model consensus executed (v1.12.9)
+
+- **Ran the requested consensus round over Edge CDP 9222**: posted the state brief to the muse.ai **UnitedBeats** sidechat (hub), Gemini (its answer landed in the shared "AngelAgent Cross-Repo Consensus" thread — the CDP input buffer collided with the AngelAgent lane's round; Gemini "Carbon" split its answer per lane), and ChatGPT (thread "Choose Next Two Weeks" — reply still generating at plan time; fold in and amend `CONSENSUS_PLAN.md` when it lands).
+- **Consensus** (muse + Carbon): *UnitedCore is business-ready to pitch and sign Pilot #1, not engineering-parked*. Freeze net-new UI/council work for 48h; the three builds are (1) unmask + fix the MCP stdio fault, (2) advance + lock pins, (3) the **unmocked Excel Legacy Day-0→Day-14 dry run**. Robert: MSA sign-off + $1 payout test + Gates 1–3 paper rulings + hosting topology; Lum: Opportunity Snapshot + ownership split. Full record + preserved disagreements: **`docs/ai/planning/CONSENSUS_PLAN.md`**.
+- **Executed this turn (v1.12.9):** pin `a06074c → 5de5a16` (AngelAgent **v0.32.0**) verified **64/64 from a clean clone** (reproducibility check closed); `scripts/serve-dashboard.mjs` shipped (consensus: kill `file://` origins); parity doc updated with the v0.27–v0.32 closures (per-VM Postgres rootfs is DONE upstream); STATUS.md gained a **Disputed-facts block** — the muse hub claims the payout rail may work, some "live gates" are dead prospects, and a $5k form is unapproved: **verify with Robert/Bobbi before any lane acts**.
+- **Next unit (U5): the dry-run script** (provision → employee flow-rule approval → console decision → aicrm audit no-leak → teardown). Routed out: MCP stdio transport fix + Gates 1–3 enforcement → HyperNexus/AngelAgent lanes. Submodule formatter churn was stashed (`git stash` in `AngelAgent/`, labeled) before the pin move.
+
 ## 2026-12-01 (pi / gemini-3-flash-preview) — Coordination-channels probe card (v1.12.8)
 
 - **Closed the Codex-flagged false-green item.** The dashboard System section now has a live **coordination-channels probe card** (button `Probe channels`, rows for Edge CDP 9222 / HyperNexus kernel REST :7778 / HyperNexus MCP stdio). Honesty contract, tested: rows start "unchecked", green requires a parsed expected payload, and every degraded/down state names the fix.

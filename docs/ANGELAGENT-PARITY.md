@@ -30,4 +30,4 @@ Goal: AngelAgent (agentic platform, in its own repo) is capable of everything mu
 
 ## Open gaps (honest)
 
-Per-VM Postgres guest rootfs, council reconciliation UI, hosting decision — AngelAgent-repo items, Robert/hosting-gated; tracked in `../angelagent/TODO.md`, not duplicated here. (Closed along the way: Web Push v0.11.0, pgvector v0.20.0, guest boot v0.22.0, persistent disks v0.23.0, in-guest exec v0.24.0, multi-VM v0.25.0, snapshot rollback v0.26.0.)
+Council reconciliation UI and the hosting decision remain AngelAgent-repo / Robert-gated; tracked in `../AngelAgent/TODO.md`, not duplicated here. (Closed along the way: Web Push v0.11.0, pgvector v0.20.0, guest boot v0.22.0, persistent disks v0.23.0, in-guest exec v0.24.0, multi-VM v0.25.0, snapshot rollback v0.26.0, **per-VM Postgres rootfs v0.28.0**, whitelabel admin v0.29.0, MCP client runtime v0.30.0, system-prompt stack v2 v0.31.0, A2A interop spec v0.32.0.) Platform pin is `AngelAgent @ 5de5a16` (v0.32.0, 64/64 verified from a clean clone 2026-12-01).

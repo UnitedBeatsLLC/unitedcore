@@ -23,6 +23,15 @@ ShiftBeat is United Beats LLC's **service business**: put a client business on a
 - Gated only by the **first client's signature** — Excel Legacy Realty / Hank. Robert's binary call.
 - No cash collected to date; honest baseline carries $2,100 + Dec 5 rent (see umbrella business plan).
 
+## Disputed facts — VERIFY with Robert/Bobbi before acting (2026-12-01)
+
+The muse.ai UnitedBeats hub warned that "the fleet is planning from a shared picture that no longer matches reality." Until each item is verified, **do not act on either version** (see [CONSENSUS_PLAN.md](ai/planning/CONSENSUS_PLAN.md)):
+
+1. **Payout rail** — this doc set says Mercury payout blocked; the hub says "a working payout rail reported as blocked" (may work now; the $1 funded-card test settles it).
+2. **Pilot prospects** — this doc treats Excel Legacy/Hank as the live gate; the hub warns "dead prospects carried as live gates."
+3. **$5,000 money-back form** — hub reports it "ready but unapproved."
+4. **Version drift** — briefs hours apart have disagreed; prefer commit ids over version numbers.
+
 ## Platform underneath (refreshed 2026-11-30)
 
 - **AngelAgent** (renamed from AngelAgent at `e2316d6`, 2026-11-30) — whitelabel, model-agnostic agentic platform each hierarchy runs on. Now **v0.26.0**: zero-dependency Node backend + PWA, provisioning with hierarchy validation + per-layer Ed25519 identities, unified approvals, aggregates/audit, Spaces, Postgres/pgvector memory, Cloud Hypervisor multi-VM sandbox (guest boot, in-guest exec, snapshots/rollback), SSO-ready gateway — 51 tests. Submodule pin in this repo (`AngelAgent @ e2316d6`) is current vs `UnitedBeatsLLC/AngelAgent` HEAD.

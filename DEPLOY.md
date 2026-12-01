@@ -9,6 +9,7 @@ npm --prefix aicrm install                 # once; copy aicrm/.env.example -> ai
 npm --prefix aicrm run dev                 # aicrm on http://localhost:3007
 npm --prefix ..\AngelAgent\backend start     # AngelAgent on http://localhost:4173 (sibling checkout or submodule)
 # HyperNexus kernel expected on http://localhost:7778 (hypernexus-go; start from the HyperNexus checkout)
+node scripts/serve-dashboard.mjs           # dashboard on http://localhost:4199 (served origin — do this)
 ```
 
-Open `dashboard/index.html` from disk → **System & privacy → Connect** (AngelAgent), then **CRM Pipeline → Load pipeline** (aicrm, login-gated). Heavy processes: start them BelowNormal (`Start-Process -WindowStyle Hidden` + `(Get-Process node).PriorityClass='BelowNormal'`) on shared machines. Production hosting is Robert's open call (Hetzner first candidate in AngelAgent's spec); there is no production deployment of this dashboard yet — do not claim one.
+Open **`http://localhost:4199/dashboard/index.html`** (served) → **System & privacy → Connect** (AngelAgent), then **CRM Pipeline → Load pipeline** (aicrm, login-gated). Opening `dashboard/index.html` straight from disk (`file://`) still renders demo data, but Connect and the channel probes degrade honestly — the HyperNexus kernel echoes CORS for localhost origins, not `Origin: null` (cross-model consensus 2026-12-01: use the served origin; `file://` is demo-only). Heavy processes: start them BelowNormal (`Start-Process -WindowStyle Hidden` + `(Get-Process node).PriorityClass='BelowNormal'`) on shared machines. Production hosting is Robert's open call (Hetzner first candidate in AngelAgent's spec); there is no production deployment of this dashboard yet — do not claim one.
