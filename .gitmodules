@@ -1,6 +1,6 @@
-[submodule "ironbeat"]
-	path = ironbeat
-	url = https://github.com/robertpelloni/ironbeat.git
+[submodule "AngelAgent"]
+	path = AngelAgent
+	url = https://github.com/UnitedBeatsLLC/AngelAgent.git
 [submodule "aicrm"]
 	path = aicrm
 	url = https://github.com/RealEstateCRMLLC/aicrm.git
