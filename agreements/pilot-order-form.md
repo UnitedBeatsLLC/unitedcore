@@ -3,8 +3,8 @@
 > **DRAFT for Robert's review — counsel review before sending. Not externally usable until Robert approves.**
 > Synthesized 2026-12-01 from the cross-model council (ChatGPT gpt-6.2-sol + NVIDIA Nemotron-3-Ultra + DeepSeek) — both external advisors independently converged on this exact shape: **one workflow, one fixed fee, binary acceptance test, no auto-renewal, hard decision date.**
 
-**Customer:** Excel Legacy Realty Team (legal entity: \_\_\_\_\_\_\_\_\_\_)
-**Customer contact:** Hank \_\_\_\_\_\_\_\_\_\_, \_\_\_\_\_\_\_\_\_\_ (title)
+**Customer:** \_\_\_\_\_\_\_\_\_\_ (legal entity: \_\_\_\_\_\_\_\_\_\_)
+**Customer contact:** \_\_\_\_\_\_\_\_\_\_ \_\_\_\_\_\_\_\_\_\_, \_\_\_\_\_\_\_\_\_\_ (title)
 **Provider:** United Beats LLC (Michigan #900307241) d/b/a UnitedCore
 **Pilot window:** \_\_\_\_\_ to \_\_\_\_\_ (30 calendar days from kickoff)
 
@@ -39,11 +39,13 @@ Provider processes Client data solely to perform the scope above; pilot data del
 
 **Please sign by \_\_\_\_\_ (5 business days)** to reserve the start date. If that date passes, this order expires and a new schedule requires fresh agreement.
 
-| Excel Legacy Realty Team | United Beats LLC (UnitedCore) |
+| \_\_\_\_\_\_\_\_\_\_ (Customer) | United Beats LLC (UnitedCore) |
 |---|---|
-| \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Hank \_\_\_\_\_\_\_\_\_\_, Owner | \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Robert Pelloni, Managing Member |
+| \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \_\_\_\_\_\_\_\_\_\_ \_\_\_\_\_\_\_\_\_, Owner | \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Robert Pelloni, Managing Member |
 | Date: \_\_\_\_\_\_\_\_\_\_ | Date: \_\_\_\_\_\_\_\_\_\_ |
 
 ---
 
 *Appendix A (fill before sending): the client's definition of "qualified", lead sources, CRM name, the 5 agents, business hours, and the escalation contact. Companion docs: `pilot-msa.md` (full terms), `onboarding/pilot-onboarding-runbook.md` (delivery).*
+
+*Retarget note (2026-12-01): this form is a TEMPLATE — originally drafted for Excel Legacy/Hank, which is off the pipeline per Robert’s ground truth (muse ratification). Near-term use: the Dan Kennedy demo (Fri Dec 4) and Lum’s brokerage prospects. Fill per prospect.*
