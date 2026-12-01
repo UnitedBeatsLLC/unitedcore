@@ -1,24 +1,38 @@
 # Changelog — shiftbeat
 
+## 1.12.5 — 2026-11-30 (per-business onboarding + render hardening)
+
+- **Fix:** onboarding progress was a single global browser key while the business switcher promised "switching never mixes … onboarding progress" — now stored per business (`unitedcore-onboarding:<tenantId>`) with a one-time legacy migration, and the toggle persists the exported `onboarding.phase`.
+- **Fix:** Reset to template kept FALLBACK's `example-business` tenantId, desyncing `byId` keys from `tenantId` (switching back would crash); reset now keeps the business identity and clears only its own progress; Delete removes its progress key.
+- **Hardening:** all 11 `innerHTML` render sinks rewritten to DOM APIs (textContent/setAttribute) and every `JSON.parse` guarded; hostile names/API strings can no longer inject markup.
+- **Tests:** `tests/dashboard-onboarding-storage.test.mjs` (7/7, fake-DOM harness loading the real app.js: isolation, migration, reset, delete, XSS-safety, element-id contract).
+
 ## 1.8.0 — 2026-11-30 (IronBeat coordination answered)
+
 - IronBeat v0.15.0 accepted all coordination asks (R3 provisioning, per-layer identities, privacy, R4 queue); pin bumped to `2958a54`; dashboard Provision button; reply in `coordination/IRONBEAT-COORDINATION.md`.
 
 ## 1.7.0 — 2026-11-30 (IronBeat v0.13 surface)
+
 - IronBeat `/api/aggregates` + `/api/audit` wired into dashboard; validator test suite 5/5.
 
 ## 1.6.0 — 2026-11-30 (hierarchy validator)
+
 - `scripts/validate-hierarchy.mjs` + dashboard export guard.
 
 ## 1.5.0 — 2026-11-30 (actionable approvals)
+
 - Approve/Deny buttons via IronBeat `/api/approvals/{id}/decide`; aicrm tests 50/50 at pin.
 
 ## 1.4.0 — 2026-11-30 (one-page dashboard)
+
 - Dashboard consolidated to one value-ordered page with tooltips; ROADMAP/VISION/MEMORY/DEPLOY/IDEAS added; hourly cron scheduled.
 
 ## 1.3.0 — 2026-11-30 (aicrm submodule)
+
 - `aicrm` submodule @ `517b984` integrated as owner CRM console (dashboard CRM view, scoped `aicrm.*` tools).
 
 ## 1.2.0 — 2026-11-30 (owner dashboard + hierarchy)
+
 - Owner dashboard, hierarchy config contract, hierarchy-aware onboarding, IronBeat parity matrix, coordination file.
 
 ## 1.1.1 — 2026-11-27 (pilot contract + onboarding runbook)

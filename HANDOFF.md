@@ -1,5 +1,14 @@
 # Handoff — ShiftBeat
 
+## 2026-11-30 (late — pi / gemini-3-flash-preview) — Per-business onboarding fix + render hardening (v1.12.5)
+
+- **Redid the Muse autopilot's lost final check** (its last turn was orphaned by a process crash mid-verification of the multi-business switcher): the tooltip promised "switching never mixes … onboarding progress" but progress was one global key — confirmed bug. Now `unitedcore-onboarding:<tenantId>` with one-time legacy migration (matched via the legacy hierarchy mirror); the toggle also persists `onboarding.phase` (was render-only until the next unrelated save).
+- **Related identity bug fixed:** Reset to template stamped FALLBACK's `example-business` tenantId over the active business, desyncing `byId` keys from `tenantId` (switching to it would crash the dashboard). Reset now preserves id + name and clears only that business's progress; Delete removes the orphaned progress key.
+- **Render hardening (pi-lens blockers):** all 11 `innerHTML` sinks in `dashboard/app.js` rewritten to DOM-API rendering (`h()` builder + textContent/setAttribute/replaceChildren); all `JSON.parse` guarded. Hostile layer/business/API strings can no longer inject markup.
+- **Tests:** `tests/dashboard-onboarding-storage.test.mjs` **7/7** (fake-DOM harness that loads the real app.js: isolation, migration, reset, delete, XSS-safety, element-id contract); validator suite still **5/5**. Run per file: `node --test tests/<file>` (`node --test tests/` mis-resolves on this Node 22).
+- **Cross-harness sweep this session** (Muse, DeepSeek-pi, Codex, Gemini, Antigravity, Claude, Qwen): the substance matches this repo's docs; two notes — a sibling pi session in `unitedbeats` was live at ~00:50 doing the umbrella catch-up (pin-drift check green: ironbeat `f20b650`, HyperNexus `83a558256`), and the Nov-27 Codex strategic review's headline is unchanged: close one paid single-site pilot (2-business-day yes/no + fallback), prove the Mercury/Stripe collection path in parallel.
+- **Concurrent rebrand in flight, untouched here:** mid-session a parallel lane staged an IronBeat → **AngelAgent** rebrand (submodule dir + `.gitmodules` URL now `UnitedBeatsLLC/AngelAgent`, doc renames `*-IRONBEAT-*` → `*-ANGELAGENT-*`, content rewrites unstaged). Left staged/unstaged for its owner — this commit is pathspec-scoped to the dashboard fix only. Whoever lands the rebrand: sweep the remaining `IronBeat` references (docs, dashboard copy, this file) and keep the submodule pin `f20b650` semantics.
+
 ## 2026-11-30 (autopilot run 6) — IronBeat v0.18 pin; aicrm install blocked (v1.9.0)
 
 - IronBeat v0.18.0 (Spaces; bus DONE `bm-mx367win`): pin bumped to `21398af`, tests verified in-submodule **46/46**.

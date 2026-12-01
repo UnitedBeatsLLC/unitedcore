@@ -1,5 +1,7 @@
 # Version
 
+**1.12.5** — 2026-11-30. Dashboard storage + rendering hardening: onboarding progress is now truly per business (`unitedcore-onboarding:<tenantId>`, legacy key migrates in) as the switcher tooltip promised; the phase toggle now persists `onboarding.phase`; Reset to template keeps the business id/name and clears only its own progress (it used to stamp `example-business` over the id, desyncing the store); Delete removes the orphaned progress key. All 11 `innerHTML` render sinks replaced with DOM-API rendering and every `JSON.parse` guarded (no markup injection from owner/agent/API strings). New committed suite `tests/dashboard-onboarding-storage.test.mjs` **7/7** (fake-DOM harness loading the real app.js); validator tests still **5/5**. Redoes the autopilot's final check that was lost to a process crash.
+
 **1.12.4** — 2026-11-30. IronBeat pin bumped to v0.26.0 (`f20b650`, 51/51): VM snapshot rollback/restore through the API, proven live.
 
 **1.12.3** — 2026-11-30. IronBeat pin bumped to v0.25.0 (`aa0ae79`, 51/51): multi-VM supervisor — concurrent per-user VMs, snapshot pause/resume proven live.
