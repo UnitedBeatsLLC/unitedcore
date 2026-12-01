@@ -1,5 +1,10 @@
 # Changelog — shiftbeat
 
+## 1.12.8 — 2026-12-01 (coordination-channels probe card)
+
+- Dashboard System section gained a **probe card** for the coordination channels (closes the Codex-review false-green item): Edge CDP 9222 (honest reachability — CDP `/json/*` sends no CORS headers), HyperNexus kernel :7778 REST (live version/uptime from localhost origins; honest "reachable but unreadable here" from `file://` — kernel doesn't echo CORS for `Origin: null`), and HyperNexus MCP stdio (kernel's `mcpStatus` report — surfaces the real degraded state: 4 servers/4 tools, 0 connected, bridge fallback `go-local-mcp-inventory`).
+- Honesty contract: rows start "unchecked", green requires a parsed expected payload, down/unreadable states name the fix (e.g. `--remote-debugging-port=9222`). Verified live from both a localhost origin and `file://`. Suite 10/10 (two new probe tests).
+
 ## 1.12.7 — 2026-12-01 (CORS fix at source + live-payload render fixes)
 
 - **Live e2e verified** the owner dashboard against the renamed AngelAgent backend (all 9 API surfaces 200, Connect renders live data). Exposed: the platform API had **no CORS support at all**, so the documented "open from disk, Connect" flow failed from `file://` ("Failed to fetch").

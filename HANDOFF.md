@@ -1,5 +1,12 @@
 # Handoff — ShiftBeat
 
+## 2026-12-01 (pi / gemini-3-flash-preview) — Coordination-channels probe card (v1.12.8)
+
+- **Closed the Codex-flagged false-green item.** The dashboard System section now has a live **coordination-channels probe card** (button `Probe channels`, rows for Edge CDP 9222 / HyperNexus kernel REST :7778 / HyperNexus MCP stdio). Honesty contract, tested: rows start "unchecked", green requires a parsed expected payload, and every degraded/down state names the fix.
+- **What probing revealed (now visible to owners):** CDP `/json/*` sends no CORS headers (reachability is all a page can prove); the kernel echoes CORS for **any localhost origin but not `Origin: null`** (so from `file://` the card honestly downgrades to "reachable but unreadable here"); and `GET /api/system/status` exposes `data.mcpStatus` — the live state is **degraded: 4 servers/4 tools inventoried, 0 connected, bridge falling back to `go-local-mcp-inventory`** (the known MCP stdio outage, in data form).
+- **Verified live in both origins** (brief `python -m http.server` on :4199 → kernel row "live — hypernexus-go 1.0.88, up 258 min", MCP "degraded"; `file://` → kernel "reachable but unreadable here", MCP "unknown — per-process"). Suite **10/10** (two new probe tests) + validator 5/5.
+- **Follow-ups the probe surfaced:** (a) HyperNexus-lane: echo CORS for `Origin: null` (or serve the dashboard from a localhost origin) so file:// gets kernel versions; (b) HyperNexus-lane: fix the MCP stdio bridge (`pipe is being closed, os error 232`) — the fallback inventory masks it as "initialized"; (c) optional CSS states for the probe rows (`ok`/`warn`/`down` classes are set).
+
 ## 2026-12-01 (pi / gemini-3-flash-preview) — Live e2e vs renamed backend; CORS fixed at source (v1.12.7)
 
 - **End-to-end verified the owner dashboard against the live renamed AngelAgent backend** (booted `AngelAgent/backend` on :4180, BelowNormal, my PID, stopped clean after): all 9 API surfaces the dashboard consumes return 200 (`"service":"angelagent"` v0.26.0), and the UI renders live approvals/agents/spaces/meter/audit/flow-rules.

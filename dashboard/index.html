@@ -235,6 +235,23 @@ list_contacts · get_contact · create_contact · update_lead_stage · list_prop
           >
         </h3>
         <div id="spaces">—</div>
+        <h3>
+          Coordination channels
+          <span
+            class="tip"
+            title="Probed live on demand — never assumed green. Edge CDP 9222 drives the cross-chat coordination browser; the HyperNexus kernel on :7778 carries the session bus and memory (its REST answers localhost origins; MCP stdio is per-process and reported by the kernel when readable)."
+            >?</span
+          >
+        </h3>
+        <button
+          id="chanProbeBtn"
+          title="Probe each channel right now — gray means unchecked, green means a verified good response"
+        >
+          Probe channels
+        </button>
+        <div id="chanCdp">—</div>
+        <div id="chanKernel">—</div>
+        <div id="chanMcp">—</div>
         <h3>Information-flow rules</h3>
         <div id="flowRules">—</div>
         <h3>

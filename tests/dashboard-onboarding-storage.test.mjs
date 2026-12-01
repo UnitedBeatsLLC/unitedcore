@@ -77,7 +77,9 @@ function boot(storage, opts = {}) {
 		localStorage: storage,
 		document: doc,
 		structuredClone: (o) => JSON.parse(JSON.stringify(o)),
-		fetch: opts.fetchImpl || (() => Promise.resolve({ ok: false, json: async () => null })),
+		fetch:
+			opts.fetchImpl ||
+			(() => Promise.resolve({ ok: false, json: async () => null })),
 		prompt: () => opts.newBusinessName ?? null,
 		confirm: () => true,
 		alert: () => {},
@@ -259,7 +261,13 @@ test("connect() handles live payload shapes: no [object Object], rules stay expo
 		"/api/tenant": { id: "demo", name: "Demo Business" },
 		"/api/meter": [],
 		"/api/agents": [
-			{ id: "a1", role: "coordinator", platform: "angelagent", machine: "", stale: false },
+			{
+				id: "a1",
+				role: "coordinator",
+				platform: "angelagent",
+				machine: "",
+				stale: false,
+			},
 		],
 		"/api/flow-rules": {
 			rules: [
@@ -294,11 +302,20 @@ test("connect() handles live payload shapes: no [object Object], rules stay expo
 	const textOf = (id) =>
 		ui
 			.nodes(id)
-			.flatMap((n) => [n.textContent, ...(n.kids || []).filter((x) => typeof x === "string")])
+			.flatMap((n) => [
+				n.textContent,
+				...(n.kids || []).filter((x) => typeof x === "string"),
+			])
 			.join("");
 	const auditText = textOf("audit");
-	assert.ok(!auditText.includes("[object Object]"), "audit detail must not render [object Object]");
-	assert.ok(auditText.includes("Owner Test Space"), "object detail renders as JSON text");
+	assert.ok(
+		!auditText.includes("[object Object]"),
+		"audit detail must not render [object Object]",
+	);
+	assert.ok(
+		auditText.includes("Owner Test Space"),
+		"object detail renders as JSON text",
+	);
 	const flowText = textOf("flowRules");
 	assert.ok(
 		flowText.includes("shown to employees: true"),
@@ -310,4 +327,71 @@ test("connect() handles live payload shapes: no [object Object], rules stay expo
 		rules.every((r) => r.shownToEmployees === true),
 		"synced rules stay export-valid",
 	);
+});
+
+test("channel probe: unchecked default, dead channels never show green", async () => {
+	const s = makeStorage();
+	const ui = boot(s, {
+		fetchImpl: () => Promise.reject(new TypeError("Failed to fetch")),
+	});
+	const textOf = (id) =>
+		ui
+			.nodes(id)
+			.flatMap((n) => [n.textContent, ...(n.kids || []).filter((x) => typeof x === "string")])
+			.join("");
+	// Idle: all rows unchecked before any probe — never assumed green.
+	for (const id of ["chanCdp", "chanKernel", "chanMcp"])
+		assert.ok(textOf(id).includes("unchecked"), `${id} starts unchecked`);
+	await ui.el("chanProbeBtn").onclick();
+	assert.ok(textOf("chanCdp").includes("unreachable"), "dead CDP shows unreachable");
+	assert.ok(textOf("chanKernel").includes("unreachable"), "dead kernel shows unreachable");
+	const mcp = textOf("chanMcp");
+	assert.ok(mcp.includes("unknown") && mcp.includes("per-process"), "MCP is honest about being unprobeable");
+	for (const id of ["chanCdp", "chanKernel", "chanMcp"])
+		assert.ok(!textOf(id).includes("live"), `${id} never claims live when nothing answered`);
+});
+
+test("channel probe: green requires a parsed payload; MCP fallback surfaces as degraded", async () => {
+	const s = makeStorage();
+	const ui = boot(s, {
+		fetchImpl: (url) => {
+			const u = String(url);
+			if (u.includes(":9222")) return Promise.resolve({ ok: false, json: async () => null });
+			if (u.includes("/api/health"))
+				return Promise.resolve({ ok: true, json: async () => ({ ok: true, service: "hypernexus-go", version: "1.0.88", uptimeSec: 600 }) });
+			if (u.includes("/api/system/status"))
+				return Promise.resolve({
+					ok: true,
+					json: async () => ({
+						data: {
+							mcpStatus: {
+								bridge: { fallback: "go-local-mcp-inventory", procedure: "mcp.getStatus" },
+								connectedCount: 0,
+								initialized: true,
+								serverCount: 4,
+								toolCount: 4,
+							},
+						},
+					}),
+				});
+			return Promise.reject(new TypeError("Failed to fetch"));
+		},
+	});
+	const textOf = (id) =>
+		ui
+			.nodes(id)
+			.flatMap((n) => [n.textContent, ...(n.kids || []).filter((x) => typeof x === "string")])
+			.join("");
+	await ui.el("chanProbeBtn").onclick();
+	const cdp = textOf("chanCdp");
+	assert.ok(cdp.includes("reachable"), "CDP reachability is what a page can prove");
+	assert.ok(!cdp.includes("live"), "CDP never claims more than reachability");
+	const kernel = textOf("chanKernel");
+	assert.ok(kernel.includes("live") && kernel.includes("1.0.88"), "kernel green on parsed ok payload");
+	assert.ok(kernel.includes("10 min"), "kernel shows uptime");
+	const mcp = textOf("chanMcp");
+	assert.ok(mcp.includes("degraded"), "bridge fallback is degraded, not green");
+	assert.ok(mcp.includes("go-local-mcp-inventory"), "fallback target is named");
+	assert.ok(mcp.includes("4 servers / 4 tools"), "inventory counts shown");
+	assert.ok(!mcp.includes("live"), "0-connected fallback is never green");
 });
