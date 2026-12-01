@@ -291,7 +291,13 @@ function render() {
 				{ class: "layer", style: "--d:0" },
 				h("b", {}, r.topic),
 				" → " + r.visibility + " ",
-				h("small", {}, "shown to employees: " + r.shownToEmployees),
+				h(
+					"small",
+					{},
+					r.shownToEmployees !== undefined
+						? "shown to employees: " + r.shownToEmployees
+						: r.description || "",
+				),
 			),
 		),
 	);
@@ -392,7 +398,11 @@ async function connect() {
 								{},
 								(x.role || "") +
 									" " +
-									(x.detail || "") +
+									(x.detail == null
+									? ""
+									: typeof x.detail === "string"
+										? x.detail
+										: JSON.stringify(x.detail)) +
 									(x.ts ? " · " + new Date(x.ts).toLocaleString() : ""),
 							),
 						),
@@ -455,7 +465,13 @@ async function connect() {
 					)
 				: ["No Spaces published yet (agents publish via AngelAgent)."]),
 		);
-		if (fr.rules || fr.flowRules) H.flowRules = fr.rules || fr.flowRules;
+		// Platform-served rules carry `visibility`/`description` but not the
+		// contract's `shownToEmployees`; its PUT enforces notifyEmployees=true,
+		// so served rules were already shown — map to true to keep Export valid.
+		if (fr.rules || fr.flowRules)
+			H.flowRules = (fr.rules || fr.flowRules).map((r) =>
+				r.shownToEmployees === undefined ? { ...r, shownToEmployees: true } : r,
+			);
 		if (t.name) H.businessName = t.name;
 		save();
 	} catch (e) {

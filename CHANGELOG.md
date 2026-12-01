@@ -1,5 +1,11 @@
 # Changelog — shiftbeat
 
+## 1.12.7 — 2026-12-01 (CORS fix at source + live-payload render fixes)
+
+- **Live e2e verified** the owner dashboard against the renamed AngelAgent backend (all 9 API surfaces 200, Connect renders live data). Exposed: the platform API had **no CORS support at all**, so the documented "open from disk, Connect" flow failed from `file://` ("Failed to fetch").
+- **Platform fix at source** (`UnitedBeatsLLC/AngelAgent` `a06074c`, suite 52/52): echo-origin `Access-Control-*` headers + 204 preflight + regression test. Submodule pin bumped.
+- **Dashboard shape fixes** (each live-observed): audit object details rendered `[object Object]` → JSON text; platform flow rules rendered "shown to employees: undefined" → description fallback; Connect's rule sync now maps to the contract shape (`shownToEmployees: true`, truthful — the platform enforces notifyEmployees=true before serving) so Export stays validator-clean. Suite now 8/8.
+
 ## 1.12.6 — 2026-11-30 (AngelAgent rename landed)
 
 - Platform rename **IronBeat → AngelAgent** adopted (upstream `e2316d6`, `UnitedBeatsLLC/AngelAgent`, ex-`robertpelloni/ironbeat`): structural rename landed from a concurrent lane as `0117666` (submodule dir/URL + pin bump to `e2316d6`, 51/51 verified via `node tools/verify.mjs backend`), completed here by sweeping all live references across 21 files — including the broken `../ironbeat/backend` run paths, now `../AngelAgent/backend`. Historical entries in this file keep the old name.

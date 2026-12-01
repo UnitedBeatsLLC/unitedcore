@@ -77,7 +77,7 @@ function boot(storage, opts = {}) {
 		localStorage: storage,
 		document: doc,
 		structuredClone: (o) => JSON.parse(JSON.stringify(o)),
-		fetch: () => Promise.resolve({ ok: false, json: async () => null }),
+		fetch: opts.fetchImpl || (() => Promise.resolve({ ok: false, json: async () => null })),
 		prompt: () => opts.newBusinessName ?? null,
 		confirm: () => true,
 		alert: () => {},
@@ -251,4 +251,63 @@ test("every element id referenced by app.js exists in index.html", () => {
 	);
 	for (const id of new Set(ids))
 		assert.ok(html.includes(`id="${id}"`), `index.html missing #${id}`);
+});
+
+test("connect() handles live payload shapes: no [object Object], rules stay export-valid", async () => {
+	const payloads = {
+		"/api/approvals": [],
+		"/api/tenant": { id: "demo", name: "Demo Business" },
+		"/api/meter": [],
+		"/api/agents": [
+			{ id: "a1", role: "coordinator", platform: "angelagent", machine: "", stale: false },
+		],
+		"/api/flow-rules": {
+			rules: [
+				{
+					topic: "private-chats",
+					visibility: "employee-only",
+					description: "Employee chats are protected.",
+				},
+			],
+		},
+		"/api/audit?limit=20": [
+			{
+				action: "space.published",
+				ts: 1764500000000,
+				detail: { spaceId: "s1", name: "Owner Test Space" },
+			},
+		],
+		"/api/spaces": [],
+		"/api/memory/backend": { backend: "local-store", ok: true },
+	};
+	const s = makeStorage();
+	const ui = boot(s, {
+		fetchImpl: (url) => {
+			const path = String(url).replace(/^https?:\/\/[^/]+/, "");
+			if (path in payloads)
+				return Promise.resolve({ ok: true, json: async () => payloads[path] });
+			return Promise.resolve({ ok: false, json: async () => null });
+		},
+	});
+	await ui.el("connectBtn").onclick();
+	assert.equal(ui.el("connStatus").textContent, "live: AngelAgent");
+	const textOf = (id) =>
+		ui
+			.nodes(id)
+			.flatMap((n) => [n.textContent, ...(n.kids || []).filter((x) => typeof x === "string")])
+			.join("");
+	const auditText = textOf("audit");
+	assert.ok(!auditText.includes("[object Object]"), "audit detail must not render [object Object]");
+	assert.ok(auditText.includes("Owner Test Space"), "object detail renders as JSON text");
+	const flowText = textOf("flowRules");
+	assert.ok(
+		flowText.includes("shown to employees: true"),
+		"platform rules map to the contract shape for display",
+	);
+	// The synced rules must keep the export contract (validator requires true).
+	const rules = bizStore(s).byId["example-business"].flowRules;
+	assert.ok(
+		rules.every((r) => r.shownToEmployees === true),
+		"synced rules stay export-valid",
+	);
 });
