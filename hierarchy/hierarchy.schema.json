@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "UnitedCore Hierarchy Config",
-  "description": "Machine-readable agentic hierarchy for one client business. Consumed by the UnitedCore owner dashboard (editor/export) and IronBeat tenant provisioning (roles, scopes, approval gates, flow rules). Employee-private default: owner surfaces get approvals + aggregates, never private chat content.",
+  "description": "Machine-readable agentic hierarchy for one client business. Consumed by the UnitedCore owner dashboard (editor/export) and AngelAgent tenant provisioning (roles, scopes, approval gates, flow rules). Employee-private default: owner surfaces get approvals + aggregates, never private chat content.",
   "type": "object",
   "required": ["tenantId", "businessName", "layers"],
   "properties": {

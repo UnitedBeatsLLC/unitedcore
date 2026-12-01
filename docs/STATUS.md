@@ -25,7 +25,7 @@ ShiftBeat is United Beats LLC's **service business**: put a client business on a
 
 ## Platform underneath (refreshed 2026-11-30)
 
-- **AngelAgent** (renamed from IronBeat at `e2316d6`, 2026-11-30) — whitelabel, model-agnostic agentic platform each hierarchy runs on. Now **v0.26.0**: zero-dependency Node backend + PWA, provisioning with hierarchy validation + per-layer Ed25519 identities, unified approvals, aggregates/audit, Spaces, Postgres/pgvector memory, Cloud Hypervisor multi-VM sandbox (guest boot, in-guest exec, snapshots/rollback), SSO-ready gateway — 51 tests. Submodule pin in this repo (`AngelAgent @ e2316d6`) is current vs `UnitedBeatsLLC/AngelAgent` HEAD.
+- **AngelAgent** (renamed from AngelAgent at `e2316d6`, 2026-11-30) — whitelabel, model-agnostic agentic platform each hierarchy runs on. Now **v0.26.0**: zero-dependency Node backend + PWA, provisioning with hierarchy validation + per-layer Ed25519 identities, unified approvals, aggregates/audit, Spaces, Postgres/pgvector memory, Cloud Hypervisor multi-VM sandbox (guest boot, in-guest exec, snapshots/rollback), SSO-ready gateway — 51 tests. Submodule pin in this repo (`AngelAgent @ e2316d6`) is current vs `UnitedBeatsLLC/AngelAgent` HEAD.
 - **HyperNexus** — the governance engine (cross-device router, shared L2 memory, role-scoped MCP gateway, open-core MDMAtk/TormentNexus AGPL-3.0), nested under AngelAgent.
 - **RealEstateCRM** — first vertical, v0.67.29, pilot-ready on the same gating signature.
 
