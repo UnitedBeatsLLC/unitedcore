@@ -26,6 +26,17 @@
 
 Round posted (thread `chatgpt.com/c/6b0f3819`, "Choose Next Two Weeks"); response was still generating at plan time — fold in when it lands and amend this file.
 
+## ROUND 2 (2026-12-02, fleet-run) — RATIFIED DIRECTION
+
+A newer round run from the `unitedbeats` lane (Claude brief + Bobbi positions + Gemini ratification + ChatGPT leg) **supersedes round 1's open questions**. Canonical synthesis: sibling repo `unitedbeats/docs/CONSENSUS_2026-12-02.md`. Key rulings:
+
+- **December objective: one customer purchase + onboard + use.** Effort split **60% pilot path / 20% RealEstateCRM upkeep / 10% core-as-pilot-demands / 10% keep-green**. ChatGPT: "become a company that sells something, not an organization that produces increasingly impressive software."
+- **Three builds:** (1) demo reliability (Dec 4 Dan Kennedy — nearer gate), (2) tenant-isolation negative-test proof pack, (3) commercial pipeline on canon prices.
+- **Tenant-zero = single next milestone, everything else frozen** (AngelAgent-only freeze; any component serving as tenant-zero substrate inherits it). Binary acceptance test (one sentence): *United Beats runs its own real daily operations — one actual client-facing workflow with real data, real auth, real billing path — on AngelAgent for seven consecutive days with zero cross-tenant incidents, zero silent fallbacks to mock/canned behavior, and zero manual kernel-side interventions, verified from logs by someone other than the lane that built it.*
+- **No more consensus rounds until after Dan Kennedy** (meta-work cut accepted). Bobbi's guardrail: **lane-adopted ≠ Robert-ratified** — the synthesis is fleet working state until Robert rules in main chat.
+- **Resolved disputed facts** (Bobbi corrections, unitedbeats `2f6d452`): Mercury payout rail **live since Nov 29** (only the $1 test charge open); the $5k money-back form is **UNAPPROVED/off-ready pending Robert**; pricing confirmed Nov 22–25 (Lum's tiers final say).
+- **unitedcore's executed slice (v1.12.11):** `scripts/dry-run-preflight.mjs` — live breakage list for the tenant-zero dry run + Dec 4 demo (5/7 healthy; gaps: MCP tools/call 503 known fault, aicrm dev service not started).
+
 ## Consensus (models that answered) + preserved disagreements
 
 **Consensus statement:** UnitedCore is *business-ready to pitch and sign Pilot #1, not engineering-parked*. The next 48 hours of agent work **freeze net-new UI/council features** and instead: **unmask/fix the HyperNexus MCP stdio link**, **advance + lock the AngelAgent pin (v0.26 → v0.32.0+)**, **replace file:// dashboard execution with served HTTP origins**, and **execute an unmocked end-to-end Excel Legacy dry run**, while Robert finalizes the MSA and the paper security rulings. Business state must be re-verified against a canonical document before the next brief (hub item 5).
@@ -45,7 +56,7 @@ Round posted (thread `chatgpt.com/c/6b0f3819`, "Choose Next Two Weeks"); respons
 | 3 | Unmask the MCP fallback (explicit degraded banner + probe card) | unitedcore | **DONE (v1.12.8)**; transport fix routed to HyperNexus lane |
 | 4 | Fix HyperNexus MCP stdio transport (`pipe is being closed, os error 232`) | HyperNexus lane | ROUTED |
 | 5 | Tenant-isolation negative-test suite + fix findings (v0.9.0 flaws) | AngelAgent lane (Gates 1–3) | ROUTED (their SUBAGENT_PLAN) |
-| 6 | Excel Legacy Day-0→Day-14 unmocked dry-run script (provision → flow-rule approval → decide → audit-no-leak → teardown) | unitedcore | **NEXT UNIT (U5)** |
+| 6 | Excel Legacy Day-0→Day-14 unmocked dry-run script (provision → flow-rule approval → decide → audit-no-leak → teardown) | unitedcore | **PREFLIGHT SHIPPED (`scripts/dry-run-preflight.mjs`, v1.12.11)**; tenant-zero dry run = fleet milestone per Round 2 |
 | 7 | Canonical state document discipline: refresh `docs/STATUS.md`, flag disputed business facts (below) | unitedcore | **STARTED this turn** |
 | 8 | Pin-hygiene script (U4) + PDF provenance rows (U2) | unitedcore | queued smalls |
 | 9 | MSA sign-off, $1 payout test, Gates 1–3 paper rulings, hosting topology, Lum items | **Robert / Lum** | owner-gated |

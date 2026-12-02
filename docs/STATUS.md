@@ -27,9 +27,9 @@ ShiftBeat is United Beats LLC's **service business**: put a client business on a
 
 The muse.ai UnitedBeats hub warned that "the fleet is planning from a shared picture that no longer matches reality." Until each item is verified, **do not act on either version** (see [CONSENSUS_PLAN.md](ai/planning/CONSENSUS_PLAN.md)):
 
-1. **Payout rail** — this doc set says Mercury payout blocked; the hub says "a working payout rail reported as blocked" (may work now; the $1 funded-card test settles it).
+1. ~~**Payout rail**~~ — **RESOLVED 2026-12-02** (Bobbi corrections, unitedbeats `2f6d452`): Mercury payout rail **live since Nov 29**; only the $1 test charge remains open (Robert).
 2. ~~**Pilot prospects**~~ — **RESOLVED 2026-12-01** (`0a97656`, Robert ground truth): Hank/Excel Legacy off the pipeline; targets are Dan Kennedy demo + brokerage prospects.
-3. **$5,000 money-back form** — hub reports it "ready but unapproved."
+3. ~~**$5,000 money-back form**~~ — **RESOLVED 2026-12-02** (Bobbi corrections): **UNAPPROVED / off-ready**, pending Robert. Do not present as ready.
 4. **Version drift** — briefs hours apart have disagreed; prefer commit ids over version numbers.
 
 ## Platform underneath (refreshed 2026-11-30)

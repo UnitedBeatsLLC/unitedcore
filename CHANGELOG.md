@@ -1,5 +1,11 @@
 # Changelog — shiftbeat
 
+## 1.12.11 — 2026-12-02 (round-2 consensus + tenant-zero preflight)
+
+- Round-2 fleet consensus folded into `docs/ai/planning/CONSENSUS_PLAN.md`: December objective (one customer purchase+onboard+use), 60/20/10/10 split, three builds (Dec 4 demo reliability / tenant-isolation proof pack / commercial pipeline), tenant-zero single milestone + binary acceptance test, substrate freeze rules, no-more-rounds-until-Dan-Kennedy.
+- Disputed facts resolved per Bobbi corrections: Mercury rail live since Nov 29 ($1 test open); $5k form UNAPPROVED.
+- **`scripts/dry-run-preflight.mjs`** — live breakage-list harness for the tenant-zero dry run + Dec 4 demo (7 surfaces probed; hard timeouts; no silent fallbacks). Current: 5/7 healthy.
+
 ## 1.12.10 — 2026-12-01 (doc governance baseline + U3 tooling)
 
 - New canonical docs: **ROADMAP.md** (M1–M6), **VISION.md**, **IDEAS.md**, **MEMORY.md**.
