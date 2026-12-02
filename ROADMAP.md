@@ -1,10 +1,53 @@
-# UnitedCore — Roadmap
+# UnitedCore Roadmap — long-term structural milestones
 
-Long-term structural milestones. Short-term tasks live in [TODO.md](TODO.md).
+**Repo:** unitedcore (product + pilot surface) over the AngelAgent platform (submodule pin policy in [docs/ai/planning/CONSENSUS_PLAN.md](docs/ai/planning/CONSENSUS_PLAN.md)).
+**Vision:** [VISION.md](VISION.md) · **Short-term:** [TODO.md](TODO.md) · **State:** [docs/STATUS.md](docs/STATUS.md) · **History:** [CHANGELOG.md](CHANGELOG.md)
 
-1. **R1 Pilot live** — first signed client (Excel Legacy/Hank, Robert's call) through the 14-day hierarchy-aware onboarding on AngelAgent + aicrm.
-2. **R2 Single owner sign-on** — one login across UnitedCore dashboard, aicrm, and AngelAgent owner surfaces (today: separate logins); HyperNexus gateway issues the shared session.
-3. **R3 Hierarchy provisioning API** — dashboard export becomes a direct AngelAgent provisioning call (validate schema, reject unscoped contractor lanes), replacing the manual JSON hand-off.
-4. **R4 Approvals unification** — AngelAgent approval intents, aicrm tasks/workflows, and dashboard queue share one audited queue ID end-to-end.
-5. **R5 Repeatability** — per-vertical hierarchy templates (real estate first, from aicrm's Agent/Team/Brokerage model), Shadow Week leave-behind as a printable asset.
-6. **R6 Scale** — second vertical, Executive-tier resolution (Robert/Lum), case study from the pilot.
+> Update rule: milestones are structural and slow-moving. Anything due within days goes to TODO.md instead.
+
+## M1 — Pilot-ready surface (CURRENT)
+
+The demo must carry a real prospect end-to-end without mocks, silent fallbacks, or pinned-stale deps.
+
+- [x] Honest health (probe card, unmasked MCP fallback) — v1.12.8/v1.12.9
+- [x] Pin advance + lock (AngelAgent v0.32.0) + fresh-clone reproducibility contract — v1.12.9
+- [x] Served origins (`scripts/serve-dashboard.mjs`); `file://` demoted to demo-only — v1.12.9
+- [ ] **U5 dry-run harness**: unmocked provision → flow-rule approval → console decision → audit no-leak → teardown (the decided next build)
+- [ ] One-page pilot order form signed (retargeted per Robert ground truth: Dan Kennedy demo + brokerage prospects; Hank/Excel Legacy off the pipeline)
+- [ ] HyperNexus MCP stdio transport fix (cross-lane) + dashboard probe green
+
+## M2 — Pilot #1 delivery ("live in 14 days" contract)
+
+- [ ] Tenant-isolation negative-test suite + fix findings (existential once real client data lands)
+- [ ] Day-0…Day-14 pilot flow hardened: hierarchy provisioning, employee flow rules, console decisions, audit trail, branch/deliverables visibility
+- [ ] Per-business workspace isolation end-to-end (widget-level storage split DONE; deep live-database isolation open)
+- [ ] Kanban + planning lane shipped (product spec: `docs/PRODUCT-BETTER-THAN-GHL-CRM.md`)
+- [ ] Backup/restore + maintenance mode (Plan B hardening) proven
+
+## M3 — Sales-ready demo machine
+
+- [ ] Seeded demo account (Dan Kennedy showcase) + anonymous read-only app access
+- [ ] Public showcase page (looping demo video, print binder) + order-form intake
+- [ ] Demo script + objection handling (single workflow, fixed fee, binary acceptance, money-back)
+- [ ] Channel probes green on a clean machine (Edge CDP + HyperNexus REST + MCP stdio) as a sales-laptop checklist
+
+## M4 — Multi-tenant production
+
+- [ ] Kernel-bus routing + coordinator auth + flow-rule enforcement at the platform seam (Gates 1–3)
+- [ ] Observability: live audits, alerting, degraded-mode visibility (no silent fallbacks anywhere)
+- [ ] Deploy pipeline to production DB swap; per-VM Postgres story aligned with platform rootfs (pinned upstream)
+- [ ] Hosting topology decision (Hetzner single dedicated vs managed) — Robert call
+
+## M5 — The platform flywheel
+
+- [ ] Lane marketplace (public Skills, published Lanes + recruiting forms) as a product surface
+- [ ] Angel pick + core-knowledge builder flows surfaced in dashboard
+- [ ] White-label per bureau estate (add-on-scoped roots, secure_link leasing — already shipped in repo) exposed in the app
+- [ ] Billing automation: Tremendous payouts (Robert's 4th-leg gate), Stripe link hygiene, $1 payout proof
+
+## M6 — Company scale (far horizon)
+
+- [ ] Multi-region / per-VM Postgres for regulated tenants
+- [ ] Public API + webhooks; embeddable decision widget for partner CRMs
+- [ ] Knowledge-graph org-chart AI features (Semantic Knowledge Graph API shipped upstream)
+- [ ] Autonomous marketing machine (existing campaigns) wired to the order-form pipeline

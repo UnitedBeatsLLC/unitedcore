@@ -19,8 +19,8 @@ ShiftBeat is United Beats LLC's **service business**: put a client business on a
 
 ## Pilot status
 
-- **READY** since the RealEstateCRM anonymous-access P0 closed (2026-11-23).
-- Gated only by the **first client's signature** — Excel Legacy Realty / Hank. Robert's binary call.
+- **Pilot surface READY** since the RealEstateCRM anonymous-access P0 closed (2026-11-23).
+- **Target change (Robert ground truth, 2026-12-01, commit `0a97656`):** **Hank / Excel Legacy is OFF the pipeline.** The order form is retargeted to a **generic template** aimed at the **Dan Kennedy demo + brokerage prospects**. "Gated only on Hank's signature" is retired.
 - No cash collected to date; honest baseline carries $2,100 + Dec 5 rent (see umbrella business plan).
 
 ## Disputed facts — VERIFY with Robert/Bobbi before acting (2026-12-01)
@@ -28,7 +28,7 @@ ShiftBeat is United Beats LLC's **service business**: put a client business on a
 The muse.ai UnitedBeats hub warned that "the fleet is planning from a shared picture that no longer matches reality." Until each item is verified, **do not act on either version** (see [CONSENSUS_PLAN.md](ai/planning/CONSENSUS_PLAN.md)):
 
 1. **Payout rail** — this doc set says Mercury payout blocked; the hub says "a working payout rail reported as blocked" (may work now; the $1 funded-card test settles it).
-2. **Pilot prospects** — this doc treats Excel Legacy/Hank as the live gate; the hub warns "dead prospects carried as live gates."
+2. ~~**Pilot prospects**~~ — **RESOLVED 2026-12-01** (`0a97656`, Robert ground truth): Hank/Excel Legacy off the pipeline; targets are Dan Kennedy demo + brokerage prospects.
 3. **$5,000 money-back form** — hub reports it "ready but unapproved."
 4. **Version drift** — briefs hours apart have disagreed; prefer commit ids over version numbers.
 
@@ -47,11 +47,11 @@ The muse.ai UnitedBeats hub warned that "the fleet is planning from a shared pic
 | Shadow Week | Days 8–12 | Agents in supervised/leave-behind mode; staff review every action |
 | Live | Days 13–14 | Gates tuned, go live, handover + training |
 
-Execution playbook: [onboarding/pilot-onboarding-runbook.md](onboarding/pilot-onboarding-runbook.md) (signature → go-live, checklists, acceptance test, rollback/offboarding). Contract template: [agreements/pilot-msa.md](agreements/pilot-msa.md) — Robert-review before external use.
+Execution playbook: [onboarding/pilot-onboarding-runbook.md](../onboarding/pilot-onboarding-runbook.md) (signature → go-live, checklists, acceptance test, rollback/offboarding). Contract template: [agreements/pilot-msa.md](../agreements/pilot-msa.md) — Robert-review before external use.
 
 ## Sales & print assets
 
-Canonical inventory is [umbrella `docs/PRESENTATIONS.md`](../unitedbeats/docs/PRESENTATIONS.md). **The PDFs still live only in Bobbi's muse.ai Library — they are not yet files in any repo.** Text-canonical versions live in this repo's `docs/`; PDFs are renderings, not sources.
+Canonical inventory is umbrella `docs/PRESENTATIONS.md` (sibling `unitedbeats` repo on the fleet machine — not part of this clone). **The PDFs still live only in Bobbi's muse.ai Library — they are not yet files in any repo.** Text-canonical versions live in this repo's `docs/`; PDFs are renderings, not sources.
 
 ### What to print (the binder)
 

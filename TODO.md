@@ -22,7 +22,8 @@
 - [x] aicrm test suite verified green at pin `517b984`: 50/50 (7 files) — run in the sibling RealEstateCRM clone (same commit, deps installed); UnitedCore submodule clone still needs its own `npm install` before local runs
 - [ ] System tray: HyperNexus `tormentnexus-tray.exe` exists (`../HyperNexus/go/internal/systray`, has full-shutdown path) — verify its menu (start/stop/quit servers) live in a HyperNexus lane, not here
 - [x] Dashboard System section: live coordination-channels probe card (Edge CDP 9222 state, HyperNexus :7778 REST health vs MCP stdio status) — DONE 2026-12-01 (v1.12.8): probes live, rows start "unchecked", green requires a parsed ok payload; surfaces the kernel's `mcpStatus` (currently degraded — 0 connected, bridge fallback). Remaining follow-ups moved to HANDOFF (kernel null-origin CORS; MCP stdio bridge fix — both HyperNexus-lane).
-- [ ] U5 (consensus 2026-12-01): unmocked **Excel Legacy Day-0→Day-14 dry-run script** — provision hierarchy → employee flow-rule approval → console decision → aicrm audit no-chat-leak → teardown, with a written breakage list. Decided plan + model positions: `docs/ai/planning/CONSENSUS_PLAN.md`.
+- [ ] U5 (consensus 2026-12-01): unmocked **Excel Legacy Day-0→Day-14 dry-run script** — provision hierarchy → employee flow-rule approval → console decision → aicrm audit no-chat-leak → teardown, with a written breakage list. Decided plan + model positions: `docs/ai/planning/CONSENSUS_PLAN.md`. (Prospect retargeted 2026-12-01 per Robert ground truth — the dry-run tenant is synthetic, so the harness is unaffected; the *live* first client is now a Dan Kennedy demo / brokerage prospect.)
+- [ ] Doc governance baseline shipped 2026-12-01 (v1.12.10): `ROADMAP.md` (M1–M6 milestones), `VISION.md`, `IDEAS.md`, `MEMORY.md` — keep them updated at every structural change.
 
 ## Repo hygiene
 

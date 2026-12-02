@@ -1,5 +1,13 @@
 # Changelog — shiftbeat
 
+## 1.12.10 — 2026-12-01 (doc governance baseline + U3 tooling)
+
+- New canonical docs: **ROADMAP.md** (M1–M6), **VISION.md**, **IDEAS.md**, **MEMORY.md**.
+- **U3: `scripts/check-doc-freshness.mjs`** — deterministic, offline doc-consistency check. First run caught 4 real bugs: 3 broken STATUS.md links (files at repo root linked from `docs/` without `../`; external-repo link) and `scripts/archive-merged-branches.mjs` referenced in docs but never written.
+- **`scripts/archive-merged-branches.mjs`** — nondestructive merged-branch archiver (dry-run default, `--apply` to rename to `.archived-*`); fixed Windows cmd.exe quoting bug found in dry-run.
+- STATUS.md: pilot retargeted per Robert ground truth (`0a97656`) — Hank/Excel Legacy off; Dan Kennedy demo + brokerage prospects.
+- DEPLOY.md: `npm run verify` entrypoint documented (upstream renamed at AngelAgent v0.32.0).
+
 ## 1.12.9 — 2026-12-01 (cross-model consensus + pin lock + served origins)
 
 - **Consensus round via Edge CDP 9222** (muse.ai UnitedBeats hub + Gemini "Carbon"; ChatGPT open): verdict *business-ready to sign Pilot #1, not engineering-parked*; freeze net-new UI/council work. Record + decided plan: `docs/ai/planning/CONSENSUS_PLAN.md`.

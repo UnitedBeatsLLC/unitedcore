@@ -1,5 +1,13 @@
 # Handoff — ShiftBeat
 
+## 2026-12-01 (pi / gemini-3-flash-preview) — Continuous-execution sweep: doc governance + U3 (v1.12.10)
+
+- Directive: workspace-wide autonomous sweep. **Doc governance baseline shipped**: ROADMAP.md (M1–M6), VISION.md, IDEAS.md, MEMORY.md — all cross-linked. **U3 (`scripts/check-doc-freshness.mjs`) built**: deterministic offline consistency check; first run caught 4 real doc-rot bugs (STATUS.md links wrong by one `../`, external-repo link, archive script referenced-but-missing). **`scripts/archive-merged-branches.mjs` written for real** (dry-run default; caught+fixed a cmd.exe single-quote bug that made `main` look archivable — protected-set check now strips quotes).
+- Business truth folded in: pilot retargeted per Robert ground truth (`0a97656`) — **Hank/Excel Legacy OFF**, Dan Kennedy demo + brokerage prospects ON. Disputed-facts item 2 resolved; items 1/3/4 still verify-with-Robert.
+- Platform pin verified green in-worktree via the **renamed entrypoint `npm run verify`** (`VERIFY backend: tests=64 pass=64`). DEPLOY.md documents the rename.
+- **Multi-repo workspace findings** (this machine): workspace root repo diverged behind 2/ahead 2 — merge PENDING (another lane held `.git/index.lock` >2min; never delete another lane's lock). `AngelAgent` now nests `AngelAgent/HyperNexus` (full platform clone) — recursive init can take >10min; tests don't need it; partial-clone dir archived to `AngelAgent/HyperNexus.partial-clone-archived-*`. HyperNexus repo has 1,629 tracked files under `.hypernexus/` runtime state (2,431 dirty) — hygiene proposal only, do not restructure (fleet may rely on tracked state).
+- Next: consensus round 2 (workspace state & direction) + U5 dry-run harness slice.
+
 ## 2026-12-01 (pi / gemini-3-flash-preview) — Cross-model consensus executed (v1.12.9)
 
 - **Ran the requested consensus round over Edge CDP 9222**: posted the state brief to the muse.ai **UnitedBeats** sidechat (hub), Gemini (its answer landed in the shared "AngelAgent Cross-Repo Consensus" thread — the CDP input buffer collided with the AngelAgent lane's round; Gemini "Carbon" split its answer per lane), and ChatGPT (thread "Choose Next Two Weeks" — reply still generating at plan time; fold in and amend `CONSENSUS_PLAN.md` when it lands).
