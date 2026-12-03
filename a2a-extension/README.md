@@ -57,6 +57,17 @@ nonce"** · tampered **403 "signature verification failed (forge)"** ·
 unregistered sender **403**. The security properties are enforced server-side
 (the extension is untrusted by construction — consensus rule).
 
+## Delivery semantics (consensus failure modes 4 & 7)
+
+`a2a-delivery.js` implements the consensus's exact vocabulary — `observed →
+signed → submitted → delivered → received → acknowledged → executed` — as a
+strict state machine (backward/cross-arc transitions **throw**), plus clock-skew
+bounds on inbound envelopes (default: reject future-dated >2min, stale >24h —
+dropped LOUDLY before any crypto work). The worker records per-envelope states
+in a bounded log (200 entries) exposed via `a2a.status`. Local states never
+CLAIM a remote confirmation — `delivered` only on ingress 200, `executed` only
+after surface injection. Tests: `test/delivery.test.mjs` (5/5).
+
 ## What v0.1 explicitly does NOT do (queued in the spec §6)
 
 - **Pairing endpoint** (`/api/a2a/pair` loopback token exchange) and **push

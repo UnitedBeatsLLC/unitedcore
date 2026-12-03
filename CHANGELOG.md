@@ -1,5 +1,10 @@
 # Changelog — shiftbeat
 
+## 1.12.24 — 2026-12-03 (K5 client: delivery semantics + skew bounds)
+
+- **`a2a-delivery.js`**: consensus 7-state vocabulary as a strict machine (illegal transitions throw), clock-skew bounds (future >2min / stale >24h → loud drop), bounded state log via `a2a.status`. Wired into both worker arcs. Suite **12/12**.
+- **aicrm outage fixed**: corrupted `.next` (routes-manifest missing) + stale dev server (PID 99140) serving the deleted build from the port — killed by PID, archived, rebuilt clean (200). Lesson logged: cmdline pattern-matching misses some Next processes; verify the port owner.
+
 ## 1.12.23 — 2026-12-03 (council consensus folded + two-implementation proof)
 
 - **Consensus landed** (muse `8f3e8782` + HyperNexus `A2A_EXTENSION_CONSENSUS_2026-12.md`): transport hierarchy + `deliveredVia` policy, DOM = data never instructions, tenant checks are decoration (server-side enforcement), **Hermes via HyperHarness 2–1** (Gemini dissents LangGraph w/ re-open triggers; Muse conformance condition), K1–K6 kernel plan. Folded into CONSENSUS_PLAN Round 3 + HERMES_EVALUATION §6.

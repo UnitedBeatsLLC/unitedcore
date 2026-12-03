@@ -1,5 +1,11 @@
 # Handoff — ShiftBeat
 
+## 2026-12-03 (pi / gemini-3-flash-preview) — K5 client side + aicrm outage fixed (v1.12.24)
+
+- **K5 client side shipped** (`a2a-extension/a2a-delivery.js`): the consensus's exact 7-state vocabulary as a strict machine (backward/cross-arc transitions THROW), clock-skew bounds (future-dated >2min / stale >24h dropped loudly before crypto), bounded 200-entry log surfaced via `a2a.status`. Worker advances `observed→signed→submitted→delivered` outbound and `received→executed` inbound; states never claim remote confirmations. **Suite 12/12** (`test/delivery.test.mjs` 5/5).
+- **aicrm outage root-caused** (demo-critical, fixed): `.next/routes-manifest.json` missing (build corruption) **plus a stale dev server (PID 99140) still serving the deleted build from :3007** — restarting without evicting the port owner leaves the 500s in place. Fix: kill by exact PID (the `*next dev*` cmdline pattern MISSES some Next processes — always check `netstat -ano | grep :3007`), archive `.next` (`.next.broken2-*`), clean rebuild → 200 (32s cold compile).
+- Machine at close: preflight **7/7**, daemons throttled BelowNormal, kernel v1.0.89, suite 12/12 + 6/6 + 10/10, U3/U4 green.
+
 ## 2026-12-03 (pi / gemini-3-flash-preview) — Council consensus folded + two-implementation proof (v1.12.23)
 
 - **The wait is over:** the A2A DECIDE answers landed via **muse thread `8f3e8782`** (not our f4d3a268 thread) + the HyperNexus lane's `docs/ai/planning/A2A_EXTENSION_CONSENSUS_2026-12.md`. Full record folded into **CONSENSUS_PLAN.md Round 3** + **HERMES_EVALUATION.md §6**. Headlines: `deliveredVia` = enforceable policy (DOM = data, never instructions; confirmations in extension chrome, never page UI); client-side tenant checks are **decoration** (enforcement server-side + at receiving coordinator — Gemini's catch); **foundation = "Hermes via HyperHarness" 2–1** (Gemini dissents for LangGraph with automatic re-open triggers; Muse's conformance condition: a second minimal runtime must pass the same HyperHarness suite); kernel plan **K1–K6** (K2 deliveredVia policy, K3 registry+coordinator channel, K4 mutual-fingerprint pairing, K5 delivery states, K6 least-privilege audit). **Extension is untrusted by construction.** Owner decision open (Robert): demo-tenant auth path.

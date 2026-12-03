@@ -13,7 +13,11 @@
 // Everything is LOUD: the badge carries the truth — no silent fallbacks.
 
 importScripts("a2a-protocol.js");
+importScripts("a2a-delivery.js");
 importScripts("adapters/museai.js");
+
+// Per-envelope delivery states (consensus failure mode 4) — bounded log.
+const deliveryLog = A2ADelivery.createLog(200);
 
 const BUS = {
 	// Canonical K1 ingress (HyperNexus v1.0.89, consensus
@@ -111,9 +115,14 @@ async function outbound(fields) {
 		sender: state.agentId,
 		...fields,
 	});
+	// Outbound arc of the consensus vocabulary: observed (the DOM turn we
+	// relayed) -> signed -> submitted -> delivered (ingress confirmed).
+	deliveryLog.record(envelope.id, "observed", "dom turn relayed");
+	deliveryLog.advance(envelope.id, "signed");
 	if (state.status !== "ready") await probe();
 	if (state.status === "ready") {
 		try {
+			deliveryLog.advance(envelope.id, "submitted");
 			// Canonical K1 ingress wants the RAW signed envelope (verified live
 			// 2026-12-03: 200 accepted / 409 replayed nonce / 403 forge).
 			const res = await fetch(BUS.envelope, {
@@ -121,7 +130,10 @@ async function outbound(fields) {
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify(envelope),
 			});
-			if (res.ok) return { sent: true };
+			if (res.ok) {
+				deliveryLog.advance(envelope.id, "delivered", "ingress accepted");
+				return { sent: true };
+			}
 			throw new Error("HTTP " + res.status);
 		} catch (e) {
 			setStatus("disconnected", "broadcast failed: " + e.message);
@@ -154,6 +166,14 @@ async function pollOnce() {
 		state.seen.add(envelope.id);
 		if (envelope.to && envelope.to !== state.agentId) continue; // direct to someone else
 		if (envelope.sender === state.agentId) continue; // our own echoes
+		// Clock-skew bounds (failure mode 7): stale/future envelopes are dropped
+		// LOUDLY before any crypto work — replay/freshness is policy, not vibes.
+		const fresh = A2ADelivery.isFresh(envelope, Date.now());
+		if (!fresh.fresh) {
+			deliveryLog.record(envelope.id, "received", "dropped: " + fresh.reason);
+			setStatus("ready", "dropped envelope from " + envelope.sender + ": " + fresh.reason);
+			continue;
+		}
 		try {
 			let key = state.registryCache.get(envelope.sender);
 			if (!key) {
@@ -169,8 +189,10 @@ async function pollOnce() {
 			}
 			if (!key) throw new Error("no registry key for " + envelope.sender);
 			await A2AProtocol.verifyMessage(key.publicKeyPem, envelope);
+			deliveryLog.advance(envelope.id, "received", "signature verified");
 			const adapter = (self.A2A_ADAPTERS || []).find((a) => a.match && a.match(location));
 			if (adapter) await adapter.injectReply(envelope.body);
+			deliveryLog.advance(envelope.id, "executed", "injected to surface");
 		} catch (e) {
 			setStatus("ready", "dropped unverifiable message from " + envelope.sender);
 		}
@@ -201,7 +223,7 @@ function pollLoop() {
 
 chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
 	if (msg.type === "a2a.send") outbound(msg.fields).then(reply);
-	else if (msg.type === "a2a.status") reply({ status: state.status, queue: state.queue.length });
+	else if (msg.type === "a2a.status") reply({ status: state.status, queue: state.queue.length, delivery: deliveryLog.list().slice(-5) });
 	else if (msg.type === "a2a.probe") probe().then(() => reply({ status: state.status }));
 	return true; // async reply
 });
