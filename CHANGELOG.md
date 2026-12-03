@@ -1,6 +1,7 @@
 # Changelog — shiftbeat
 
 ## 1.12.26 — 2026-12-03 (status popup + aicrm race root-caused)
+
 - **`popup.html`/`popup.js`**: the manifest's promised click-for-status surface (bus status, queue, delivery states; textContent-only; no keys/sends) + CI guard in manifest tests. **Suite 17/17.**
 - **aicrm 500s root-caused twice-over**: stale node_modules vs lane's in-flight lockfile (npm install fixed) + **five concurrent next-dev servers racing one .next** (timed-out spawns stacked → manifest corruption). Fix procedure documented; daemon-reap is harness-level — T-30 checklist runs services from the demo terminal.
 - Preflight aicrm probe 20s→45s (measured reality). 7/7 with services up.
@@ -84,7 +85,7 @@
 
 - **Robert ratified** the fleet synthesis (canon): December objective (one customer purchase+onboard+use), 60/20/10/10 split, tenant-zero binary acceptance test.
 - Platform truth-sync: tenant-zero ACCEPTED 7/7 (v0.36.0), isolation proof pack (`c33ec8d`), Gates 1–3 (v0.33.0), interop 10/10 (v0.35.0), Hetzner deploy live (v0.34.0). Pin `c33ec8df` verified 70/70. ROADMAP M2/M4 checked off.
-- **aicrm restored to service**: npm registry TLS failure root-caused to machine-wide `NODE_OPTIONS=--tls-min-v1.3`; installed with `--tls-min-v1.2` override from inside `aicrm/` (npm `--prefix` from parent cwd also mis-detects the workspace root — run inside the submodule). Serving 200 at `:3007/aicrm` on Next 15.5.27.
+- **aicrm restored to service**: npm registry TLS failure root-caused to machine-wide `NODE_OPTIONS=--tls-min-v1.3`; installed with `--tls-min-v1.2` override from inside `aicrm/` (npm `--prefix` from parent cwd also mistakes the workspace root — run inside the submodule). Serving 200 at `:3007/aicrm` on Next 15.5.27.
 - MSA clauses aligned with canon (Mercury live since Nov 29; pricing per Lum's final say).
 
 ## 1.12.11 — 2026-12-02 (round-2 consensus + tenant-zero preflight)
