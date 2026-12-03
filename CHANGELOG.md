@@ -1,5 +1,10 @@
 # Changelog — shiftbeat
 
+## 1.12.14 — 2026-12-02 (MSA approved)
+
+- **MSA approved by Robert** — `agreements/pilot-msa.md` cleared for external use with the order form; counsel glance still recommended before first real signature.
+- STATUS.md open-decisions list truth-synced (pricing conflict, Hank gate, Mercury all resolved; $1 test charge tracked).
+
 ## 1.12.13 — 2026-12-02 (MCP stdio fault fixed — preflight 7/7)
 
 - Four-layer root cause chain resolved: npx.cmd stdin-pipe bug (→ direct node spawn), kernel AutoStart flat-map schema in `mcp_servers.json`, stale kernel binary (→ v1.0.84), and a Go dispatch gap (mcp.callTool never routed to the mcpAggregator). Go patch committed upstream (`HyperNexus 0450137edf`).

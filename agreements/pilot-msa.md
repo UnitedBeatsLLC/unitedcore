@@ -1,6 +1,6 @@
 # ShiftBeat — Pilot Master Service Agreement (Template)
 
-> **STATUS: TEMPLATE — NOT for external use.** Robert must review/approve this before it is sent to any prospect. Placeholders in `{{BRACES}}`. Does not constitute legal advice; have counsel review before first signature.
+> **STATUS: ✅ APPROVED BY ROBERT (2026-12-02)** — cleared for external use paired with the pilot order form. Fill `{{BRACES}}` per client before sending. A quick counsel glance before the *first* real signature is still recommended (this template does not constitute legal advice).
 
 ---
 

@@ -49,7 +49,7 @@ The muse.ai UnitedBeats hub warned that "the fleet is planning from a shared pic
 | Shadow Week | Days 8–12 | Agents in supervised/leave-behind mode; staff review every action |
 | Live | Days 13–14 | Gates tuned, go live, handover + training |
 
-Execution playbook: [onboarding/pilot-onboarding-runbook.md](../onboarding/pilot-onboarding-runbook.md) (signature → go-live, checklists, acceptance test, rollback/offboarding). Contract template: [agreements/pilot-msa.md](../agreements/pilot-msa.md) — Robert-review before external use.
+Execution playbook: [onboarding/pilot-onboarding-runbook.md](../onboarding/pilot-onboarding-runbook.md) (signature → go-live, checklists, acceptance test, rollback/offboarding). Contract template: [agreements/pilot-msa.md](../agreements/pilot-msa.md) — **✅ approved by Robert 2026-12-02** (counsel glance still recommended before first real signature).
 
 ## Sales & print assets
 
@@ -68,12 +68,13 @@ Import the PDFs into `shiftbeat/docs/assets/` from Bobbi's muse.ai Library (sour
 
 ## Open decisions — Robert (or Robert/Lum) only
 
-1. Executive tier vs $5,000 multi-site setup conflict (Lum final say on his tier).
-2. First-client signature gate (Excel Legacy / Hank).
-3. Mercury payout access (blocks Stripe payouts; check/ACH unaffected).
+1. ~~Executive tier vs $5,000 multi-site setup conflict~~ — **RESOLVED** (Lum's final say, 2026-11-25, recorded in `unitedbeats/docs/CONSENSUS_2026-12-02.md`).
+2. ~~First-client signature gate (Excel Legacy / Hank)~~ — **RESOLVED** (Hank off per Robert ground truth `0a97656`). Current gate: first real send of the **approved** MSA + order form to a Dan Kennedy / brokerage prospect.
+3. ~~Mercury payout access~~ — **RESOLVED** (live since 2026-11-29). Remaining: the **$1 test charge** (Robert, in progress) to enable card settlement.
 4. Confirm 3-tier HyperNexus pricing before any external use (GTM guardrail).
 5. Launch order + authorization flags (FWBer etc.).
 6. Disposition of duplicate direct submodule pins in `robertpelloni/workspace`.
+7. Optional: quick counsel glance at the approved MSA before its first real signature.
 
 ## Repo hygiene
 
