@@ -1,5 +1,11 @@
 # Changelog — shiftbeat
 
+## 1.12.22 — 2026-12-03 (U2 provenance + Dec-4 rehearsal + pin truth)
+
+- **`docs/assets/PROVENANCE.md` (U2)**: full print-asset traceability; binder file v5 / pack v4 vs prose v4/v3 drift FLAGGED (file wins; Robert confirms print edition). STATUS "What to print" synced.
+- **T-30 checklist rehearsed**: 7/7 preflight, seed validates, all demo surfaces 200. Caught serve-dashboard dead (dev daemons reaped between sessions — checklist step 2 is the mitigation).
+- **U4 caught my own stale pin claims** (`a9fa47f` → `906b708`, 85/85) — 4 claims fixed; U3+U4 green.
+
 ## 1.12.21 — 2026-12-03 (A2A extension on the real kernel broker)
 
 - **Live loop proven:** signed envelope → `POST /api/agent/a2a/broadcast` → `GET /api/agent/a2a/messages` read-back → signature verifies. The kernel's `A2ABroker` already existed — no new platform endpoints needed for v0.1.

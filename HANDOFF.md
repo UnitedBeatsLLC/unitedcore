@@ -1,5 +1,12 @@
 # Handoff — ShiftBeat
 
+## 2026-12-03 (pi / gemini-3-flash-preview) — Dec-4 eve: provenance + rehearsal + pin truth (v1.12.22)
+
+- **U2 done:** `docs/assets/PROVENANCE.md` — print assets fully traced; **version drift flagged**: binder file is **v5** (prose said v4), print pack **v4** (prose said v3) — file wins, Robert confirms which edition prints tomorrow. STATUS "What to print" synced + linked.
+- **T-30 checklist rehearsed mechanically** (preflight 7/7, seed validates 7/7 rules, dashboard/import/showcase/seed-JSON all 200). **The rehearsal caught serve-dashboard dead again** — dev daemons are reaped between tool sessions on this box. Do NOT assume daemons are up; the checklist's step 2 starts them fresh and is the intended mitigation.
+- **U4 caught my own v1.12.19 miss** (docs pinned `a9fa47f` after the pin moved to `906b708`) — 4 claims fixed. The checker catches its author too; that's the point.
+- Council: still silent (muse idle). Answers fold into CONSENSUS_PLAN when they land. Machine at close: 7/7 preflight, U3+U4 green, pins `AngelAgent @ 906b708` (85/85) / `aicrm @ b422e2c` (50/50).
+
 ## 2026-12-03 (pi / gemini-3-flash-preview) — A2A extension on the real bus: live loop proven (v1.12.21)
 
 - **Big discovery:** the HyperNexus kernel already ships an **A2A broker** (`go/internal/orchestration.A2ABroker`) at `/api/agent/a2a/{agents,messages,broadcast}` — per-agent mailboxes + history, `orchestration.A2AMessage {id,timestamp,sender,recipient,type,payload}` with open string types. The extension needed **zero new platform code** for v0.1: signed envelopes ride opaquely in `payload` as `type: "SESSION_TURN"` (mapping in `a2a-protocol.js`, byte-exact, tested). **Live proof:** POST broadcast 200 → history read-back → signature verifies. Worker: 5s polling (push = v0.2), dedupe by envelope id, registry cache + on-demand lookup, loud drops, bounded queue.
