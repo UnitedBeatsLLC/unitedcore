@@ -1,5 +1,11 @@
 # Changelog — shiftbeat
 
+## 1.12.16 — 2026-12-02 (Dec 4 demo prep)
+
+- **`hierarchy/demo-summit-realty.json`** — Summit Realty showcase seed (Dan Kennedy): 5-role Listing Concierge org, canon flow rules, binary acceptance test embedded. Validator-pass + test-guarded (suite 6/6).
+- **`docs/DEMO-SCRIPT.md`** — 7-step walkthrough, pitch line, objection handling, T-30min sales-laptop checklist (preflight must be 7/7), break-glass honesty rules.
+- ROADMAP M3 updated (demo seed + script done).
+
 ## 1.12.15 — 2026-12-02 (order form approved)
 
 - **Order form approved by Robert** — `agreements/pilot-order-form.md` cleared for external use alongside the MSA. Full sales package ready (fill blanks per prospect; counsel glance still recommended before signature #1).

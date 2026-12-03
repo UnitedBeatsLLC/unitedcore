@@ -6,6 +6,7 @@
 - **Machine hazards (will bite every fresh setup — remember):** `~/package.json` exists → npm mis-detects workspace roots (`npm --prefix X install` from parent cwd breaks; run installs inside the package dir with `--no-workspaces`); `NODE_OPTIONS=--tls-min-v1.3` machine-wide → npm registry TLS fails (`ERR_SSL_TLSV1_ALERT_PROTOCOL_VERSION`); override with `NODE_OPTIONS=--tls-min-v1.2`.
 - **Demo reliability status:** aicrm 200 at `:3007/aicrm` (basePath!), backend 200 at `/api/health`, dashboard served entry present, kernel + MCP green. Remaining Dec-4 prep is product-side (demo data + walkthrough), not infrastructure.
 - **MSA APPROVED by Robert (2026-12-02, v1.12.14)** — cleared for external use with the order form; counsel glance still recommended before first signature. Open-decisions list truth-synced (3 stale items resolved). The order form itself is **approved too** ("order form too", v1.12.15) — both docs cleared; sales package = MSA + one-page order, fill-in-the-blanks per prospect.
+- **Dec 4 demo prep (v1.12.16):** `hierarchy/demo-summit-realty.json` (Summit Realty showcase seed — validator-pass, **test-guarded**, suite 6/6) + `docs/DEMO-SCRIPT.md` (7-step walkthrough, objections, T-30min checklist, break-glass honesty rules). Remaining M3 item: anonymous read-only app access.
 
 ## 2026-12-02 (pi / gemini-3-flash-preview) — Robert ratified + fix-this-all sweep (v1.12.12)
 

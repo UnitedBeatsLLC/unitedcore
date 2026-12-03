@@ -26,7 +26,8 @@ The demo must carry a real prospect end-to-end without mocks, silent fallbacks, 
 
 ## M3 — Sales-ready demo machine
 
-- [ ] Seeded demo account (Dan Kennedy showcase) + anonymous read-only app access
+- [x] Seeded demo account (Dan Kennedy showcase) — **`hierarchy/demo-summit-realty.json` ships + is test-guarded** (Summit Realty Group: 5 roles/1 office, negotiation-floor + lead-response rules, referral lane with expiry, binary acceptance test embedded); anonymous read-only app access still open
+- [x] Demo script + objection handling (single workflow, fixed fee, binary acceptance, money-back) — **`docs/DEMO-SCRIPT.md`** (7-step walkthrough, sales-laptop checklist, break-glass honesty rules)
 - [ ] Public showcase page (looping demo video, print binder) + order-form intake
 - [ ] Demo script + objection handling (single workflow, fixed fee, binary acceptance, money-back)
 - [ ] Channel probes green on a clean machine (Edge CDP + HyperNexus REST + MCP stdio) as a sales-laptop checklist

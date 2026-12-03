@@ -19,3 +19,9 @@ test("placeholder approver fails", () => assert.equal(run({ ...base, layers: bas
 test("contractor lane without expiry fails", () => assert.equal(run({ ...base, layers: [...base.layers, { id: "c1", kind: "contractor-lane", name: "C", coordinatorId: "coord", tools: ["tasks"], approver: "Max Manager", approvalRequiredFor: ["send"] }] }), 1));
 test("dangling coordinatorId fails", () => assert.equal(run({ ...base, layers: base.layers.map(l => l.id === "intake" ? { ...l, coordinatorId: "ghost" } : l) }), 1));
 test("unshown flow rule fails", () => assert.equal(run({ ...base, flowRules: [{ topic: "x", shownToEmployees: false }] }), 1));
+
+// The Dec-4 demo seed is loaded live in front of prospects (Dan Kennedy
+// showcase) — a broken seed means a broken demo means a lost sale. Guard it.
+test("demo seed (Summit Realty) validates", () => {
+  execFileSync("node", ["scripts/validate-hierarchy.mjs", "hierarchy/demo-summit-realty.json"], { stdio: "pipe" });
+});

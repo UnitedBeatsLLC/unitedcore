@@ -1,0 +1,34 @@
+{
+  "tenantId": "summit-realty-demo",
+  "businessName": "Summit Realty Group (demo — showcase seed)",
+  "brand": { "color": "#4f46e5", "domain": "summit-realty.example", "logoUrl": "" },
+  "layers": [
+    { "id": "owner", "kind": "owner", "name": "Broker / Owner", "human": "Dana Fox", "memoryScope": "tenant",
+      "approvalRequiredFor": ["send", "purchase", "delete", "publish"] },
+    { "id": "coordinator", "kind": "coordinator", "name": "Office Coordinator", "human": "Marcus Reed", "coordinatorId": "owner", "memoryScope": "tenant",
+      "tools": ["tasks", "approvals", "reporting"], "approver": "Dana Fox", "approvalRequiredFor": ["send", "purchase", "delete"] },
+    { "id": "intake", "kind": "role-agent", "name": "Listing Concierge — Intake", "coordinatorId": "coordinator", "memoryScope": "role",
+      "tools": ["aicrm.list_contacts", "aicrm.search_contacts", "calendar.read"], "approver": "Marcus Reed", "approvalRequiredFor": ["send", "delete"] },
+    { "id": "followup", "kind": "role-agent", "name": "Listing Concierge — Follow-up", "coordinatorId": "coordinator", "memoryScope": "role",
+      "tools": ["aicrm.list_contacts", "aicrm.create_task", "messaging.draft"], "approver": "Marcus Reed", "approvalRequiredFor": ["send"] },
+    { "id": "scheduling", "kind": "role-agent", "name": "Listing Concierge — Scheduling", "coordinatorId": "coordinator", "memoryScope": "role",
+      "tools": ["calendar.read", "calendar.write"], "approver": "Marcus Reed", "approvalRequiredFor": ["delete"] },
+    { "id": "reporting", "kind": "role-agent", "name": "Listing Concierge — Reporting", "coordinatorId": "coordinator", "memoryScope": "role",
+      "tools": ["aicrm.summarize_brokerage", "reports.generate"], "approver": "Dana Fox", "approvalRequiredFor": ["publish"] },
+    { "id": "referral-partner", "kind": "contractor-lane", "name": "Referral Partner Lane (escrow co.)", "coordinatorId": "coordinator", "memoryScope": "session",
+      "tools": ["tasks.assigned"], "approver": "Marcus Reed", "approvalRequiredFor": ["send", "purchase", "delete"], "expires": "2027-06-30" }
+  ],
+  "flowRules": [
+    { "topic": "lead-response", "visibility": "owner-visible", "shownToEmployees": true },
+    { "topic": "negotiation-floor", "visibility": "owner-visible", "shownToEmployees": true },
+    { "topic": "crm-logging", "visibility": "tenant-visible", "shownToEmployees": true },
+    { "topic": "private-chats", "visibility": "employee-only", "shownToEmployees": true },
+    { "topic": "approvals", "visibility": "owner-visible", "shownToEmployees": true },
+    { "topic": "shared-work", "visibility": "tenant-visible", "shownToEmployees": true },
+    { "topic": "usage-totals", "visibility": "owner-aggregate", "shownToEmployees": true }
+  ],
+  "onboarding": {
+    "phase": "demo",
+    "acceptanceTest": "100% of new inbound leads answered in under 2 minutes (Mon-Fri 9-6); 100% of conversations logged to the Client CRM; at least 3 qualified appointments booked in 30 days (binary pass/fail, full refund on fail after one correction period)"
+  }
+}
