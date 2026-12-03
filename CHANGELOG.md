@@ -1,5 +1,10 @@
 # Changelog — shiftbeat
 
+## 1.12.20 — 2026-12-03 (A2A extension v0.1)
+- **`a2a-extension/`** — first implementation of the A2A_EXTENSION_SPEC: MV3 extension (pure `a2a-protocol.js` envelope core — Ed25519 dual WebCrypto/node:crypto, loud no-crypto failure; trusted worker with device-local keys, loopback pairing, WS link, bounded queue, status badge; thin muse.ai adapter; data-only injection).
+- **Mechanical acceptance: `test/roundtrip.test.mjs` 5/5** (round-trip, tamper, wrong-key, adapter contract). Platform endpoints `/api/a2a/pair` + `/api/a2a/ws` = next unit.
+- Observed fleet drift logged: a lane still carries "Hank pilot approved" — superseded by Robert ground truth.
+
 ## 1.12.19 — 2026-12-03 (Master Directive: A2A extension spec + hermes eval + sanitization + ops)
 - **`AngelAgent/docs/A2A_EXTENSION_SPEC.md` v1** (upstream `906b708`): browser-extension bridge for web chats — worker-held Ed25519 keys, stateless per-site adapters, native/MCP-primary transport hierarchy, loud degradation; 4 council DECIDE items.
 - **`docs/ai/design/HERMES_EVALUATION.md`**: hermes = harness/connector, not core (decision matrix + recommendation).

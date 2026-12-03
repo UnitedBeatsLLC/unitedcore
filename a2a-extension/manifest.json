@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "UnitedCore A2A Bridge",
+  "version": "0.1.0",
+  "description": "Bridges web chat surfaces (Muse.ai first) into the A2A agent network over a loopback bus link. Keys stay on-device. Session input/output only.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "http://localhost:4173/*",
+    "http://localhost:7778/*",
+    "https://muse.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://muse.ai/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "A2A Bridge — click for status"
+  }
+}

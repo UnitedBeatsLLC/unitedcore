@@ -1,0 +1,55 @@
+# UnitedCore A2A Bridge — browser extension (v0.1)
+
+> Implementation of [A2A_EXTENSION_SPEC.md](../AngelAgent/docs/A2A_EXTENSION_SPEC.md)
+> (companion to [A2A_INTEROP.md](../AngelAgent/docs/A2A_INTEROP.md)). v0.1 goal
+> per spec §6: **one surface (muse.ai), loopback bus only, direct messages only,
+> proven signed round-trip.** That proof lives in `test/roundtrip.test.mjs` and
+> runs with the repo suites (`node --test a2a-extension/test/`).
+
+## What is here
+
+| File | Role |
+|---|---|
+| `manifest.json` | MV3 manifest — storage permission, loopback + muse.ai hosts only |
+| `a2a-protocol.js` | **Pure** envelope core (canonical string, Ed25519 sign/verify) shared by worker + tests |
+| `background.js` | The trusted worker: keys, pairing, WS bus link, bounded queue (50), loud status badge |
+| `adapters/museai.js` | Thin stateless muse.ai adapter (`match/readSession/submitPrompt/observe/injectReply`) |
+| `content.js` | Relay only — no keys, no logic |
+| `test/roundtrip.test.mjs` | The acceptance proof: sign/verify round-trip, tamper + wrong-key rejection, adapter contract |
+
+## Install (developer mode)
+
+1. `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select `a2a-extension/`.
+2. The badge shows `!` until the bus link is up — this is honest by design (no silent fallbacks).
+3. Pairing: the worker POSTs `{agentId, publicKeyPem}` to `http://localhost:4173/api/a2a/pair`
+   (loopback only). Until the platform ships that endpoint, the badge reads
+   **`no-backend: backend lacks A2A endpoints`** — expected in v0.1, not a bug.
+
+## v0.1 acceptance (all mechanical)
+
+```bash
+node --test a2a-extension/test/     # 5/5: round-trip, tamper, wrong-key, contract
+```
+
+- Signed round-trip: envelope signed with Ed25519 over the §2.1 canonical string
+  verifies against the SPKI PEM public key. **Proven in Node with node:crypto;
+  the browser path uses the same canonical string with WebCrypto (Chrome 137+
+  for Ed25519 — older browsers fail LOUDLY with `no-crypto`, never degrade).**
+- Tampering flips verification to a thrown error (drop + audit path).
+- Adapter exposes exactly the §1.2 contract.
+
+## What v0.1 explicitly does NOT do (queued in the spec §6)
+
+- **Platform endpoints**: `/api/a2a/pair` + `/api/a2a/ws` on the AngelAgent
+  backend / HyperNexus bus (next unit — the client contract is fixed here).
+- Channels/groups beyond the single `muse.main` relay, hierarchical observation,
+  adapter packs, multi-machine routing, trust levels (DECIDE items pending).
+
+## Security posture (spec §4)
+
+- Keys generated in the worker, device-local, **never** exported to content
+  scripts or servers. Registry public keys are SPKI PEM (A2A_INTEROP §1).
+- Inbound text is rendered as **data** (`textContent`, never `innerHTML`) —
+  scraped bodies are untrusted input (prompt-injection posture).
+- Scope lock: session input/output only. No credential moves, no billing, no
+  outside sends, no deploys.

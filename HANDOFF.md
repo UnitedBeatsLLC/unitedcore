@@ -1,5 +1,12 @@
 # Handoff — ShiftBeat
 
+## 2026-12-03 (pi / gemini-3-flash-preview) — A2A extension v0.1 (v1.12.20)
+
+- **`a2a-extension/` shipped**: the first real implementation of the extension spec. Key design: `a2a-protocol.js` is a **pure** UMD envelope core (A2A_INTEROP §2.1 canonical string, Ed25519 via WebCrypto in browser / node:crypto in tests) so the acceptance proof runs mechanically — **`node --test a2a-extension/test/` = 5/5** (sign/verify round-trip, tamper reject, wrong-key reject, adapter §1.2 contract). Old browsers fail LOUDLY (`no-crypto` badge) — no unsigned degradation. muse.ai adapter selectors are centralized + marked (site redesign breaks only that file). Reply injection is data-only (prompt-injection posture).
+- **Next unit for the platform side:** `/api/a2a/pair` + `/api/a2a/ws` endpoints (client contract fixed in `a2a-extension/README.md`). Extension badge honestly reads `no-backend` until then.
+- **Council answers still pending** (muse idle; Gemini chat got interleaved with a realestatecrm lane's prompt claiming *"Hank pilot approved but UNSIGNED"* — **STALE, superseded by Robert ground truth `0a97656`**; flagged as drift, not adopted). DECIDE items live in `docs/ai/design/HERMES_EVALUATION.md` §6 + the extension spec §7.
+- Machine state at close: preflight 7/7, daemons throttled BelowNormal, pins `AngelAgent @ 906b708` (85/85) / `aicrm @ b422e2c` (50/50), U3+U4 green.
+
 ## 2026-12-03 (pi / gemini-3-flash-preview) — Master Architecture Directive executed (v1.12.19)
 
 - **A2A extension spec v1** shipped to `AngelAgent/docs/A2A_EXTENSION_SPEC.md` (upstream `906b708`, rebased over lanes' `8788d14`): worker-held Ed25519 keys, stateless per-site adapters (readSession/submitPrompt/observe/injectReply contract), native-API/MCP transports primary with DOM fallback always visible, pairing via oneshot loopback token, prompt-injection posture, 4 **DECIDE** items (key extractability, adapter distribution, injection trust levels, coordinator-location). Spec-only — implementation is phased v0.1→v1.0 in the doc.
