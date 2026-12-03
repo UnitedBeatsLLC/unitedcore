@@ -1,5 +1,9 @@
 # Changelog — shiftbeat
 
+## 1.12.27 — 2026-12-03 (demo rehearsal #3: script aligned to real UI)
+- CDP tab-walk caught 3 script/UI mismatches (human names don't render — roles only; rule rows are topic IDs — stories are narration; real tab names are Decide/Hierarchy). DEMO-SCRIPT now matches what the room will see.
+- popup.js lint blockers fixed (globalThis property access, inverted ternary, templates, optional chains). Suite 17/17, U4 green.
+
 ## 1.12.26 — 2026-12-03 (status popup + aicrm race root-caused)
 
 - **`popup.html`/`popup.js`**: the manifest's promised click-for-status surface (bus status, queue, delivery states; textContent-only; no keys/sends) + CI guard in manifest tests. **Suite 17/17.**

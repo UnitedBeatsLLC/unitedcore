@@ -1,5 +1,11 @@
 # Handoff — ShiftBeat
 
+## 2026-12-03 (pi / gemini-3-flash-preview) — Demo rehearsal #3 + popup lint clean (v1.12.27)
+
+- **Third live rehearsal caught 3 more script/UI mismatches** (the exercise keeps paying): (1) the dashboard renders **roles, not human names** — "Dana Fox" is seed-file-only, script now says the names out loud; (2) flow-rule rows are **topic IDs** (`negotiation-floor`, `lead-response`) — the $245k/2-min stories are NARRATION (showcase.html prints them verbatim if needed); (3) real nav labels are **`Decide / Hierarchy / CRM Pipeline / Onboarding / Agents / System & privacy`** — "Flow rules view"/"Decisions" don't exist. Acceptance test correctly lives on the physical order form. DEMO-SCRIPT now matches the room exactly.
+- **popup.js lint blockers retired**: bare `chrome` refs → `globalThis` property access (safe for undeclared globals; the `typeof` guards stay — they are load-bearing), negated ternary inverted, concatenations → templates, optional chains, block statements. Suite 17/17, U4 green.
+- Rehearsal method (reuse!): single bash call starts services + CDP eval (daemons die between calls); `piGF-rehearse.js` / `piGF-tabs.js` in Temp do the DOM assertions; tab-walk reveals what innerText checks miss.
+
 ## 2026-12-03 (pi / gemini-3-flash-preview) — Status popup + aicrm race root-caused (v1.12.26)
 
 - **Status popup shipped** (`popup.html`/`popup.js` — bus status, queue, delivery states; textContent-only; no keys/sends) + CI guard (manifest tests now 5: permissions, hosts, content-scripts, wake-race, popup wiring). **Suite 17/17.**
