@@ -111,6 +111,12 @@ async function probe() {
 // queue when the bus is down. The queue is bounded; overflow drops OLDEST and
 // says so (never silently discards the newest).
 async function outbound(fields) {
+	// Wake-race fail-closed (failure mode 6): service workers boot async and can
+	// receive messages before keys exist. Sending unsigned or throwing here
+	// would both be wrong — the only safe answer is a LOUD rejection.
+	if (!state.keypair) {
+		return { sent: false, error: "worker not ready (wake race) — fail closed, retry after boot" };
+	}
 	const envelope = await A2AProtocol.signMessage(state.keypair, {
 		sender: state.agentId,
 		...fields,

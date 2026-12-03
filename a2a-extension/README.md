@@ -58,7 +58,6 @@ unregistered sender **403**. The security properties are enforced server-side
 (the extension is untrusted by construction — consensus rule).
 
 ## Delivery semantics (consensus failure modes 4 & 7)
-
 `a2a-delivery.js` implements the consensus's exact vocabulary — `observed →
 signed → submitted → delivered → received → acknowledged → executed` — as a
 strict state machine (backward/cross-arc transitions **throw**), plus clock-skew
@@ -84,3 +83,13 @@ after surface injection. Tests: `test/delivery.test.mjs` (5/5).
   scraped bodies are untrusted input (prompt-injection posture).
 - Scope lock: session input/output only. No credential moves, no billing, no
   outside sends, no deploys.
+
+## Least-privilege + wake-race fail-closed (consensus failure modes 5 & 6)
+
+- **`test/manifest.test.mjs` is the enforcement**: permissions stay exactly
+  `[storage]`, host permissions stay an exact 3-entry allowlist (loopback bus +
+  muse.ai), `<all_urls>` and wildcards are forbidden, content scripts stay on
+  the declared surface. Widening permissions fails CI loudly.
+- **Wake races fail closed**: service workers boot async; `outbound()` refuses
+  to send until keys exist (`worker not ready (wake race) — fail closed`),
+  never sends unsigned, never throws into the page.

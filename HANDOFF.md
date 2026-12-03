@@ -1,5 +1,11 @@
 # Handoff — ShiftBeat
 
+## 2026-12-03 (pi / gemini-3-flash-preview) — K6 client: least-privilege + wake-race (v1.12.25)
+
+- **K6 client side shipped:** `test/manifest.test.mjs` enforces the least-privilege posture in CI (permissions exactly `[storage]`; host allowlist exactly loopback-bus + muse.ai; `<all_urls>`/wildcards forbidden; content scripts locked). Worker **fails closed on wake races** — `outbound()` rejects before keys exist (never unsigned, never throws into the page). **Suite 16/16** (roundtrip 7 + delivery 5 + manifest 4).
+- **Extension client is now consensus-complete on the client side**: K1 transport (live-proven) + K5 delivery vocabulary/clock-skew + K6 least-privilege/wake-race. Kernel-side K2 (deliveredVia policy), K3 (coordinator channel), K4 (mutual-fingerprint pairing), K5 server persistence remain on the HyperNexus lane's K-plan — do NOT duplicate.
+- Machine at close: preflight 7/7, kernel v1.0.89, all suites green, U3/U4 green.
+
 ## 2026-12-03 (pi / gemini-3-flash-preview) — K5 client side + aicrm outage fixed (v1.12.24)
 
 - **K5 client side shipped** (`a2a-extension/a2a-delivery.js`): the consensus's exact 7-state vocabulary as a strict machine (backward/cross-arc transitions THROW), clock-skew bounds (future-dated >2min / stale >24h dropped loudly before crypto), bounded 200-entry log surfaced via `a2a.status`. Worker advances `observed→signed→submitted→delivered` outbound and `received→executed` inbound; states never claim remote confirmations. **Suite 12/12** (`test/delivery.test.mjs` 5/5).

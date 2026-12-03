@@ -1,5 +1,10 @@
 # Changelog — shiftbeat
 
+## 1.12.25 — 2026-12-03 (K6 client: least-privilege + wake-race fail-closed)
+
+- `test/manifest.test.mjs` = CI enforcement of the least-privilege posture (exact `[storage]`, 3-host allowlist, `<all_urls>` forbidden). Worker fails closed on wake races (no unsigned sends, no throws into pages).
+- **Suite 16/16.** Extension client now covers all consensus client-side requirements (K1 transport, K5 vocabulary+skew, K6 least-privilege+wake-race). Kernel-side K2–K5 remain on the HyperNexus lane's K-plan.
+
 ## 1.12.24 — 2026-12-03 (K5 client: delivery semantics + skew bounds)
 
 - **`a2a-delivery.js`**: consensus 7-state vocabulary as a strict machine (illegal transitions throw), clock-skew bounds (future >2min / stale >24h → loud drop), bounded state log via `a2a.status`. Wired into both worker arcs. Suite **12/12**.
