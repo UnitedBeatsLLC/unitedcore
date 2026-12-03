@@ -49,3 +49,23 @@ test("wake race: delivery log and states work before/without any browser APIs", 
 	log.advance("cold-start", "executed");
 	assert.equal(log.get("cold-start").state, "executed");
 });
+
+// The status surface must stay wired: the manifest promises a popup, so the
+// files have to exist and the formatter must stay pure (master directive §5 —
+// every feature wired to the frontend, enforced in CI).
+test("status popup is wired and its formatter is pure", () => {
+	const path = loadModule("node:path");
+	const dir = path.dirname(loadModule.resolve("../manifest.json"));
+	assert.equal(manifest.action && manifest.action.default_popup, "popup.html", "manifest must declare the status popup");
+	for (const f of ["popup.html", "popup.js"]) {
+		loadModule.resolve("../" + f); // throws if the promised file is missing
+	}
+	const { formatStatus } = loadModule("../popup.js");
+	const view = formatStatus({ status: "ready", queue: 2, delivery: [{ id: "abc", state: "delivered", note: "ok" }] });
+	assert.equal(view.statusClass, "ok");
+	assert.equal(view.queue, 2);
+	assert.equal(view.delivery[0].id, "abc");
+	// Unknown statuses degrade to a warning class, never to "healthy".
+	assert.equal(formatStatus({ status: "weird" }).statusClass, "warn");
+	assert.equal(formatStatus({}).status, "unknown");
+});

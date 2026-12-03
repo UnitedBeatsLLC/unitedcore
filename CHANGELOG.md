@@ -1,5 +1,10 @@
 # Changelog — shiftbeat
 
+## 1.12.26 — 2026-12-03 (status popup + aicrm race root-caused)
+- **`popup.html`/`popup.js`**: the manifest's promised click-for-status surface (bus status, queue, delivery states; textContent-only; no keys/sends) + CI guard in manifest tests. **Suite 17/17.**
+- **aicrm 500s root-caused twice-over**: stale node_modules vs lane's in-flight lockfile (npm install fixed) + **five concurrent next-dev servers racing one .next** (timed-out spawns stacked → manifest corruption). Fix procedure documented; daemon-reap is harness-level — T-30 checklist runs services from the demo terminal.
+- Preflight aicrm probe 20s→45s (measured reality). 7/7 with services up.
+
 ## 1.12.25 — 2026-12-03 (K6 client: least-privilege + wake-race fail-closed)
 
 - `test/manifest.test.mjs` = CI enforcement of the least-privilege posture (exact `[storage]`, 3-host allowlist, `<all_urls>` forbidden). Worker fails closed on wake races (no unsigned sends, no throws into pages).

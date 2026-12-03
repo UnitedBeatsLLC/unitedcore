@@ -71,8 +71,8 @@ await probe("AngelAgent backend", "http://localhost:4173/api/health", {
 await probe("aicrm console", "http://localhost:3007/aicrm", {
 	expect: "text",
 	critical: false,
-	timeoutMs: 20000, // Next dev compiles routes on demand — cold first hit runs long
-	note: "basePath /aicrm (Next); dev service: npm --prefix aicrm run dev (Dec 4 demo)",
+	timeoutMs: 45000, // measured: Next dev cold compile runs 24-33s on this box
+	note: "basePath /aicrm (Next); T-30 checklist step — daemons die between tool sessions; start it in the demo terminal",
 });
 await probe("Edge CDP coordination", "http://127.0.0.1:9222/json/version", {
 	critical: false,

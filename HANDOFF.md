@@ -1,5 +1,12 @@
 # Handoff — ShiftBeat
 
+## 2026-12-03 (pi / gemini-3-flash-preview) — Status popup + aicrm race root-caused (v1.12.26)
+
+- **Status popup shipped** (`popup.html`/`popup.js` — bus status, queue, delivery states; textContent-only; no keys/sends) + CI guard (manifest tests now 5: permissions, hosts, content-scripts, wake-race, popup wiring). **Suite 17/17.**
+- **aicrm recurring 500s — SOLVED for good:** TWO stacked causes: (1) stale `node_modules` vs the aicrm lane's in-flight uncommitted `package-lock.json` → `__webpack_modules__` mismatch (fix: `NODE_OPTIONS=--tls-min-v1.2 npm install` inside `aicrm/`); (2) **five concurrent `next dev` servers racing one `.next`** — every timed-out start command leaves a zombie server; they corrupt each other's manifests (`routes-manifest.json`, `prerender-manifest.json` vanish). **Fix procedure:** kill the :3007 port owner by PID + every `*next*` node (`Get-NetTCPConnection`), archive `.next` (never delete), ONE start. **Daemon-reap is harness-level** — processes die when a tool call ends, `nohup`/`disown`/`start /b` all lose. The T-30 checklist runs services from the demo terminal precisely because of this.
+- Preflight: aicrm probe 20s→45s (measured cold compile 24–33s). Verified **7/7** with services up (kernel, MCP, backend, aicrm, CDP, MCP call, dashboard).
+- Note: the aicrm checkout carries a lane's UNCOMMITTED work (package-lock, contacts route, dev.db) — left untouched; deps synced to their lockfile.
+
 ## 2026-12-03 (pi / gemini-3-flash-preview) — K6 client: least-privilege + wake-race (v1.12.25)
 
 - **K6 client side shipped:** `test/manifest.test.mjs` enforces the least-privilege posture in CI (permissions exactly `[storage]`; host allowlist exactly loopback-bus + muse.ai; `<all_urls>`/wildcards forbidden; content scripts locked). Worker **fails closed on wake races** — `outbound()` rejects before keys exist (never unsigned, never throws into the page). **Suite 16/16** (roundtrip 7 + delivery 5 + manifest 4).

@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- A2A Bridge popup — the click-for-status surface the manifest promises.
+     WHY (master directive §5: every feature wired to the frontend): the worker
+     tracks rich state (bus status, queue depth, per-envelope delivery states)
+     and previously had NO user-visible surface beyond a 2-char badge. This
+     popup renders it read-only; it holds no keys and sends nothing. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A2A Bridge status</title>
+<style>
+	body { font: 13px/1.5 system-ui, sans-serif; width: 320px; margin: 0; padding: 12px 14px; color: #14161a; }
+	h1 { font-size: 14px; margin: 0 0 8px; }
+	.row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #eef0f3; }
+	.k { color: #55606c; }
+	.v { font-weight: 600; }
+	.ok { color: #15803d; } .warn { color: #b45309; } .bad { color: #b91c1c; }
+	.states { margin-top: 8px; }
+	.states li { font-family: ui-monospace, monospace; font-size: 11px; margin: 2px 0; }
+	.note { color: #55606c; font-size: 11px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>A2A Bridge</h1>
+<div class="row"><span class="k">Bus status</span><span class="v" id="status">…</span></div>
+<div class="row"><span class="k">Queued sends</span><span class="v" id="queue">…</span></div>
+<div class="states"><div class="k">Recent envelope states</div><ul id="delivery"></ul></div>
+<p class="note">Keys stay on this device. Session input/output only —
+nothing external happens without a named human's approval.</p>
+<script src="popup.js"></script>
+</body>
+</html>

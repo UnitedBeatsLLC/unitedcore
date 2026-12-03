@@ -20,6 +20,7 @@
     }
   ],
   "action": {
-    "default_title": "A2A Bridge — click for status"
+    "default_title": "A2A Bridge — click for status",
+    "default_popup": "popup.html"
   }
 }
