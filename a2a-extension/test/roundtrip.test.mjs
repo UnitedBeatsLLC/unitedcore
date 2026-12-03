@@ -7,9 +7,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
-const require = createRequire(import.meta.url);
-const proto = require("../a2a-protocol.js");
-const adapter = require("../adapters/museai.js");
+const loadModule = createRequire(import.meta.url);
+const proto = loadModule("../a2a-protocol.js");
+const adapter = loadModule("../adapters/museai.js");
 
 test("canonical string joins six fields with | and keeps an empty broadcast 'to'", () => {
 	const s = proto.canonicalString({ sender: "ext-1", to: "", channelId: "muse.main", ts: 10, nonce: "n", body: "hello|world" });
@@ -49,4 +49,25 @@ test("muse.ai adapter satisfies the §1.2 contract shape", () => {
 	// match() must key off the hostname only.
 	assert.equal(adapter.match({ hostname: "muse.ai" }), true);
 	assert.equal(adapter.match({ hostname: "evil.muse.ai.attacker.com" }), false);
+});
+
+test("broker mapping preserves the signed envelope bytes exactly", async () => {
+	const kp = await proto.generateKeyPair();
+	const envelope = await proto.signMessage(kp, { sender: "ext-1", to: "agent-b", channelId: "muse.main", body: "ride the broker" });
+	const brokerMsg = proto.toBrokerMessage(envelope);
+	// Kernel shape: orchestration.A2AMessage {id, timestamp, sender, recipient, type, payload}.
+	assert.equal(brokerMsg.type, "SESSION_TURN");
+	assert.equal(brokerMsg.sender, "ext-1");
+	assert.equal(brokerMsg.recipient, "agent-b");
+	assert.equal(brokerMsg.timestamp, envelope.ts);
+	// The round trip must be byte-exact — signatures depend on it.
+	const back = proto.fromBrokerMessage(brokerMsg);
+	assert.deepEqual(back, envelope);
+	await proto.verifyMessage(kp.publicKeyPem, back);
+});
+
+test("foreign broker message types are not ours", () => {
+	assert.equal(proto.fromBrokerMessage({ type: "TASK_REQUEST", payload: { x: 1 } }), null);
+	assert.equal(proto.fromBrokerMessage({ type: "SESSION_TURN", payload: "not-an-envelope" }), null);
+	assert.equal(proto.fromBrokerMessage(null), null);
 });

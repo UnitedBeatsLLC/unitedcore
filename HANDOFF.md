@@ -1,5 +1,12 @@
 # Handoff — ShiftBeat
 
+## 2026-12-03 (pi / gemini-3-flash-preview) — A2A extension on the real bus: live loop proven (v1.12.21)
+
+- **Big discovery:** the HyperNexus kernel already ships an **A2A broker** (`go/internal/orchestration.A2ABroker`) at `/api/agent/a2a/{agents,messages,broadcast}` — per-agent mailboxes + history, `orchestration.A2AMessage {id,timestamp,sender,recipient,type,payload}` with open string types. The extension needed **zero new platform code** for v0.1: signed envelopes ride opaquely in `payload` as `type: "SESSION_TURN"` (mapping in `a2a-protocol.js`, byte-exact, tested). **Live proof:** POST broadcast 200 → history read-back → signature verifies. Worker: 5s polling (push = v0.2), dedupe by envelope id, registry cache + on-demand lookup, loud drops, bounded queue.
+- Suite **7/7** (round-trip, tamper, wrong-key, adapter contract, broker-mapping byte-exactness, foreign-type rejection). README rewritten to the real transport table.
+- **v0.2 platform items (routed to HyperNexus lane):** `/api/a2a/pair` (loopback token exchange) + `/api/a2a/ws` (push channel). Kernel message types observed: TASK_REQUEST/RESPONSE/NEGOTIATION, CAPABILITY_REPORT, CONSENSUS_VOTE, STATE_UPDATE — SESSION_TURN is the extension's own (open strings decode fine).
+- Council still silent (muse idle; answers fold into CONSENSUS_PLAN on landing). Machine state: preflight 7/7, U3/U4 green.
+
 ## 2026-12-03 (pi / gemini-3-flash-preview) — A2A extension v0.1 (v1.12.20)
 
 - **`a2a-extension/` shipped**: the first real implementation of the extension spec. Key design: `a2a-protocol.js` is a **pure** UMD envelope core (A2A_INTEROP §2.1 canonical string, Ed25519 via WebCrypto in browser / node:crypto in tests) so the acceptance proof runs mechanically — **`node --test a2a-extension/test/` = 5/5** (sign/verify round-trip, tamper reject, wrong-key reject, adapter §1.2 contract). Old browsers fail LOUDLY (`no-crypto` badge) — no unsigned degradation. muse.ai adapter selectors are centralized + marked (site redesign breaks only that file). Reply injection is data-only (prompt-injection posture).

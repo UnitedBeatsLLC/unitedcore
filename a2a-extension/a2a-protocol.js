@@ -143,5 +143,28 @@
 		return true;
 	}
 
-	return { canonicalString, generateKeyPair, signMessage, verifyMessage };
+	// Kernel-broker mapping (HyperNexus go/internal/orchestration.A2AMessage).
+	// The kernel's broker predates the signed envelope format (A2A_INTEROP was
+	// written to bridge exactly this gap), so the signed envelope rides opaquely
+	// in `payload` with type "SESSION_TURN" — the kernel transports it without
+	// needing to understand the canonical string. Pure so tests can prove the
+	// mapping preserves the signature bytes exactly.
+	function toBrokerMessage(envelope) {
+		return {
+			id: envelope.id,
+			timestamp: envelope.ts,
+			sender: envelope.sender,
+			recipient: envelope.to || undefined,
+			type: "SESSION_TURN",
+			payload: envelope,
+		};
+	}
+
+	function fromBrokerMessage(msg) {
+		if (!msg || msg.type !== "SESSION_TURN") return null; // foreign types are not ours
+		if (!msg.payload || typeof msg.payload !== "object") return null;
+		return msg.payload;
+	}
+
+	return { canonicalString, generateKeyPair, signMessage, verifyMessage, toBrokerMessage, fromBrokerMessage };
 });

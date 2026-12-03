@@ -25,26 +25,39 @@
    (loopback only). Until the platform ships that endpoint, the badge reads
    **`no-backend: backend lacks A2A endpoints`** — expected in v0.1, not a bug.
 
-## v0.1 acceptance (all mechanical)
+## v0.1 acceptance (all mechanical + one live proof)
 
 ```bash
-node --test a2a-extension/test/roundtrip.test.mjs   # 5/5: round-trip, tamper, wrong-key, contract
+node --test a2a-extension/test/roundtrip.test.mjs   # 7/7: round-trip, tamper, wrong-key, contract, broker mapping
 ```
-
-(Windows/Node note: `node --test <dir>/` with a trailing slash tries to require
-the directory as a module — pass the test file or a glob instead.)
 
 - Signed round-trip: envelope signed with Ed25519 over the §2.1 canonical string
   verifies against the SPKI PEM public key. **Proven in Node with node:crypto;
   the browser path uses the same canonical string with WebCrypto (Chrome 137+
   for Ed25519 — older browsers fail LOUDLY with `no-crypto`, never degrade).**
 - Tampering flips verification to a thrown error (drop + audit path).
-- Adapter exposes exactly the §1.2 contract.
+- Adapter exposes exactly the §1.2 contract; broker mapping is byte-exact.
+- **LIVE LOOP PROVEN 2026-12-03** against the running HyperNexus kernel:
+  `POST /api/agent/a2a/broadcast` (200) → `GET /api/agent/a2a/messages`
+  read-back → **signature verifies**. The transport is real, not aspirational.
+
+## v0.1 transport: the kernel's A2A broker (real endpoints)
+
+| Purpose | Endpoint (loopback `:7778`) |
+|---|---|
+| Registry / health probe | `GET /api/agent/a2a/agents` |
+| Send (signed envelope in `payload`, `type: "SESSION_TURN"`) | `POST /api/agent/a2a/broadcast` |
+| Inbox (broker history; worker polls every 5s) | `GET /api/agent/a2a/messages` |
+
+The signed envelope rides opaquely inside the kernel's
+`orchestration.A2AMessage` payload (mapping in `a2a-protocol.js` — byte-exact,
+tested). Polling stands in for push until the platform adds `/api/a2a/ws`.
 
 ## What v0.1 explicitly does NOT do (queued in the spec §6)
 
-- **Platform endpoints**: `/api/a2a/pair` + `/api/a2a/ws` on the AngelAgent
-  backend / HyperNexus bus (next unit — the client contract is fixed here).
+- **Pairing endpoint** (`/api/a2a/pair` loopback token exchange) and **push
+  channel** (`/api/a2a/ws`) — the kernel's REST broker + polling covers v0.1;
+  both are v0.2 platform items.
 - Channels/groups beyond the single `muse.main` relay, hierarchical observation,
   adapter packs, multi-machine routing, trust levels (DECIDE items pending).
 

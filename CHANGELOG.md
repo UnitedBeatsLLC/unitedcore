@@ -1,11 +1,19 @@
 # Changelog — shiftbeat
 
+## 1.12.21 — 2026-12-03 (A2A extension on the real kernel broker)
+
+- **Live loop proven:** signed envelope → `POST /api/agent/a2a/broadcast` → `GET /api/agent/a2a/messages` read-back → signature verifies. The kernel's `A2ABroker` already existed — no new platform endpoints needed for v0.1.
+- Worker rewired to real endpoints (`SESSION_TURN` broker mapping, byte-exact + tested), 5s polling transport, registry cache with on-demand lookup, loud drops/overflow. Suite **7/7**.
+- v0.2 platform items remaining: `/api/a2a/pair` + `/api/a2a/ws`.
+
 ## 1.12.20 — 2026-12-03 (A2A extension v0.1)
+
 - **`a2a-extension/`** — first implementation of the A2A_EXTENSION_SPEC: MV3 extension (pure `a2a-protocol.js` envelope core — Ed25519 dual WebCrypto/node:crypto, loud no-crypto failure; trusted worker with device-local keys, loopback pairing, WS link, bounded queue, status badge; thin muse.ai adapter; data-only injection).
 - **Mechanical acceptance: `test/roundtrip.test.mjs` 5/5** (round-trip, tamper, wrong-key, adapter contract). Platform endpoints `/api/a2a/pair` + `/api/a2a/ws` = next unit.
 - Observed fleet drift logged: a lane still carries "Hank pilot approved" — superseded by Robert ground truth.
 
 ## 1.12.19 — 2026-12-03 (Master Directive: A2A extension spec + hermes eval + sanitization + ops)
+
 - **`AngelAgent/docs/A2A_EXTENSION_SPEC.md` v1** (upstream `906b708`): browser-extension bridge for web chats — worker-held Ed25519 keys, stateless per-site adapters, native/MCP-primary transport hierarchy, loud degradation; 4 council DECIDE items.
 - **`docs/ai/design/HERMES_EVALUATION.md`**: hermes = harness/connector, not core (decision matrix + recommendation).
 - **`SANITIZATION_LOG.md`**: content-filter audit — unitedcore clean; `hyperporn/` (git repo) untouched per safety rule → Robert decision.
