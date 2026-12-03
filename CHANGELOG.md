@@ -1,5 +1,9 @@
 # Changelog — shiftbeat
 
+## 1.12.28 — 2026-12-03 (rehearsal #4: Load pipeline root-caused)
+- **Step 5's "Load pipeline" root-caused:** the board lives under aicrm's `/aicrm` basePath (`/aicrm/api/pipelines/board` → 401 login-gated as designed; bare `/api/...` → 404). Fixed the `#aicrmBase` default + DEMO-SCRIPT step 5/T-30 (basePath, login, pre-warm). **All 7 demo beats now rehearsed live.**
+- Lint retirements: `module` export → `globalThis.A2AFormat`; unused `path`/`dir` removed; template literal + optional chain in manifest tests. Suite 17/17.
+
 ## 1.12.27 — 2026-12-03 (demo rehearsal #3: script aligned to real UI)
 - CDP tab-walk caught 3 script/UI mismatches (human names don't render — roles only; rule rows are topic IDs — stories are narration; real tab names are Decide/Hierarchy). DEMO-SCRIPT now matches what the room will see.
 - popup.js lint blockers fixed (globalThis property access, inverted ternary, templates, optional chains). Suite 17/17, U4 green.

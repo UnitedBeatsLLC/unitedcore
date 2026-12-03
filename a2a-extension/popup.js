@@ -45,6 +45,7 @@ if (typeof document !== "undefined" && ext && ext.runtime) {
 	});
 }
 
-if (typeof module !== "undefined" && module.exports) {
-	module.exports = { formatStatus };
-}
+// Export for tests via globalThis ONLY — dual-context file (extension popup +
+// Node tests) and the bare CJS `module` identifier is undeclared in browsers.
+// globalThis assignment touches no undeclared identifiers in any context.
+globalThis.A2AFormat = { formatStatus };

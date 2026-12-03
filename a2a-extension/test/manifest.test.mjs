@@ -54,13 +54,12 @@ test("wake race: delivery log and states work before/without any browser APIs", 
 // files have to exist and the formatter must stay pure (master directive §5 —
 // every feature wired to the frontend, enforced in CI).
 test("status popup is wired and its formatter is pure", () => {
-	const path = loadModule("node:path");
-	const dir = path.dirname(loadModule.resolve("../manifest.json"));
-	assert.equal(manifest.action && manifest.action.default_popup, "popup.html", "manifest must declare the status popup");
+	assert.equal(manifest.action?.default_popup, "popup.html", "manifest must declare the status popup");
 	for (const f of ["popup.html", "popup.js"]) {
-		loadModule.resolve("../" + f); // throws if the promised file is missing
+		loadModule.resolve(`../${f}`); // throws if the promised file is missing
 	}
-	const { formatStatus } = loadModule("../popup.js");
+	loadModule("../popup.js"); // registers globalThis.A2AFormat (dual-context, lint-clean)
+	const { formatStatus } = globalThis.A2AFormat;
 	const view = formatStatus({ status: "ready", queue: 2, delivery: [{ id: "abc", state: "delivered", note: "ok" }] });
 	assert.equal(view.statusClass, "ok");
 	assert.equal(view.queue, 2);

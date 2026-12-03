@@ -1,5 +1,11 @@
 # Handoff — ShiftBeat
 
+## 2026-12-03 (pi / gemini-3-flash-preview) — Rehearsal #4: all 7 demo beats verified (v1.12.28)
+
+- **Step 5 ("Load pipeline") root-caused — the last unverified demo beat:** the click works and renders into `#crmBoard`, but the board route lives under aicrm's **basePath** — `http://localhost:3007/aicrm/api/pipelines/board` → 401 login-gated JSON (exactly as designed); bare `/api/pipelines/board` → 404 (looked like a dead route; `route.ts` is valid). Fixes: `#aicrmBase` default → `http://localhost:3007/aicrm` (one attribute in lane-owned index.html — flag it), DEMO-SCRIPT step 5 + T-30 carry the basePath/login/pre-warm reality. **Demo flows to narrate:** before login the honest error box renders — *"login-gated by design"* is itself the trust line; cold compile ≈30s so pre-warm in a logged-in session.
+- **All 7 beats rehearsed against the live UI now** (1 org tree, 2 import beat, 3 rules, 4 Decide/gates, 5 pipeline, 6 paper acceptance, 7 timeline). Lint blockers retired (`globalThis.A2AFormat` export — dual-context files can't reference bare `module`; unused vars; template literal). Suite 17/17.
+- **Rehearsal methodology (4 catches total — keep doing this):** single bash call starts daemons + CDP evals (processes die between calls); assert against innerText + real nav labels; always click the actual buttons, never assume.
+
 ## 2026-12-03 (pi / gemini-3-flash-preview) — Demo rehearsal #3 + popup lint clean (v1.12.27)
 
 - **Third live rehearsal caught 3 more script/UI mismatches** (the exercise keeps paying): (1) the dashboard renders **roles, not human names** — "Dana Fox" is seed-file-only, script now says the names out loud; (2) flow-rule rows are **topic IDs** (`negotiation-floor`, `lead-response`) — the $245k/2-min stories are NARRATION (showcase.html prints them verbatim if needed); (3) real nav labels are **`Decide / Hierarchy / CRM Pipeline / Onboarding / Agents / System & privacy`** — "Flow rules view"/"Decisions" don't exist. Acceptance test correctly lives on the physical order form. DEMO-SCRIPT now matches the room exactly.
