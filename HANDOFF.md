@@ -1,5 +1,11 @@
 # Handoff — ShiftBeat
 
+## 2026-12-02 (pi / gemini-3-flash-preview) — 🎉 MCP stdio fault FIXED, preflight 7/7 (v1.12.13)
+
+- **The last standing fault is dead.** Four-layer root cause + fix (details in VERSION.md): (1) Windows `npx` is a `.cmd` shim that breaks stdin pipes → **spawn `node` directly** on `@modelcontextprotocol/server-everything` installed at `~/.hypernexus/mcp-servers/everything/`; (2) kernel `[MCP AutoStart]` reads **`~/.hypernexus/mcp_servers.json` as a FLAT map** with `alwaysOn:true` (NOT `mcp.jsonc`, NOT `mcpServers`-wrapped — read `go/internal/httpapi/mcp_handlers.go`); (3) restart picked up binary v1.0.84; (4) **Go patch in `handleMCPCallTool`** — the dispatch chain never routed to `mcpAggregator` (upstream → go-native → meta-fallback only); now `{server, name, args}` and `server__tool` forms route to connected stdio servers (`bridge.source=mcp-stdio`). Committed + pushed upstream (`HyperNexus 0450137edf`), binary swapped with backup `hypernexus.exe.bak-20261202-mcpfix`. Verified live: `echo`/`listTools` round-trips. **Preflight: 7/7 healthy, 0 broken, 0 degraded.**
+- **Machine hazards (will bite every fresh setup — remember):** `~/package.json` exists → npm mis-detects workspace roots (`npm --prefix X install` from parent cwd breaks; run installs inside the package dir with `--no-workspaces`); `NODE_OPTIONS=--tls-min-v1.3` machine-wide → npm registry TLS fails (`ERR_SSL_TLSV1_ALERT_PROTOCOL_VERSION`); override with `NODE_OPTIONS=--tls-min-v1.2`.
+- **Demo reliability status:** aicrm 200 at `:3007/aicrm` (basePath!), backend 200 at `/api/health`, dashboard served entry present, kernel + MCP green. Remaining Dec-4 prep is product-side (demo data + walkthrough), not infrastructure.
+
 ## 2026-12-02 (pi / gemini-3-flash-preview) — Robert ratified + fix-this-all sweep (v1.12.12)
 
 - **ROBERT RATIFIED** the fleet synthesis ("i ratify it hereby yes go true correct"): December objective (one customer purchase+onboard+use), 60/20/10/10 split, tenant-zero binary acceptance test = **canon**. He is personally doing the **$1 test charge**. MSA question answered: template at `agreements/pilot-msa.md` needs his approve + counsel glance (clauses now aligned with canon: Mercury live, pricing per Lum's final say).

@@ -87,18 +87,30 @@ await probe("Edge CDP coordination", "http://127.0.0.1:9222/json/version", {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify({
-				server: "memory",
-				tool: "search",
-				args: { query: "preflight" },
+				server: "test-mcp-server",
+				name: "echo",
+				arguments: { message: "preflight-probe" },
 			}),
 		});
+		// Green requires a parsed ok payload — not just HTTP 200. The stdio bridge
+		// contract (fixed 2026-12-02): {server, name, arguments} routed to the
+		// aggregator's connected stdio servers, bridge.source === "mcp-stdio".
+		let parsed = null;
+		try {
+			parsed = await res.json();
+		} catch {
+			/* non-JSON body counts as failure below */
+		}
 		results.push({
 			name: "MCP tools/call transport",
 			url: "/api/mcp/tools/call",
 			status: res.status,
-			ok: res.ok,
+			ok: !!(res.ok && parsed && parsed.success === true),
 			critical: true,
-			note: "KNOWN FAULT: stdio bridge down (os error 232); 503 expected until platform fix",
+			note:
+				parsed && parsed.success === true
+					? "stdio bridge live (bridge.source=mcp-stdio)"
+					: "bridge not returning success payloads",
 		});
 	} catch (err) {
 		results.push({

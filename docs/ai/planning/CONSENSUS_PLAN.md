@@ -37,7 +37,7 @@ A newer round run from the `unitedbeats` lane (Claude brief + Bobbi positions + 
 - **Tenant-zero = single next milestone, everything else frozen** (AngelAgent-only freeze; any component serving as tenant-zero substrate inherits it). Binary acceptance test (one sentence): *United Beats runs its own real daily operations — one actual client-facing workflow with real data, real auth, real billing path — on AngelAgent for seven consecutive days with zero cross-tenant incidents, zero silent fallbacks to mock/canned behavior, and zero manual kernel-side interventions, verified from logs by someone other than the lane that built it.*
 - **No more consensus rounds until after Dan Kennedy** (meta-work cut accepted). Bobbi's guardrail: **lane-adopted ≠ Robert-ratified** — the synthesis is fleet working state until Robert rules in main chat.
 - **Resolved disputed facts** (Bobbi corrections, unitedbeats `2f6d452`): Mercury payout rail **live since Nov 29** (only the $1 test charge open); the $5k money-back form is **UNAPPROVED/off-ready pending Robert**; pricing confirmed Nov 22–25 (Lum's tiers final say).
-- **unitedcore's executed slice (v1.12.11):** `scripts/dry-run-preflight.mjs` — live breakage list for the tenant-zero dry run + Dec 4 demo (5/7 healthy; gaps: MCP tools/call 503 known fault, aicrm dev service not started).
+- **unitedcore's executed slice (v1.12.11 → v1.12.13):** `scripts/dry-run-preflight.mjs` — live breakage list for the tenant-zero dry run + Dec 4 demo. **7/7 healthy as of v1.12.13: the MCP stdio fault was root-caused and fixed end-to-end** (Windows npx shim, kernel AutoStart flat-map schema, Go dispatch gap → `HyperNexus 0450137edf`).
 
 ## Consensus (models that answered) + preserved disagreements
 
