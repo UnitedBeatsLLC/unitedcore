@@ -1,5 +1,9 @@
 # Changelog — shiftbeat
 
+## 1.12.15 — 2026-12-02 (order form approved)
+
+- **Order form approved by Robert** — `agreements/pilot-order-form.md` cleared for external use alongside the MSA. Full sales package ready (fill blanks per prospect; counsel glance still recommended before signature #1).
+
 ## 1.12.14 — 2026-12-02 (MSA approved)
 
 - **MSA approved by Robert** — `agreements/pilot-msa.md` cleared for external use with the order form; counsel glance still recommended before first real signature.

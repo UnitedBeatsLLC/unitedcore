@@ -1,6 +1,6 @@
 # UnitedCore — Paid Pilot Order (one page)
 
-> **DRAFT for Robert's review — counsel review before sending. Not externally usable until Robert approves.**
+> **✅ APPROVED BY ROBERT (2026-12-02) — cleared for external use** (paired with the approved MSA). Fill the blanks per prospect before sending; a quick counsel glance before the first real signature is still recommended.
 > Synthesized 2026-12-01 from the cross-model council (ChatGPT gpt-6.2-sol + NVIDIA Nemotron-3-Ultra + DeepSeek) — both external advisors independently converged on this exact shape: **one workflow, one fixed fee, binary acceptance test, no auto-renewal, hard decision date.**
 
 **Customer:** \_\_\_\_\_\_\_\_\_\_ (legal entity: \_\_\_\_\_\_\_\_\_\_)

@@ -15,7 +15,7 @@ ShiftBeat is United Beats LLC's **service business**: put a client business on a
 | Per-seat | $59 / $99 per seat/mo |
 
 - **AngelAgent has no separate price** — it is the platform ShiftBeat runs on (not a second offer).
-- **Executive-tier pricing:** resolved by **Lum's final say** (2026-11-25, recorded in `unitedbeats/docs/CONSENSUS_2026-12-02.md` scrub `2f6d452`). Verify the Executive figures there before quoting Executive; the $5,000 fixed-fee pilot (order form) is a separate shape and is quotable on Robert's sign-off.
+- **Executive-tier pricing:** resolved by **Lum's final say** (2026-11-25, recorded in `unitedbeats/docs/CONSENSUS_2026-12-02.md` scrub `2f6d452`). Verify the Executive figures there before quoting Executive; the $5,000 fixed-fee pilot (order form) is a separate shape and is **quotable (Robert-approved 2026-12-02)**.
 
 ## Pilot status
 
