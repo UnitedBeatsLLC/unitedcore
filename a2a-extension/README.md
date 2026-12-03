@@ -28,8 +28,11 @@
 ## v0.1 acceptance (all mechanical)
 
 ```bash
-node --test a2a-extension/test/     # 5/5: round-trip, tamper, wrong-key, contract
+node --test a2a-extension/test/roundtrip.test.mjs   # 5/5: round-trip, tamper, wrong-key, contract
 ```
+
+(Windows/Node note: `node --test <dir>/` with a trailing slash tries to require
+the directory as a module — pass the test file or a glob instead.)
 
 - Signed round-trip: envelope signed with Ed25519 over the §2.1 canonical string
   verifies against the SPKI PEM public key. **Proven in Node with node:crypto;
