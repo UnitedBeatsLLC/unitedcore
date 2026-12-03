@@ -21,7 +21,7 @@ ShiftBeat is United Beats LLC's **service business**: put a client business on a
 
 - **Pilot surface READY** since the RealEstateCRM anonymous-access P0 closed (2026-11-23).
 - **CANON (Robert-ratified 2026-12-02):** December objective = **one customer purchase + onboard + use**; effort split 60% pilot path / 20% RealEstateCRM upkeep / 10% core-as-pilot-demands / 10% keep-green; **tenant-zero** = single next milestone with the binary acceptance test in [CONSENSUS_PLAN](ai/planning/CONSENSUS_PLAN.md#round-2-2026-12-02-fleet-run--ratified-direction).
-- **TENANT-ZERO ACCEPTED 7/7 (2026-12-02, AngelAgent v0.36.0)** — "United Beats living on the platform." Tenant-isolation proof pack + boundary matrix landed (`c33ec8d`); Gates 1–3 mechanisms (v0.33.0); interop gate CLEAN 10/10 (v0.35.0); production deploy live at unitedbeats.net (v0.34.0). Platform pin `AngelAgent @ c33ec8df`, verified **70/70**. The nearer gate is now **Dec 4 demo reliability + commercial pipeline**.
+- **TENANT-ZERO ACCEPTED 7/7 (2026-12-02, AngelAgent v0.36.0)** — "United Beats living on the platform." Tenant-isolation proof pack + boundary matrix landed (`c33ec8d`); Gates 1–3 mechanisms (v0.33.0); interop gate CLEAN 10/10 (v0.35.0); production deploy live at unitedbeats.net (v0.34.0). Platform pin `AngelAgent @ a9fa47f` (v0.37.0 + GAP-5 workspace-manifest fixes), verified **70/70**. The nearer gate is now **Dec 4 demo reliability + commercial pipeline**.
 - **Target change (Robert ground truth, 2026-12-01, commit `0a97656`):** **Hank / Excel Legacy is OFF the pipeline.** The order form is retargeted to a **generic template** aimed at the **Dan Kennedy demo + brokerage prospects**. "Gated only on Hank's signature" is retired.
 - No cash collected to date; honest baseline carries $2,100 + Dec 5 rent (see umbrella business plan).
 
@@ -36,7 +36,7 @@ The muse.ai UnitedBeats hub warned that "the fleet is planning from a shared pic
 
 ## Platform underneath (refreshed 2026-11-30)
 
-- **AngelAgent** (renamed from AngelAgent at `e2316d6`, 2026-11-30) — whitelabel, model-agnostic agentic platform each hierarchy runs on. Now **v0.26.0**: zero-dependency Node backend + PWA, provisioning with hierarchy validation + per-layer Ed25519 identities, unified approvals, aggregates/audit, Spaces, Postgres/pgvector memory, Cloud Hypervisor multi-VM sandbox (guest boot, in-guest exec, snapshots/rollback), SSO-ready gateway — 51 tests. Submodule pin in this repo (`AngelAgent @ e2316d6`) is current vs `UnitedBeatsLLC/AngelAgent` HEAD.
+- **AngelAgent** (renamed from AngelAgent at `e2316d6`, 2026-11-30) — whitelabel, model-agnostic agentic platform each hierarchy runs on. Now **v0.37.0**: zero-dependency Node backend + PWA, provisioning with hierarchy validation + per-layer Ed25519 identities, unified approvals, aggregates/audit, Spaces, Postgres/pgvector memory, Cloud Hypervisor multi-VM sandbox (guest boot, in-guest exec, snapshots/rollback, per-VM Postgres rootfs), system tray, whitelabel admin, MCP client runtime, A2A interop (gate CLEAN 10/10), Hetzner production deploy, tenant-zero ACCEPTED 7/7, tenant-isolation proof pack, weekly off-host backup, GAP-5 workspace-manifest 404 fixes — **70 tests green**. Submodule pin in this repo (`AngelAgent @ a9fa47f`) is current vs `UnitedBeatsLLC/AngelAgent` HEAD.
 - **HyperNexus** — the governance engine (cross-device router, shared L2 memory, role-scoped MCP gateway, open-core MDMAtk/TormentNexus AGPL-3.0), nested under AngelAgent.
 - **RealEstateCRM** — first vertical, v0.67.29, pilot-ready on the same gating signature.
 

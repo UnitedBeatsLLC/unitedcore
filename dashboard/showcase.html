@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- Public showcase — anonymous READ-ONLY access to the Summit Realty demo.
+     WHY (M3): prospects from the Dec 4 Dan Kennedy room can explore what the
+     product actually is — the org tree, the employee-approved rules, the
+     binary acceptance test — with no login, no editing, and no way to touch
+     real state. Standalone page (dashboard/app.js and index.html are
+     lane-owned): it renders hierarchy/demo-summit-realty.json read-only and
+     never writes localStorage. Also print-ready (the company sells on paper).
+     Open from the served origin, not file://. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnitedCore — see it working (read-only demo)</title>
+<style>
+	body { font: 16px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2.5rem auto; padding: 0 1.25rem; color: #14161a; }
+	h1 { font-size: 1.7rem; margin-bottom: .25rem; }
+	h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 2px solid #4f46e5; padding-bottom: .35rem; }
+	.sub { color: #55606c; margin-top: 0; }
+	.ro { display: inline-block; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; background: #eef2ff; color: #4338ca; border-radius: 999px; padding: .2rem .65rem; vertical-align: middle; }
+	.card { border: 1px solid #e3e6ea; border-radius: 12px; padding: 1rem 1.25rem; margin: .85rem 0; }
+	.tree { list-style: none; padding-left: 0; }
+	.tree ul { list-style: none; padding-left: 1.25rem; border-left: 2px solid #d9d3ff; margin: .35rem 0; }
+	.tree li { margin: .45rem 0; }
+	.role { font-weight: 600; }
+	.meta { color: #55606c; font-size: .86rem; }
+	.rule { border-left: 4px solid #4f46e5; padding: .6rem .9rem; margin: .75rem 0; background: #f8f9ff; border-radius: 0 10px 10px 0; }
+	.rule b { display: block; }
+	.gate { background: #f6fef8; border-color: #bbf7d0; }
+	.cta { background: #14161a; color: #fff; border-radius: 14px; padding: 1.5rem 1.75rem; margin: 2rem 0; }
+	.cta h2 { color: #fff; border: 0; margin-top: 0; }
+	.cta a { color: #a5b4fc; }
+	ul.checks li { margin: .45rem 0; }
+	@media print {
+		body { margin: 0; max-width: none; font-size: 12px; }
+		.ro, .cta a.button { display: none; }
+		.card, .cta { break-inside: avoid; }
+	}
+</style>
+</head>
+<body>
+<p class="ro">Read-only demo · no login · nothing here can change anything</p>
+<h1>UnitedCore — see the machine working</h1>
+<p class="sub">A real brokerage-shaped demo tenant: <b>Summit Realty Group</b> — 5 roles,
+one office, an expiring referral lane, and rules its own people approve. This is the
+exact shape a client's first 14 days produce.</p>
+
+<h2>The org becomes the system</h2>
+<div id="tree" class="card"><span class="meta">Loading the demo tenant…</span></div>
+
+<h2>Rules your people approve — in plain English</h2>
+<div id="rules"></div>
+
+<h2>Nothing external without a named human</h2>
+<div class="card gate">
+	<ul class="checks">
+		<li><b>Send / purchase / delete</b> — always a named approver (day-to-day: the Office Coordinator; publishes: the Broker).</li>
+		<li><b>Every action traceable</b> — to a role, a prompt version, and the human who approved it.</li>
+		<li><b>Pause, redirect, or roll back</b> any agent at any time.</li>
+		<li><b>Shadow Week</b> — days 8–12 your staff review everything before it goes out.</li>
+	</ul>
+</div>
+
+<h2>We only pass if you do</h2>
+<div class="card">
+	<p>The pilot is judged on a <b>binary acceptance test</b> — not vibes:</p>
+	<ul class="checks" id="acceptance">
+		<li>100% of new inbound leads answered in under 2 minutes (Mon–Fri, 9–6)</li>
+		<li>100% of conversations logged to your CRM</li>
+		<li>≥ 3 qualified appointments booked in 30 days</li>
+	</ul>
+	<p class="meta">Fail after one agreed correction period → full refund, no further obligation. $5,000 fixed. No recurring fees. No auto-renewal.</p>
+</div>
+
+<div class="cta">
+	<h2>Want this for your brokerage?</h2>
+	<p>One page to sign. Live in 14 days. Week two is shadow mode.</p>
+	<p class="meta">United Beats LLC (Michigan #900307241) · <a href="order-form-intake.html">request the one-page pilot order</a> · this page is read-only demo data</p>
+</div>
+
+<script>
+// Renders the shipped demo seed read-only. No writes of any kind: this page is
+// the anonymous-access surface, so it must never touch localStorage or state.
+// DOM is built with createElement/textContent with zero raw HTML injection - every visible
+// string is data from the seed file, so XSS-safe construction is the default.
+const el = (tag, cls, text) => {
+	const n = document.createElement(tag);
+	if (cls) n.className = cls;
+	if (text !== undefined) n.textContent = String(text ?? "");
+	return n;
+};
+
+const RULE_TEXT = {
+	"lead-response": ["Answer every inbound lead in under 2 minutes", "During business hours, every new lead gets a human-quality response before a competitor's ISA can dial. Enforced at intake."],
+	"negotiation-floor": ["Negotiations start at $245,000", "Anything below the floor needs the Broker's explicit approval - the classic 'the agent gave away $15k' conversation, gone."],
+	"crm-logging": ["Every conversation lands in the CRM", "Acceptance criterion #2, enforced as a rule instead of a hope."],
+};
+
+fetch("../hierarchy/demo-summit-realty.json")
+	.then((r) => r.json())
+	.then((doc) => {
+		const byId = Object.fromEntries(doc.layers.map((l) => [l.id, l]));
+		const kids = {};
+		for (const l of doc.layers) (kids[l.coordinatorId || ""] ||= []).push(l);
+
+		const render = (id) => {
+			const l = byId[id];
+			const li = el("li");
+			li.appendChild(el("span", "role", l.name));
+			li.appendChild(document.createTextNode(" "));
+			li.appendChild(el("span", "meta", "(" + l.kind + ")"));
+			if (l.human) {
+				li.appendChild(document.createTextNode(" "));
+				li.appendChild(el("span", "meta", "- " + l.human));
+			}
+			if (l.expires) li.appendChild(el("div", "meta", "lane expires " + l.expires));
+			const gates = (l.approvalRequiredFor || []).join(", ");
+			if (gates) li.appendChild(el("div", "meta", "approves before: " + gates + (l.approver ? " · approver: " + l.approver : "")));
+			const children = kids[id] || [];
+			if (children.length) {
+				const ul = el("ul");
+				for (const c of children) ul.appendChild(render(c.id));
+				li.appendChild(ul);
+			}
+			return li;
+		};
+
+		const treeCard = document.getElementById("tree");
+		treeCard.textContent = "";
+		treeCard.appendChild(el("div", "meta", doc.businessName));
+		const rootList = el("ul", "tree");
+		rootList.appendChild(render(doc.layers[0].id));
+		treeCard.appendChild(rootList);
+
+		const rulesBox = document.getElementById("rules");
+		rulesBox.textContent = "";
+		let shown = 0;
+		for (const r of doc.flowRules) {
+			const text = RULE_TEXT[r.topic];
+			if (!text) continue;
+			shown++;
+			const box = el("div", "rule");
+			box.appendChild(el("b", null, text[0]));
+			box.appendChild(document.createTextNode(text[1]));
+			box.appendChild(el("div", "meta", "visibility: " + r.visibility + " · shown to employees: " + (r.shownToEmployees ? "yes" : "no")));
+			rulesBox.appendChild(box);
+		}
+		if (!shown) rulesBox.appendChild(el("div", "card meta", "Rules load from the demo seed - serve this page (node scripts/serve-dashboard.mjs)."));
+	})
+	.catch((e) => {
+		const t = document.getElementById("tree");
+		t.textContent = "";
+		t.appendChild(el("span", "meta", "Could not load the demo seed (" + e.message + "). Serve this page via node scripts/serve-dashboard.mjs - file:// blocks the fetch."));
+	});
+</script>
+</body>
+</html>

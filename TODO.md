@@ -2,9 +2,9 @@
 
 ## Robert (or Robert/Lum) decisions — the only true blockers to revenue
 
-- [ ] Robert: confirm Executive tier vs $5,000 multi-site setup conflict (Lum final say on his tier)
-- [ ] Robert: first-client signature gate (Excel Legacy / Hank pilot)
-- [ ] Robert: Mercury payout access (blocks Stripe payouts; check/ACH unaffected)
+- [x] ~~Robert: confirm Executive tier vs $5,000 multi-site setup conflict~~ — RESOLVED (Lum's final say 2026-11-25, see `unitedbeats/docs/CONSENSUS_2026-12-02.md`)
+- [ ] Robert: first-client signature gate — **MSA + order form APPROVED 2026-12-02**; remaining action is the first real send (Dan Kennedy / brokerage prospects)
+- [x] ~~Robert: Mercury payout access~~ — RESOLVED (live since 2026-11-29); remaining: the **$1 test charge** (Robert, in progress) to enable card settlement
 - [ ] Robert: confirm 3-tier HyperNexus pricing before any external use (GTM guardrail)
 
 ## Sales assets — import into repo (blocked on muse.ai login)
@@ -23,11 +23,15 @@
 - [ ] System tray: HyperNexus `tormentnexus-tray.exe` exists (`../HyperNexus/go/internal/systray`, has full-shutdown path) — verify its menu (start/stop/quit servers) live in a HyperNexus lane, not here
 - [x] Dashboard System section: live coordination-channels probe card (Edge CDP 9222 state, HyperNexus :7778 REST health vs MCP stdio status) — DONE 2026-12-01 (v1.12.8): probes live, rows start "unchecked", green requires a parsed ok payload; surfaces the kernel's `mcpStatus` (currently degraded — 0 connected, bridge fallback). Remaining follow-ups moved to HANDOFF (kernel null-origin CORS; MCP stdio bridge fix — both HyperNexus-lane).
 - [ ] U5 (consensus 2026-12-01): unmocked **Excel Legacy Day-0→Day-14 dry-run script** — provision hierarchy → employee flow-rule approval → console decision → aicrm audit no-chat-leak → teardown, with a written breakage list. Decided plan + model positions: `docs/ai/planning/CONSENSUS_PLAN.md`. (Prospect retargeted 2026-12-01 per Robert ground truth — the dry-run tenant is synthetic, so the harness is unaffected; the *live* first client is now a Dan Kennedy demo / brokerage prospect.)
-- [ ] Doc governance baseline shipped 2026-12-01 (v1.12.10): `ROADMAP.md` (M1–M6 milestones), `VISION.md`, `IDEAS.md`, `MEMORY.md` — keep them updated at every structural change.
+- [x] Doc governance baseline shipped 2026-12-01 (v1.12.10): `ROADMAP.md` (M1–M6 milestones), `VISION.md`, `IDEAS.md`, `MEMORY.md` — keep them updated at every structural change.
+- [x] U3 `scripts/check-doc-freshness.mjs` — DONE (v1.12.10): deterministic offline doc-consistency check (version parity, cross-links, scripts, submodule pins).
+- [x] U4 `scripts/pin-hygiene.mjs` — DONE 2026-12-02 (v1.12.18): documented `NAME @ SHA` pin claims in current-state docs must match the parent's committed gitlinks; caught live drift on first run.
+- [ ] U2: PDF provenance rows for the print binder (title → source doc → date).
+- [x] Dec-4 demo kit + load path (v1.12.16→1.12.18): `hierarchy/demo-summit-realty.json` (test-guarded), `docs/DEMO-SCRIPT.md`, `dashboard/import.html` (rehearsed live), `dashboard/showcase.html` (anonymous read-only surface).
 
 ## Repo hygiene
 
-- [ ] Bump `AngelAgent` submodule pin whenever AngelAgent releases; keep `AngelAgent/HyperNexus` pin in AngelAgent's repo, not here. (Pin is currently fresh @ `e2316d6` = HEAD — the IronBeat → AngelAgent rename release.)
+- [ ] Bump `AngelAgent` submodule pin whenever AngelAgent releases; keep `AngelAgent/HyperNexus` pin in AngelAgent's repo, not here. (Pin is currently fresh @ `a9fa47f` = v0.37.0 + GAP-5 fixes, verified 70/70 2026-12-02 — enforce mechanically with `node scripts/pin-hygiene.mjs`.)
 - [x] Pilot contract template + onboarding runbook added: `agreements/pilot-msa.md` (Robert-review before external use) + `onboarding/pilot-onboarding-runbook.md` (delivery checklist, Shadow Week, acceptance test, rollback/offboarding).
 - [x] Delivery checklist + Shadow Week leave-behind template (P3) - shipped 2026-11-30: docs/SHADOW_WEEK_LEAVE_BEHIND.md + printable docs/assets/shadow-week-leave-behind.html (placeholders, sign-off line, adopted tagline).
 - [ ] Record each imported PDF's source thread/date + matching doc version in `docs/PRESENTATIONS.md`.

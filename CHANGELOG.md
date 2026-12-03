@@ -1,5 +1,12 @@
 # Changelog — shiftbeat
 
+## 1.12.18 — 2026-12-02 (U4 pin-hygiene + anonymous read-only showcase)
+
+- **`scripts/pin-hygiene.mjs` (U4):** doc pin claims (`NAME @ SHA`) must match committed gitlinks. First run caught live drift (docs `c33ec8df` vs pin `a9fa47f`); all four claims updated + green.
+- **Pin advanced:** `AngelAgent @ a9fa47f` (v0.37.0 + GAP-5 fixes) verified **70/70**.
+- **`dashboard/showcase.html`:** anonymous READ-ONLY Summit Realty surface (org tree, rules, acceptance test, CTA; print-ready; XSS-safe DOM). Rehearsed live.
+- TODO truth-pass (3 resolved decisions closed; stale pin claim fixed).
+
 ## 1.12.17 — 2026-12-02 (demo rehearsal: load path shipped)
 
 - **`dashboard/import.html`** — the missing hierarchy LOAD path (found by live rehearsal: export existed, import didn't). Standalone page (app.js/index.html are lane-owned); validates rule-for-rule against the committed validator; writes the `unitedcore-businesses` store shape + legacy mirror; one-click demo seed load.
