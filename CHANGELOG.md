@@ -1,5 +1,12 @@
 # Changelog — shiftbeat
 
+## 1.12.19 — 2026-12-03 (Master Directive: A2A extension spec + hermes eval + sanitization + ops)
+- **`AngelAgent/docs/A2A_EXTENSION_SPEC.md` v1** (upstream `906b708`): browser-extension bridge for web chats — worker-held Ed25519 keys, stateless per-site adapters, native/MCP-primary transport hierarchy, loud degradation; 4 council DECIDE items.
+- **`docs/ai/design/HERMES_EVALUATION.md`**: hermes = harness/connector, not core (decision matrix + recommendation).
+- **`SANITIZATION_LOG.md`**: content-filter audit — unitedcore clean; `hyperporn/` (git repo) untouched per safety rule → Robert decision.
+- Ops: BelowNormal throttling for dev daemons (via .ps1 — inline PowerShell gets shim-mangled); tray verification complete (prebuilt TormentNexus GUI exits 0 silently; HyperNexus `internal/systray` menu contract verified in source; needs its own cmd entry — routed).
+- Pins: AngelAgent `906b708` (85/85), aicrm `b422e2c` (50/50). Council sync posted (muse UB + Gemini).
+
 ## 1.12.18 — 2026-12-02 (U4 pin-hygiene + anonymous read-only showcase)
 
 - **`scripts/pin-hygiene.mjs` (U4):** doc pin claims (`NAME @ SHA`) must match committed gitlinks. First run caught live drift (docs `c33ec8df` vs pin `a9fa47f`); all four claims updated + green.
