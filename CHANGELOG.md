@@ -1,5 +1,10 @@
 # Changelog — shiftbeat
 
+## 1.12.17 — 2026-12-02 (demo rehearsal: load path shipped)
+
+- **`dashboard/import.html`** — the missing hierarchy LOAD path (found by live rehearsal: export existed, import didn't). Standalone page (app.js/index.html are lane-owned); validates rule-for-rule against the committed validator; writes the `unitedcore-businesses` store shape + legacy mirror; one-click demo seed load.
+- **Rehearsed end-to-end via Edge CDP**: import → dashboard renders Summit Realty (layers + rules). DEMO-SCRIPT updated to the proven flow.
+
 ## 1.12.16 — 2026-12-02 (Dec 4 demo prep)
 
 - **`hierarchy/demo-summit-realty.json`** — Summit Realty showcase seed (Dan Kennedy): 5-role Listing Concierge org, canon flow rules, binary acceptance test embedded. Validator-pass + test-guarded (suite 6/6).

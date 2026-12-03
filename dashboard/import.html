@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- Hierarchy import — the missing load path.
+     WHY (2026-12-02 rehearsal): the dashboard can EXPORT hierarchy JSON but had
+     no way to LOAD one, so the Dec-4 demo seed (hierarchy/demo-summit-realty.json)
+     was unreachable from the UI. This page is standalone on purpose: dashboard/app.js
+     and index.html are owned by in-flight lanes, so the import writes the exact
+     storage shape app.js reads (unitedcore-businesses = {activeId, byId} plus the
+     legacy unitedcore-hierarchy mirror) without touching either file.
+     Validation mirrors scripts/validate-hierarchy.mjs rule-for-rule. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import hierarchy — UnitedCore</title>
+<style>
+	body { font: 15px/1.5 system-ui, sans-serif; max-width: 720px; margin: 3rem auto; padding: 0 1rem; color: #111; }
+	h1 { font-size: 1.4rem; }
+	.card { border: 1px solid #ddd; border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0; }
+	button { font: inherit; padding: .5rem 1rem; border-radius: 8px; border: 1px solid #4f46e5; background: #4f46e5; color: #fff; cursor: pointer; margin-right: .5rem; }
+	button.secondary { background: #fff; color: #4f46e5; }
+	#status { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: .85rem; }
+	.ok { color: #15803d; } .fail { color: #b91c1c; }
+	a.button { display: inline-block; margin-top: .75rem; padding: .5rem 1rem; border-radius: 8px; background: #111; color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>Import a business hierarchy</h1>
+<p>Load a hierarchy JSON into the dashboard (Summit Realty demo seed, or any client
+provisioning file). Nothing external happens here — this only writes local demo state.</p>
+
+<div class="card">
+	<button id="demo">Load Summit Realty demo seed</button>
+	<button id="pick" class="secondary">Choose a JSON file…</button>
+	<input id="file" type="file" accept=".json,application/json" hidden>
+</div>
+
+<div class="card"><div id="status">Ready.</div><a class="button" id="go" href="index.html" hidden>Open the dashboard →</a></div>
+
+<script>
+// Rule-for-rule mirror of scripts/validate-hierarchy.mjs (kept in sync manually;
+// tests/validate-hierarchy.test.mjs guards the server-side source of truth).
+function validate(doc) {
+	const errs = [];
+	if (!doc || typeof doc !== "object") return ["not a JSON object"];
+	if (!doc.tenantId) errs.push("tenantId missing");
+	if (!Array.isArray(doc.layers) || !doc.layers.length) errs.push("layers missing");
+	const ids = new Set((doc.layers || []).map((l) => l.id));
+	for (const l of doc.layers || []) {
+		if (l.approver && /\{\{.*\}\}/.test(l.approver)) errs.push(l.id + ": approver must be a named human (not a placeholder)");
+		if (l.kind === "contractor-lane" && !l.expires) errs.push(l.id + ": contractor lane needs an expiry");
+		if (l.coordinatorId && !ids.has(l.coordinatorId)) errs.push(l.id + ": dangling coordinatorId " + l.coordinatorId);
+	}
+	for (const r of doc.flowRules || []) {
+		if (r.shownToEmployees !== true) errs.push("flow rule '" + r.topic + "' must be shown to employees");
+	}
+	return errs;
+}
+
+function importDoc(doc, source) {
+	const errs = validate(doc);
+	const status = document.getElementById("status");
+	if (errs.length) {
+		status.className = "fail";
+		status.textContent = "REJECTED (" + source + "):\n- " + errs.join("\n- ");
+		return;
+	}
+	const id = doc.tenantId;
+	let store = { activeId: id, byId: {} };
+	try { store = JSON.parse(localStorage.getItem("unitedcore-businesses") || "null") || store; } catch {}
+	store.byId[id] = doc;
+	store.activeId = id;
+	localStorage.setItem("unitedcore-businesses", JSON.stringify(store));
+	// Legacy mirror key — app.js still reads it as the active business.
+	localStorage.setItem("unitedcore-hierarchy", JSON.stringify(doc));
+	status.className = "ok";
+	status.textContent = "IMPORTED " + doc.businessName + " (" + id + ")\n" +
+		(doc.layers || []).length + " layers · " + (doc.flowRules || []).length + " flow rules · active business set.\n" +
+		"Acceptance test: " + ((doc.onboarding && doc.onboarding.acceptanceTest) || "(none)");
+	document.getElementById("go").hidden = false;
+}
+
+document.getElementById("demo").addEventListener("click", async () => {
+	const status = document.getElementById("status");
+	status.className = "";
+	status.textContent = "Fetching hierarchy/demo-summit-realty.json …";
+	try {
+		const res = await fetch("../hierarchy/demo-summit-realty.json");
+		importDoc(await res.json(), "demo seed");
+	} catch (e) {
+		status.className = "fail";
+		status.textContent = "Could not fetch the demo seed: " + e.message +
+			"\nServe the dashboard (node scripts/serve-dashboard.mjs) instead of opening this file from disk.";
+	}
+});
+
+document.getElementById("pick").addEventListener("click", () => document.getElementById("file").click());
+document.getElementById("file").addEventListener("change", (ev) => {
+	const f = ev.target.files[0];
+	if (!f) return;
+	f.text().then((t) => {
+		try { importDoc(JSON.parse(t), f.name); }
+		catch (e) {
+			const s = document.getElementById("status");
+			s.className = "fail";
+			s.textContent = "Invalid JSON in " + f.name + ": " + e.message;
+		}
+	});
+});
+</script>
+</body>
+</html>

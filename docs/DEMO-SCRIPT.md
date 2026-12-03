@@ -8,14 +8,15 @@
 2. `node scripts/serve-dashboard.mjs` (leave running; BelowNormal priority on shared machines).
 3. aicrm up: `npm --prefix aicrm run dev` → `http://localhost:3007/aicrm` returns 200.
 4. `node scripts/validate-hierarchy.mjs hierarchy/demo-summit-realty.json` → must print `OK … 7 layers, 7 flow rules`.
-5. Open the dashboard once yourself, click through the 7 steps below once. If any step stutters, note it — you'll narrate past it.
+5. **Pre-load the seed:** open `http://localhost:4199/dashboard/import.html` → **Load Summit Realty demo seed** → confirm `IMPORTED … 7 layers · 7 flow rules`. (Rehearsed green 2026-12-02; pre-loading is your safety net if you show the import live.)
+6. Open the dashboard once yourself, click through the 7 steps below once. If any step stutters, note it — you'll narrate past it.
 
 ## The 7 steps (≈5 minutes)
 
 | # | Say | Do |
 |---|---|---|
 | 1 | *"This is the console your broker sees on Monday. Not a spreadsheet in sight — decisions, not dashboards."* | Open `localhost:4199/dashboard/index.html`. Linger on Home. |
-| 2 | *"Your org chart becomes the system. Five agents, one office — watch."* | **Hierarchy → Load `hierarchy/demo-summit-realty.json`** (Summit Realty Group). Show the tree: Broker/Owner Dana Fox → Office Coordinator → the Listing Concierge roles + a referral partner lane with an expiry date. |
+| 2 | *"Your org chart becomes the system — watch: one click."* | Open **`dashboard/import.html`**, click **Load Summit Realty demo seed** (a client's real file works the same — this is their Day 0). Then open the dashboard: Broker/Owner Dana Fox → Office Coordinator → the Listing Concierge roles + a referral partner lane with an expiry date. |
 | 3 | *"Your team approves HOW work happens — in plain English. No training. This is the whole product."* | Flow rules view: **"negotiation floor"** (negotiations start at $245k — anything below needs the owner) and **"lead-response"** (every inbound lead answered in under 2 minutes). One employee, one form, one tap. |
 | 4 | *"Nothing leaves this building without a named human's yes."* | Decisions / approval gates: send/purchase/delete require the named approver (Marcus Reed for day-to-day, Dana Fox for publishes). Point at the audit trail: every action traceable to role + prompt version + approver. |
 | 5 | *"Your CRM stops being a graveyard."* | **CRM Pipeline → Load pipeline** (aicrm). Show a lead moving stage → the conversation logged automatically (that's acceptance criterion #2, verbatim from the order form). |
