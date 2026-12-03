@@ -28,6 +28,8 @@ Round posted (thread `chatgpt.com/c/6b0f3819`, "Choose Next Two Weeks"); respons
 
 ## ROUND 2 (2026-12-02, fleet-run) — RATIFIED DIRECTION
 
+> ✅ **ROBERT-RATIFIED 2026-12-02** ("i ratify it hereby yes go true correct") — the December objective, the 60/20/10/10 split, and the tenant-zero binary acceptance test are **canon**. The `lane-adopted ≠ Robert-ratified` guardrail is discharged for these three rulings.
+
 A newer round run from the `unitedbeats` lane (Claude brief + Bobbi positions + Gemini ratification + ChatGPT leg) **supersedes round 1's open questions**. Canonical synthesis: sibling repo `unitedbeats/docs/CONSENSUS_2026-12-02.md`. Key rulings:
 
 - **December objective: one customer purchase + onboard + use.** Effort split **60% pilot path / 20% RealEstateCRM upkeep / 10% core-as-pilot-demands / 10% keep-green**. ChatGPT: "become a company that sells something, not an organization that produces increasingly impressive software."

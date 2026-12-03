@@ -1,5 +1,12 @@
 # Changelog — shiftbeat
 
+## 1.12.12 — 2026-12-02 (ratification + fix-this-all sweep)
+
+- **Robert ratified** the fleet synthesis (canon): December objective (one customer purchase+onboard+use), 60/20/10/10 split, tenant-zero binary acceptance test.
+- Platform truth-sync: tenant-zero ACCEPTED 7/7 (v0.36.0), isolation proof pack (`c33ec8d`), Gates 1–3 (v0.33.0), interop 10/10 (v0.35.0), Hetzner deploy live (v0.34.0). Pin `c33ec8df` verified 70/70. ROADMAP M2/M4 checked off.
+- **aicrm restored to service**: npm registry TLS failure root-caused to machine-wide `NODE_OPTIONS=--tls-min-v1.3`; installed with `--tls-min-v1.2` override from inside `aicrm/` (npm `--prefix` from parent cwd also mis-detects the workspace root — run inside the submodule). Serving 200 at `:3007/aicrm` on Next 15.5.27.
+- MSA clauses aligned with canon (Mercury live since Nov 29; pricing per Lum's final say).
+
 ## 1.12.11 — 2026-12-02 (round-2 consensus + tenant-zero preflight)
 
 - Round-2 fleet consensus folded into `docs/ai/planning/CONSENSUS_PLAN.md`: December objective (one customer purchase+onboard+use), 60/20/10/10 split, three builds (Dec 4 demo reliability / tenant-isolation proof pack / commercial pipeline), tenant-zero single milestone + binary acceptance test, substrate freeze rules, no-more-rounds-until-Dan-Kennedy.

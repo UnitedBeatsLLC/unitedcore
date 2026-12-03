@@ -15,11 +15,13 @@ ShiftBeat is United Beats LLC's **service business**: put a client business on a
 | Per-seat | $59 / $99 per seat/mo |
 
 - **AngelAgent has no separate price** — it is the platform ShiftBeat runs on (not a second offer).
-- **Open pricing conflict (Robert/Lum, unresolved):** the "$5,000 from" multi-site setup figure vs the Executive tier's $1,500–$3,500 range for the same altitude. Lum has final say on his Executive tier. Nothing price-bearing is externally usable until this is settled.
+- **Executive-tier pricing:** resolved by **Lum's final say** (2026-11-25, recorded in `unitedbeats/docs/CONSENSUS_2026-12-02.md` scrub `2f6d452`). Verify the Executive figures there before quoting Executive; the $5,000 fixed-fee pilot (order form) is a separate shape and is quotable on Robert's sign-off.
 
 ## Pilot status
 
 - **Pilot surface READY** since the RealEstateCRM anonymous-access P0 closed (2026-11-23).
+- **CANON (Robert-ratified 2026-12-02):** December objective = **one customer purchase + onboard + use**; effort split 60% pilot path / 20% RealEstateCRM upkeep / 10% core-as-pilot-demands / 10% keep-green; **tenant-zero** = single next milestone with the binary acceptance test in [CONSENSUS_PLAN](ai/planning/CONSENSUS_PLAN.md#round-2-2026-12-02-fleet-run--ratified-direction).
+- **TENANT-ZERO ACCEPTED 7/7 (2026-12-02, AngelAgent v0.36.0)** — "United Beats living on the platform." Tenant-isolation proof pack + boundary matrix landed (`c33ec8d`); Gates 1–3 mechanisms (v0.33.0); interop gate CLEAN 10/10 (v0.35.0); production deploy live at unitedbeats.net (v0.34.0). Platform pin `AngelAgent @ c33ec8df`, verified **70/70**. The nearer gate is now **Dec 4 demo reliability + commercial pipeline**.
 - **Target change (Robert ground truth, 2026-12-01, commit `0a97656`):** **Hank / Excel Legacy is OFF the pipeline.** The order form is retargeted to a **generic template** aimed at the **Dan Kennedy demo + brokerage prospects**. "Gated only on Hank's signature" is retired.
 - No cash collected to date; honest baseline carries $2,100 + Dec 5 rent (see umbrella business plan).
 

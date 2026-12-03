@@ -15,53 +15,115 @@ const wantJson = process.argv.includes("--json");
 const results = [];
 
 // Probe with a hard timeout: a hung socket must report DOWN, never stall the run.
-async function probe(name, url, { expect = "json", timeoutMs = 6000, critical = true, note = "" } = {}) {
-  const started = Date.now();
-  try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-    const res = await fetch(url, { signal: ctrl.signal });
-    clearTimeout(timer);
-    let body = null;
-    try { body = expect === "json" ? await res.json() : await res.text(); } catch { /* body is optional */ }
-    const ok = res.ok;
-    results.push({ name, url, status: res.status, ok, critical, note, ms: Date.now() - started, body: typeof body === "string" ? body.slice(0, 120) : body });
-  } catch (err) {
-    results.push({ name, url, status: 0, ok: false, critical, note, ms: Date.now() - started, error: String(err.message || err) });
-  }
+async function probe(
+	name,
+	url,
+	{ expect = "json", timeoutMs = 6000, critical = true, note = "" } = {},
+) {
+	const started = Date.now();
+	try {
+		const ctrl = new AbortController();
+		const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+		const res = await fetch(url, { signal: ctrl.signal });
+		clearTimeout(timer);
+		let body = null;
+		try {
+			body = expect === "json" ? await res.json() : await res.text();
+		} catch {
+			/* body is optional */
+		}
+		const ok = res.ok;
+		results.push({
+			name,
+			url,
+			status: res.status,
+			ok,
+			critical,
+			note,
+			ms: Date.now() - started,
+			body: typeof body === "string" ? body.slice(0, 120) : body,
+		});
+	} catch (err) {
+		results.push({
+			name,
+			url,
+			status: 0,
+			ok: false,
+			critical,
+			note,
+			ms: Date.now() - started,
+			error: String(err.message || err),
+		});
+	}
 }
 
 // --- Surfaces the consensus says must be live for tenant-zero / Dec 4 ---
-await probe("HyperNexus kernel health", "http://localhost:7778/health", { note: "control plane" });
-await probe("HyperNexus MCP catalog", "http://localhost:7778/api/mcp/tools", { note: "cache-backed catalog expected; live inventory is the goal" });
-await probe("AngelAgent backend", "http://localhost:4173/api/health", { critical: true, note: "tenant-zero substrate (verified route: /api/health, /health 404s)" });
-await probe("aicrm console", "http://localhost:3007/", { expect: "text", critical: false, note: "dev service: start with npm --prefix aicrm run dev (Dec 4 demo needs it)" });
-await probe("Edge CDP coordination", "http://127.0.0.1:9222/json/version", { critical: false, note: "muse/Gemini/ChatGPT lanes" });
+await probe("HyperNexus kernel health", "http://localhost:7778/health", {
+	note: "control plane",
+});
+await probe("HyperNexus MCP catalog", "http://localhost:7778/api/mcp/tools", {
+	note: "cache-backed catalog expected; live inventory is the goal",
+});
+await probe("AngelAgent backend", "http://localhost:4173/api/health", {
+	critical: true,
+	note: "tenant-zero substrate (verified route: /api/health, /health 404s)",
+});
+await probe("aicrm console", "http://localhost:3007/aicrm", {
+	expect: "text",
+	critical: false,
+	timeoutMs: 20000, // Next dev compiles routes on demand — cold first hit runs long
+	note: "basePath /aicrm (Next); dev service: npm --prefix aicrm run dev (Dec 4 demo)",
+});
+await probe("Edge CDP coordination", "http://127.0.0.1:9222/json/version", {
+	critical: false,
+	note: "muse/Gemini/ChatGPT lanes",
+});
 
 // MCP tools/call is the known fault (stdio bridge) — probe it and EXPECT 503 until
 // the platform lane lands the transport fix; report as known-degraded, not news.
 {
-  try {
-    const res = await fetch("http://localhost:7778/api/mcp/tools/call", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ server: "memory", tool: "search", args: { query: "preflight" } }),
-    });
-    results.push({ name: "MCP tools/call transport", url: "/api/mcp/tools/call", status: res.status, ok: res.ok, critical: true, note: "KNOWN FAULT: stdio bridge down (os error 232); 503 expected until platform fix" });
-  } catch (err) {
-    results.push({ name: "MCP tools/call transport", url: "/api/mcp/tools/call", status: 0, ok: false, critical: true, note: "known fault", error: String(err.message || err) });
-  }
+	try {
+		const res = await fetch("http://localhost:7778/api/mcp/tools/call", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				server: "memory",
+				tool: "search",
+				args: { query: "preflight" },
+			}),
+		});
+		results.push({
+			name: "MCP tools/call transport",
+			url: "/api/mcp/tools/call",
+			status: res.status,
+			ok: res.ok,
+			critical: true,
+			note: "KNOWN FAULT: stdio bridge down (os error 232); 503 expected until platform fix",
+		});
+	} catch (err) {
+		results.push({
+			name: "MCP tools/call transport",
+			url: "/api/mcp/tools/call",
+			status: 0,
+			ok: false,
+			critical: true,
+			note: "known fault",
+			error: String(err.message || err),
+		});
+	}
 }
 
 // Served dashboard must exist as a file even if nobody has started the server —
 // the demo can be served from anywhere, but not from a missing build.
 results.push({
-  name: "Served dashboard entry",
-  url: "dashboard/index.html",
-  status: existsSync(new URL("../dashboard/index.html", import.meta.url)) ? 200 : 404,
-  ok: existsSync(new URL("../dashboard/index.html", import.meta.url)),
-  critical: true,
-  note: "serve via scripts/serve-dashboard.mjs (file:// is demo-only per consensus)",
+	name: "Served dashboard entry",
+	url: "dashboard/index.html",
+	status: existsSync(new URL("../dashboard/index.html", import.meta.url))
+		? 200
+		: 404,
+	ok: existsSync(new URL("../dashboard/index.html", import.meta.url)),
+	critical: true,
+	note: "serve via scripts/serve-dashboard.mjs (file:// is demo-only per consensus)",
 });
 
 // --- Report: breakage list first, then the green list ---
@@ -69,18 +131,30 @@ const broken = results.filter((r) => !r.ok);
 const degraded = results.filter((r) => r.ok && r.note.includes("KNOWN FAULT"));
 
 if (wantJson) {
-  console.log(JSON.stringify({ broken: broken.length, results }, null, 2));
+	console.log(JSON.stringify({ broken: broken.length, results }, null, 2));
 } else {
-  console.log("PREFLIGHT — tenant-zero dry run / Dec 4 demo surfaces\n");
-  if (broken.length) {
-    console.log(`BREAKAGE LIST (${broken.length}):`);
-    for (const r of broken) console.log(`  X ${r.name} [${r.status || "down"}] ${r.url} — ${r.error || r.note}`);
-    console.log("");
-  }
-  for (const r of results.filter((x) => x.ok)) console.log(`  ok ${r.name} [${r.status}] ${r.ms}ms ${degraded.includes(r) ? "(known-degraded)" : ""}`);
-  const live = results.filter((r) => r.ok && !r.note.includes("KNOWN FAULT")).length;
-  console.log(`\n${live}/${results.length} surfaces healthy; ${broken.length} broken; ${degraded.length} known-degraded.`);
-  console.log("Rule (consensus): no silent fallbacks — every degraded line must appear in the demo checklist.");
+	console.log("PREFLIGHT — tenant-zero dry run / Dec 4 demo surfaces\n");
+	if (broken.length) {
+		console.log(`BREAKAGE LIST (${broken.length}):`);
+		for (const r of broken)
+			console.log(
+				`  X ${r.name} [${r.status || "down"}] ${r.url} — ${r.error || r.note}`,
+			);
+		console.log("");
+	}
+	for (const r of results.filter((x) => x.ok))
+		console.log(
+			`  ok ${r.name} [${r.status}] ${r.ms}ms ${degraded.includes(r) ? "(known-degraded)" : ""}`,
+		);
+	const live = results.filter(
+		(r) => r.ok && !r.note.includes("KNOWN FAULT"),
+	).length;
+	console.log(
+		`\n${live}/${results.length} surfaces healthy; ${broken.length} broken; ${degraded.length} known-degraded.`,
+	);
+	console.log(
+		"Rule (consensus): no silent fallbacks — every degraded line must appear in the demo checklist.",
+	);
 }
 
 process.exit(broken.length ? 1 : 0);

@@ -35,11 +35,11 @@ The 14-day clock starts **when the Client has provided the agreed access and inp
 
 - **Setup:** {{$500 / $950 / $1,900}} (per approved tier, by scope)
 - **Recurring:** {{$59 / $99}} per seat / month, {{N}} seats
-- **Payment rail:** ACH / Zelle / wire / check to United Beats LLC. *(Stripe payouts pending Mercury access — do not promise card settlement until confirmed.)*
+- **Payment rail:** ACH / Zelle / wire / check to United Beats LLC. *(Mercury rail **live since 2026-11-29** — the $1 test charge is the only open item. Do not promise **card** settlement until the $1 test confirms it.)*
 - **Invoicing:** setup invoiced on signature; recurring invoiced monthly in advance.
 - **Pilot discount / terms:** {{ANY 60-DAY PILOT TERMS — Robert's call}}
 
-> ⚠️ The Executive-tier and "$5,000 multi-site" pricing conflict is **unresolved** (Robert/Lum). Do not quote either until settled.
+> ⚠️ Pricing canon (Robert-approved 2026-11-22; Executive tier per **Lum's final say** 2026-11-25): consult $150 · setup $500/$950/$1,900 · per-seat $59/$99. The $5,000 fixed-fee pilot in the order form is a separate shape — quotable on Robert's sign-off. Verify Executive figures in `unitedbeats/docs/CONSENSUS_2026-12-02.md` before quoting Executive.
 
 ## 4. Term & termination
 

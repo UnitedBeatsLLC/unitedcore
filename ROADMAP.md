@@ -12,13 +12,13 @@ The demo must carry a real prospect end-to-end without mocks, silent fallbacks, 
 - [x] Honest health (probe card, unmasked MCP fallback) — v1.12.8/v1.12.9
 - [x] Pin advance + lock (AngelAgent v0.32.0) + fresh-clone reproducibility contract — v1.12.9
 - [x] Served origins (`scripts/serve-dashboard.mjs`); `file://` demoted to demo-only — v1.12.9
-- [ ] **U5 dry-run harness**: unmocked provision → flow-rule approval → console decision → audit no-leak → teardown (the decided next build)
+- [x] **U5 dry-run harness**: preflight shipped (`scripts/dry-run-preflight.mjs`); **superseded in substance by tenant-zero ACCEPTED 7/7** at the platform level (AngelAgent v0.36.0, "United Beats living on the platform") — console/audit hardening continues under M2
 - [ ] One-page pilot order form signed (retargeted per Robert ground truth: Dan Kennedy demo + brokerage prospects; Hank/Excel Legacy off the pipeline)
 - [ ] HyperNexus MCP stdio transport fix (cross-lane) + dashboard probe green
 
 ## M2 — Pilot #1 delivery ("live in 14 days" contract)
 
-- [ ] Tenant-isolation negative-test suite + fix findings (existential once real client data lands)
+- [x] Tenant-isolation negative-test suite + fix findings — **landed 2026-12-02** (`c33ec8d`: proof pack + boundary matrix)
 - [ ] Day-0…Day-14 pilot flow hardened: hierarchy provisioning, employee flow rules, console decisions, audit trail, branch/deliverables visibility
 - [ ] Per-business workspace isolation end-to-end (widget-level storage split DONE; deep live-database isolation open)
 - [ ] Kanban + planning lane shipped (product spec: `docs/PRODUCT-BETTER-THAN-GHL-CRM.md`)
@@ -33,9 +33,9 @@ The demo must carry a real prospect end-to-end without mocks, silent fallbacks, 
 
 ## M4 — Multi-tenant production
 
-- [ ] Kernel-bus routing + coordinator auth + flow-rule enforcement at the platform seam (Gates 1–3)
+- [x] Kernel-bus routing + coordinator auth + flow-rule enforcement at the platform seam — **Gate 1–3 mechanisms shipped** (AngelAgent v0.33.0); interop acceptance gate CLEAN 10/10 (v0.35.0)
 - [ ] Observability: live audits, alerting, degraded-mode visibility (no silent fallbacks anywhere)
-- [ ] Deploy pipeline to production DB swap; per-VM Postgres story aligned with platform rootfs (pinned upstream)
+- [x] Deploy pipeline to production — **Hetzner deploy live (unitedbeats.net)** since v0.34.0 + any-LLM tool loop; per-VM Postgres rootfs pinned upstream
 - [ ] Hosting topology decision (Hetzner single dedicated vs managed) — Robert call
 
 ## M5 — The platform flywheel

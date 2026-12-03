@@ -1,5 +1,13 @@
 # Handoff — ShiftBeat
 
+## 2026-12-02 (pi / gemini-3-flash-preview) — Robert ratified + fix-this-all sweep (v1.12.12)
+
+- **ROBERT RATIFIED** the fleet synthesis ("i ratify it hereby yes go true correct"): December objective (one customer purchase+onboard+use), 60/20/10/10 split, tenant-zero binary acceptance test = **canon**. He is personally doing the **$1 test charge**. MSA question answered: template at `agreements/pilot-msa.md` needs his approve + counsel glance (clauses now aligned with canon: Mercury live, pricing per Lum's final say).
+- **The world moved fast while we swept**: AngelAgent hit **v0.36.0 with TENANT-ZERO ACCEPTED 7/7** ("United Beats living on the platform"), then `c33ec8d` landed the **tenant-isolation proof pack + boundary matrix**. Gates 1–3 mechanisms (v0.33.0), interop gate CLEAN 10/10 (v0.35.0), **Hetzner production deploy live at unitedbeats.net** (v0.34.0). The pin in this repo was advanced by a fellow lane (`84a7d6a`) and I verified it green: **70/70**. All lane docs truth-synced (ROADMAP M2/M4 checked off).
+- **aicrm restored** (demo reliability): the "console down" fault = machine-wide `NODE_OPTIONS=--tls-min-v1.3` breaking npm's registry TLS + a half-installed Next 16 (npm `--prefix` from the parent cwd mis-detects the workspace root). Fix: install with `NODE_OPTIONS=--tls-min-v1.2` **from inside `aicrm/`**; boots Next 15.5.27, serving 200 at `:3007/aicrm`. **Remember both quirks** (they will bite every fresh setup on this box).
+- **Remaining known faults**: MCP `tools/call` 503 (local kernel v1.0.13 predates the new bus surfaces — upgrade the local kernel from newer HyperNexus source when the box is quiet), `hypernexus` CLI won't attach to a running kernel (UX bug, platform lane), workspace-root merge still pending (lock contention).
+- **Next per ratified consensus**: Dec 4 demo reliability + commercial pipeline on canon prices (customer!). No more consensus rounds until after Dan Kennedy.
+
 ## 2026-12-01→02 (pi / gemini-3-flash-preview) — Continuous sweep: round-2 consensus folded + preflight (v1.12.10 → v1.12.11)
 
 - **Doc governance baseline (v1.12.10)**: ROADMAP.md (M1–M6), VISION.md, IDEAS.md (18 ideas), MEMORY.md. **U3 `scripts/check-doc-freshness.mjs`** (deterministic offline check) caught 4 real doc-rot bugs on first run — all fixed. **`scripts/archive-merged-branches.mjs`** written (dry-run default; cmd.exe quoting bug found + fixed in dry-run).
