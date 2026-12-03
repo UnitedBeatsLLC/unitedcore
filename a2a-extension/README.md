@@ -41,17 +41,21 @@ node --test a2a-extension/test/roundtrip.test.mjs   # 7/7: round-trip, tamper, w
   `POST /api/agent/a2a/broadcast` (200) → `GET /api/agent/a2a/messages`
   read-back → **signature verifies**. The transport is real, not aspirational.
 
-## v0.1 transport: the kernel's A2A broker (real endpoints)
+## v0.1 transport: the kernel's canonical K1 ingress (live-tested)
 
 | Purpose | Endpoint (loopback `:7778`) |
 |---|---|
-| Registry / health probe | `GET /api/agent/a2a/agents` |
-| Send (signed envelope in `payload`, `type: "SESSION_TURN"`) | `POST /api/agent/a2a/broadcast` |
-| Inbox (broker history; worker polls every 5s) | `GET /api/agent/a2a/messages` |
+| Registry enrollment (boot; fail-closed without it) | `POST /api/a2a/register` |
+| Registry lookup / health probe | `GET /api/a2a/registry` |
+| Send (raw signed envelope — the canonical interop format) | `POST /api/a2a/envelope` |
+| Channels + DOM-tier policy | `POST /api/a2a/channels`, `/api/a2a/flow-rules` |
+| Inbox (interim: A2ABroker history poll until K3) | `GET /api/agent/a2a/messages` |
 
-The signed envelope rides opaquely inside the kernel's
-`orchestration.A2AMessage` payload (mapping in `a2a-protocol.js` — byte-exact,
-tested). Polling stands in for push until the platform adds `/api/a2a/ws`.
+**Live two-implementation proof (2026-12-03, kernel v1.0.89 K1):** envelope
+**accepted 200** (Ed25519 verified + server-echoed) · replay **409 "replayed
+nonce"** · tampered **403 "signature verification failed (forge)"** ·
+unregistered sender **403**. The security properties are enforced server-side
+(the extension is untrusted by construction — consensus rule).
 
 ## What v0.1 explicitly does NOT do (queued in the spec §6)
 

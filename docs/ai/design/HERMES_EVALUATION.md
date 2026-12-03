@@ -78,9 +78,7 @@ December objective (one customer purchase + onboard + use) cannot spare.
 - Dec-4 demo / pilot delivery (platform core untouched).
 - The council's pending answers can flip "patterns-only" items without rework.
 
-## 6. Council questions (tracked in CONSENSUS_PLAN.md)
+## 6. Council questions — ANSWERED 2026-12-03 (see CONSENSUS_PLAN.md Round 3)
 
-1. Ratify **hermes-as-harness** (not core)?
-2. Key extractability vs. portability for the extension worker (A2A_EXTENSION_SPEC §1.1)?
-3. Prompt-injection trust levels before any write-capable surface joins shared memory (§4.4)?
-4. Vercel AI SDK (or equivalent) for new-surface tool loops — or keep the custom loop?
+1. ~~Ratify hermes-as-harness (not core)?~~ → **DECIDED: "Hermes via HyperHarness" (2–1)** — Muse + ChatGPT in favor, **Gemini dissents for LangGraph** with automatic re-open triggers (heavy modification need / HyperHarness maintenance burden / LangGraph wins on durable execution under VM-per-user cost). **HyperHarness** = thin versioned runtime-independent contract (not a fork); kernel owns identity/tenancy/authz/audit, runtime owns execution only; persona is tenant config. **Muse's conformance condition: a second minimal runtime must pass the same suite.** This supersedes §4's "harness not core" framing — hermes is the foundation runtime *as a guest inside the kernel platform*, which preserves every multi-tenant/governance requirement this doc listed.
+2–4. → answered in the A2A extension consensus (CONSENSUS_PLAN.md Round 3): DOM content is data-never-instructions with `deliveredVia` as enforceable policy; pairing needs mutual fingerprints (bare one-time codes insufficient); client-side tenant checks are decoration, enforcement is server-side.

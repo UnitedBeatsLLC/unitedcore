@@ -16,9 +16,15 @@ importScripts("a2a-protocol.js");
 importScripts("adapters/museai.js");
 
 const BUS = {
-	agents: "http://localhost:7778/api/agent/a2a/agents",
+	// Canonical K1 ingress (HyperNexus v1.0.89, consensus
+	// docs/ai/planning/A2A_EXTENSION_CONSENSUS_2026-12.md K1): register / registry /
+	// envelope — fail-closed (403 unregistered, 409 replayed nonce, 403 forge).
+	register: "http://localhost:7778/api/a2a/register",
+	registry: "http://localhost:7778/api/a2a/registry",
+	envelope: "http://localhost:7778/api/a2a/envelope",
+	// Interim receive path until K3 (registry + coordinator channel) lands:
+	// the kernel's A2ABroker history (same kernel, older surface).
 	messages: "http://localhost:7778/api/agent/a2a/messages",
-	broadcast: "http://localhost:7778/api/agent/a2a/broadcast",
 };
 const QUEUE_MAX = 50; // spec §5: bounded local queue
 const POLL_MS = 5000; // v0.1 polling transport (documented in README)
@@ -48,14 +54,38 @@ async function boot() {
 	const stored = await chrome.storage.local.get(["agentId"]);
 	state.agentId = stored.agentId || "ext-" + Math.random().toString(36).slice(2, 10);
 	await chrome.storage.local.set({ agentId: state.agentId });
+	// Enroll in the registry first — the K1 ingress is fail-closed and will
+	// 403 any envelope from an unregistered sender (verified live 2026-12-03).
+	await register();
 	await probe();
 	pollLoop();
+}
+
+async function register() {
+	try {
+		const res = await fetch(BUS.register, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				id: state.agentId,
+				platform: "web-extension",
+				machine: "laptop",
+				role: "surface-bridge",
+				capabilities: ["observe", "submit"],
+				publicKeyPem: state.keypair.publicKeyPem,
+			}),
+		});
+		if (!res.ok) throw new Error("HTTP " + res.status);
+	} catch (e) {
+		// Registration is required — if it fails, say so LOUDLY (no silent sends).
+		setStatus("no-backend", "registry enrollment failed: " + e.message);
+	}
 }
 
 // Health probe: the kernel's agent registry doubles as the "bus is up" signal.
 async function probe() {
 	try {
-		const res = await fetch(BUS.agents);
+		const res = await fetch(BUS.registry);
 		if (!res.ok) throw new Error("HTTP " + res.status);
 		const data = await res.json();
 		// Warm the registry cache with whatever public keys the kernel exposes.
@@ -84,10 +114,12 @@ async function outbound(fields) {
 	if (state.status !== "ready") await probe();
 	if (state.status === "ready") {
 		try {
-			const res = await fetch(BUS.broadcast, {
+			// Canonical K1 ingress wants the RAW signed envelope (verified live
+			// 2026-12-03: 200 accepted / 409 replayed nonce / 403 forge).
+			const res = await fetch(BUS.envelope, {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify(A2AProtocol.toBrokerMessage(envelope)),
+				body: JSON.stringify(envelope),
 			});
 			if (res.ok) return { sent: true };
 			throw new Error("HTTP " + res.status);
@@ -126,7 +158,7 @@ async function pollOnce() {
 			let key = state.registryCache.get(envelope.sender);
 			if (!key) {
 				// On-demand registry lookup (spec §1.1 route cache).
-				const r = await fetch(BUS.agents);
+				const r = await fetch(BUS.registry);
 				const d = await r.json();
 				const agents = (d && (d.data || d.agents)) || [];
 				const rec = agents.find((a) => a && a.id === envelope.sender);
@@ -153,10 +185,10 @@ function pollLoop() {
 			const pending = state.queue.splice(0);
 			for (const envelope of pending) {
 				try {
-					await fetch(BUS.broadcast, {
+					await fetch(BUS.envelope, {
 						method: "POST",
 						headers: { "Content-Type": "application/json" },
-						body: JSON.stringify(A2AProtocol.toBrokerMessage(envelope)),
+						body: JSON.stringify(envelope),
 					});
 				} catch {
 					state.queue.unshift(envelope); // failed flush goes back, loudly

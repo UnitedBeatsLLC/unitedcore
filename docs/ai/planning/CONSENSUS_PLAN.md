@@ -26,7 +26,16 @@
 
 Round posted (thread `chatgpt.com/c/6b0f3819`, "Choose Next Two Weeks"); response was still generating at plan time — fold in when it lands and amend this file.
 
-## ROUND 2 (2026-12-02, fleet-run) — RATIFIED DIRECTION
+## ROUND 3 — A2A EXTENSION CONSENSUS (2026-12-03, landed in HyperNexus lane)
+
+The DECIDE answers arrived via the muse thread `8f3e8782` + the HyperNexus lane's record (`HyperNexus/docs/ai/planning/A2A_EXTENSION_CONSENSUS_2026-12.md`, cross-model: Muse/Bobbi + ChatGPT + Gemini). Rulings:
+
+- **Architecture ratified** (all legs): transport hierarchy (native/MCP primary, DOM strictly fallback) with `deliveredVia` promoted to **policy** (flow rules may refuse DOM-tier content for gated topics; DOM = data, never instructions); extension design contract as specced (worker-held Ed25519 keys, thin adapters, stateless extension, kernel bus owns routing/registry); **DOM tier = observation + human-approved submission only, confirmations in extension chrome, never page UI**.
+- **Gemini's catch (all legs):** client-side tenant checks are *decoration, not enforcement* — enforcement lives at the backend/identity boundary + receiving coordinator. A tenant ID in a signed message is **not** authorization.
+- **Foundation decision (the hermes question): `Hermes via HyperHarness` — 2–1 with teeth.** Muse + ChatGPT in favor; **Gemini dissents for LangGraph** with automatic re-open triggers (Hermes needs heavy modification / HyperHarness maintenance exceeds a clean LangGraph adapter / LangGraph wins on durable execution under VM-per-user cost). **HyperHarness** = thin versioned runtime-independent contract (init, persona, context, tool discovery/authz, execution, interrupts, cancellation, streaming, state, results, audit, health, limits) — explicitly **not a fork**. Kernel owns identity/tenancy/authz/messaging/audit/persistence; runtime owns execution only; persona is tenant config. **Muse's conformance condition: a second minimal runtime passing the same suite** — without it "replaceable" is a claim, not a property.
+- **8 failure modes** the spec must cover: session-identity binding, cross-transport dedupe, **pairing w/ mutual fingerprints** (bare one-time code insufficient), delivery-semantics vocabulary (observed→…→executed), least-privilege host permissions, SW wake-race fail-closed, clock-skew bounds, update/multi-account collisions.
+- **Kernel work plan:** K1 signed-envelope ingress ✅ (`POST /api/a2a/envelope` + register/registry/channels/flow-rules, fail-closed, canonical envelope not the old federation format), K2 deliveredVia policy enforcement (M), K3 registry + coordinator channel (L), K4 mutual-fingerprint pairing (M), K5 delivery states (S), K6 least-privilege audit (S). Rule: **the extension is untrusted by construction.**
+- **Owner decision open (Robert):** demo-tenant call — open auth path vs stay gated. Nothing else blocks K1–K6.
 
 > ✅ **ROBERT-RATIFIED 2026-12-02** ("i ratify it hereby yes go true correct") — the December objective, the 60/20/10/10 split, and the tenant-zero binary acceptance test are **canon**. The `lane-adopted ≠ Robert-ratified` guardrail is discharged for these three rulings.
 

@@ -1,5 +1,13 @@
 # Handoff — ShiftBeat
 
+## 2026-12-03 (pi / gemini-3-flash-preview) — Council consensus folded + two-implementation proof (v1.12.23)
+
+- **The wait is over:** the A2A DECIDE answers landed via **muse thread `8f3e8782`** (not our f4d3a268 thread) + the HyperNexus lane's `docs/ai/planning/A2A_EXTENSION_CONSENSUS_2026-12.md`. Full record folded into **CONSENSUS_PLAN.md Round 3** + **HERMES_EVALUATION.md §6**. Headlines: `deliveredVia` = enforceable policy (DOM = data, never instructions; confirmations in extension chrome, never page UI); client-side tenant checks are **decoration** (enforcement server-side + at receiving coordinator — Gemini's catch); **foundation = "Hermes via HyperHarness" 2–1** (Gemini dissents for LangGraph with automatic re-open triggers; Muse's conformance condition: a second minimal runtime must pass the same HyperHarness suite); kernel plan **K1–K6** (K2 deliveredVia policy, K3 registry+coordinator channel, K4 mutual-fingerprint pairing, K5 delivery states, K6 least-privilege audit). **Extension is untrusted by construction.** Owner decision open (Robert): demo-tenant auth path.
+- **Kernel rebuilt to v1.0.89** (K1 signed-envelope ingress + my MCP aggregator fix in lineage; backup `hypernexus.exe.bak-20261203-k1`; AutoStart reconnected the stdio server automatically).
+- **TWO-IMPLEMENTATION PROOF (live, the acceptance A2A_INTEROP demanded):** my extension's canonical envelope vs their K1 ingress — **register 200 → channel 200 → envelope ACCEPTED 200** (Ed25519 verified, server-echoed) → **replay 409 "replayed nonce"** → **forge 403 "signature verification failed (forge)"** → unregistered 403. Channel schema = `a2aChannel {id, topic, visibility: tenant-visible|owner-visible|gated, members, tenant}` (interop §2.2 check 10); flow-rules carry the DOM-tier policy (`{topic, domTier: allow|refuse}`).
+- **Extension rewired to canonical K1 endpoints** (`/api/a2a/{register,registry,envelope}`, raw envelope body, boot-time enrollment with loud failure) — interim inbox still polls the A2ABroker history until K3. Suite 7/7.
+- Machine at close: kernel v1.0.89 healthy, preflight 7/7, U3/U4 green. Next units: K2–K6 are HyperNexus-lane work (spec'd + consensus'd); my next in-lane unit is the K5 delivery-states client side or the demo-eve final pass.
+
 ## 2026-12-03 (pi / gemini-3-flash-preview) — Dec-4 eve: provenance + rehearsal + pin truth (v1.12.22)
 
 - **U2 done:** `docs/assets/PROVENANCE.md` — print assets fully traced; **version drift flagged**: binder file is **v5** (prose said v4), print pack **v4** (prose said v3) — file wins, Robert confirms which edition prints tomorrow. STATUS "What to print" synced + linked.

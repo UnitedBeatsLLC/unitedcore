@@ -1,5 +1,11 @@
 # Changelog — shiftbeat
 
+## 1.12.23 — 2026-12-03 (council consensus folded + two-implementation proof)
+
+- **Consensus landed** (muse `8f3e8782` + HyperNexus `A2A_EXTENSION_CONSENSUS_2026-12.md`): transport hierarchy + `deliveredVia` policy, DOM = data never instructions, tenant checks are decoration (server-side enforcement), **Hermes via HyperHarness 2–1** (Gemini dissents LangGraph w/ re-open triggers; Muse conformance condition), K1–K6 kernel plan. Folded into CONSENSUS_PLAN Round 3 + HERMES_EVALUATION §6.
+- **Kernel v1.0.89 live** (K1 ingress + MCP fix lineage). **Two-implementation proof:** extension envelope → K1 ingress: accept 200 / replay 409 / forge 403 / unregistered 403 — all consensus hard requirements verified live.
+- Extension rewired to canonical K1 endpoints (register/registry/envelope + boot enrollment). Suite 7/7.
+
 ## 1.12.22 — 2026-12-03 (U2 provenance + Dec-4 rehearsal + pin truth)
 
 - **`docs/assets/PROVENANCE.md` (U2)**: full print-asset traceability; binder file v5 / pack v4 vs prose v4/v3 drift FLAGGED (file wins; Robert confirms print edition). STATUS "What to print" synced.
