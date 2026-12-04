@@ -14,6 +14,7 @@
 
 importScripts("a2a-protocol.js");
 importScripts("a2a-delivery.js");
+importScripts("pairing.js");
 importScripts("adapters/museai.js");
 
 // Per-envelope delivery states (consensus failure mode 4) — bounded log.
@@ -227,9 +228,32 @@ function pollLoop() {
 	}, POLL_MS * 2);
 }
 
+// K4 pairing (A2A_EXTENSION_SPEC §4.2) — the one-time CODE is carried to
+// this machine BY HAND (the backend's claim route is loopback-only and
+// single-use); the claim reuses the bridge's EXISTING identity public key.
+// The private key never leaves this worker (generateKeyPair is non-export),
+// so "key custody: no private-key export" holds. The returned connector
+// token is tenant-pinned (GAP-1) and stored for authenticated calls.
+async function pairWithCode(base, code) {
+	if (!state.keypair) throw new Error("no identity keypair yet - boot first");
+	const body = A2APairing.buildClaimRequest(code, state.agentId, state.keypair.publicKeyPem);
+	const res = await fetch(base.replace(/\/$/, "") + "/api/connector/claim", {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(body),
+	});
+	const text = await res.text().catch(() => "");
+	if (!res.ok) throw new Error(`claim failed: HTTP ${res.status} ${text.slice(0, 200)}`);
+	const conn = A2APairing.parseClaimResponse(JSON.parse(text)); // fail-closed
+	await chrome.storage.local.set({ connector: conn });
+	state.connector = conn;
+	return conn;
+}
+
 chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
 	if (msg.type === "a2a.send") outbound(msg.fields).then(reply);
-	else if (msg.type === "a2a.status") reply({ status: state.status, queue: state.queue.length, delivery: deliveryLog.list().slice(-5) });
+	else if (msg.type === "a2a.status") reply({ status: state.status, queue: state.queue.length, delivery: deliveryLog.list().slice(-5), paired: Boolean(state.connector) });
 	else if (msg.type === "a2a.probe") probe().then(() => reply({ status: state.status }));
+	else if (msg.type === "a2a.pair") pairWithCode(msg.base, msg.code).then((c) => reply({ ok: true, tenantId: c.tenantId, transportId: c.transportId })).catch((e) => reply({ ok: false, error: String(e.message || e) }));
 	return true; // async reply
 });
