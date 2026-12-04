@@ -26,12 +26,12 @@
 - [x] Doc governance baseline shipped 2026-12-01 (v1.12.10): `ROADMAP.md` (M1–M6 milestones), `VISION.md`, `IDEAS.md`, `MEMORY.md` — keep them updated at every structural change.
 - [x] U3 `scripts/check-doc-freshness.mjs` — DONE (v1.12.10): deterministic offline doc-consistency check (version parity, cross-links, scripts, submodule pins).
 - [x] U4 `scripts/pin-hygiene.mjs` — DONE 2026-12-02 (v1.12.18): documented `NAME @ SHA` pin claims in current-state docs must match the parent's committed gitlinks; caught live drift on first run.
-- [ ] U2: PDF provenance rows for the print binder (title → source doc → date).
+- [x] U2: PDF provenance rows for the print binder (title → source doc → date) — DONE 2026-12-03 (v1.12.22): `docs/assets/PROVENANCE.md` fully traced; **version drift flagged** (binder FILE is v5 / print pack FILE is v4 vs older prose). Remaining is Robert's edition call before print.
 - [x] Dec-4 demo kit + load path (v1.12.16→1.12.18): `hierarchy/demo-summit-realty.json` (test-guarded), `docs/DEMO-SCRIPT.md`, `dashboard/import.html` (rehearsed live), `dashboard/showcase.html` (anonymous read-only surface).
 
 ## Repo hygiene
 
-- [ ] Bump `AngelAgent` submodule pin whenever AngelAgent releases; keep `AngelAgent/HyperNexus` pin in AngelAgent's repo, not here. (Pin is currently fresh @ `a9fa47f` = v0.37.0 + GAP-5 fixes, verified 70/70 2026-12-02 — enforce mechanically with `node scripts/pin-hygiene.mjs`.)
+- [ ] Bump `AngelAgent` submodule pin whenever AngelAgent releases; keep `AngelAgent/HyperNexus` pin in AngelAgent's repo, not here. (Pin is currently fresh @ `8ebaa5d` = v0.42.2 two-connector + K4 their way, verified 94/94 2026-12-03 — enforce mechanically with `node scripts/pin-hygiene.mjs`. Note: `aicrm` working tree is dirty @ `e35871f` — another lane's in-flight work; committed pin stays `9fe5073` until they verify.)
 - [x] Pilot contract template + onboarding runbook added: `agreements/pilot-msa.md` (Robert-review before external use) + `onboarding/pilot-onboarding-runbook.md` (delivery checklist, Shadow Week, acceptance test, rollback/offboarding).
 - [x] Delivery checklist + Shadow Week leave-behind template (P3) - shipped 2026-11-30: docs/SHADOW_WEEK_LEAVE_BEHIND.md + printable docs/assets/shadow-week-leave-behind.html (placeholders, sign-off line, adopted tagline).
 - [ ] Record each imported PDF's source thread/date + matching doc version in `docs/PRESENTATIONS.md`.
