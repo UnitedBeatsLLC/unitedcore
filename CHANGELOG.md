@@ -1,5 +1,11 @@
 # Changelog — shiftbeat
 
+## 1.12.31 — 2026-12-03 (K4 pairing client + worker boot fix + live proof)
+
+- `pairing.js`: spec §4.2 claim payload + fail-closed response validation (unpinned/short tokens rejected before storage). `background.js`: `a2a.pair` → `pairWithCode`; private key stays in the worker; connector token tenant-pinned (GAP-1). Pairing contract: operator code by hand, loopback-only, one-time, 10-min TTL.
+- Hotfixes: `boot()` was never called after the two-implementation fold (worker never started — now LOUD at startup); dropped-message catch logs the reason; MV3 ambient globals declared as real locals; prefer-template pass.
+- **K4 LIVE PROOF** (`test/k4-live.test.mjs`): pairing client vs the real AngelAgent backend — mint 201 → claim 201 (tenant-pinned) → reuse 404 + parser fails closed → unpinned rejected. Suite 23/23.
+
 ## 1.12.30 — 2026-12-03 (two-connector landscape + pin catch-up)
 - AngelAgent lane shipped `connectors/extension/` + backend pairing (K4 their way) + F1–F6 fault injection; specs consolidated into A2A_EXTENSION_SPEC.md. **Two implementations, one contract** — split recorded (theirs: pairing/backend; mine: K1 transport + K5/K6 client hardening). Pin `8ebaa5d` (94/94). Empty-blob doctrine applied.
 

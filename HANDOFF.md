@@ -1,5 +1,12 @@
 # Handoff — ShiftBeat
 
+## 2026-12-04 (mimo / MiMo Desktop) — v1.12.31 docs sync + K4 live proof landed (v1.12.31 close-out)
+
+- **Caught up across harnesses** (HANDOFF/VERSION/CHANGELOG/TODO/ROADMAP/MEMORY, pi session tails, git log). Found: v1.12.31 code already committed (K4 pairing client + 4 hotfixes) but **docs still claimed 1.12.30** — closed that gap this cycle (VERSION/CHANGELOG/HANDOFF).
+- **K4 live proof lands with this commit** (`a2a-extension/test/k4-live.test.mjs`, previously untracked): my pairing client vs the **real** AngelAgent backend in-process — operator mint 201 + unguessable code → my `buildClaimRequest` → claim 201 (tenant-pinned `k4-t`, `ext:ext-k4live`) → **reuse 404** + `parseClaimResponse` fails closed on the error body → unpinned token rejected. Skips cleanly if the submodule isn't checked out. **Suite 23/23.**
+- **Machine at close:** U4 green (AngelAgent `@ 8ebaa5d` 4/4 doc claims match). U3 one expected fail: `aicrm` working tree is `e35871f-dirty` (another lane's in-flight work) — **pin left at `9fe5073`**, not advanced without their verify. Formatter churn on `dashboard/*`, `scripts/*`, `tests/*` left **uncommitted** (SUBAGENT_PLAN warned a concurrent lane owns the `app.js` reformat; empty-blob doctrine — don't race the formatter).
+- **Dec-4 demo day.** All 7 beats were rehearsed green as of v1.12.28. Remaining owner items unchanged: first-client send (Dan Kennedy / brokerage), binder print (v5 file vs v4 prose — Robert confirms edition), $1 Mercury test charge.
+
 ## 2026-12-03 (pi / gemini-3-flash-preview) — Two-connector landscape + pin catch-up (v1.12.30)
 
 - **The AngelAgent lane shipped their own connector** while we built ours: `AngelAgent/connectors/extension/` (v0.42.0 — MV3 worker, `envelope.js` core, muse adapter with **verified injection**, popup) + **backend pairing** (one-time loopback codes, tenant-pinned tokens, unpair revokes = **K4 their way**) + fault-injection F1–F6 (v0.42.2) + they **consolidated both specs into `A2A_EXTENSION_SPEC.md`** (single canonical spec now). Pin caught up: `AngelAgent @ 8ebaa5d` (**94/94** verified).
