@@ -61,7 +61,7 @@ async function boot() {
 		return setStatus("no-crypto", e.message); // old browser: disable loudly (spec §1.1)
 	}
 	const stored = await chrome.storage.local.get(["agentId"]);
-	state.agentId = stored.agentId || "ext-" + Math.random().toString(36).slice(2, 10);
+	state.agentId = stored.agentId || `ext-${Math.random().toString(36).slice(2, 10)}`;
 	await chrome.storage.local.set({ agentId: state.agentId });
 	// Enroll in the registry first — the K1 ingress is fail-closed and will
 	// 403 any envelope from an unregistered sender (verified live 2026-12-03).
@@ -84,10 +84,10 @@ async function register() {
 				publicKeyPem: state.keypair.publicKeyPem,
 			}),
 		});
-		if (!res.ok) throw new Error("HTTP " + res.status);
+		if (!res.ok) throw new Error(`HTTP ${res.status}`);
 	} catch (e) {
 		// Registration is required — if it fails, say so LOUDLY (no silent sends).
-		setStatus("no-backend", "registry enrollment failed: " + e.message);
+		setStatus("no-backend", `registry enrollment failed: ${e.message}`);
 	}
 }
 
@@ -95,7 +95,7 @@ async function register() {
 async function probe() {
 	try {
 		const res = await fetch(BUS.registry);
-		if (!res.ok) throw new Error("HTTP " + res.status);
+		if (!res.ok) throw new Error(`HTTP ${res.status}`);
 		const data = await res.json();
 		// Warm the registry cache with whatever public keys the kernel exposes.
 		const agents = (data && (data.data || data.agents)) || [];
@@ -108,7 +108,7 @@ async function probe() {
 		}
 		setStatus("ready");
 	} catch (e) {
-		setStatus("no-backend", "kernel A2A broker unreachable: " + e.message);
+		setStatus("no-backend", `kernel A2A broker unreachable: ${e.message}`);
 	}
 }
 
@@ -145,9 +145,9 @@ async function outbound(fields) {
 				deliveryLog.advance(envelope.id, "delivered", "ingress accepted");
 				return { sent: true };
 			}
-			throw new Error("HTTP " + res.status);
+			throw new Error(`HTTP ${res.status}`);
 		} catch (e) {
-			setStatus("disconnected", "broadcast failed: " + e.message);
+			setStatus("disconnected", `broadcast failed: ${e.message}`);
 		}
 	}
 	if (state.queue.length >= QUEUE_MAX) {
@@ -166,7 +166,7 @@ async function pollOnce() {
 	try {
 		res = await fetch(BUS.messages);
 	} catch (e) {
-		return setStatus("disconnected", "poll failed: " + e.message);
+		return setStatus("disconnected", `poll failed: ${e.message}`);
 	}
 	if (!res.ok) return;
 	const data = await res.json();
@@ -181,8 +181,8 @@ async function pollOnce() {
 		// LOUDLY before any crypto work — replay/freshness is policy, not vibes.
 		const fresh = A2ADelivery.isFresh(envelope, Date.now());
 		if (!fresh.fresh) {
-			deliveryLog.record(envelope.id, "received", "dropped: " + fresh.reason);
-			setStatus("ready", "dropped envelope from " + envelope.sender + ": " + fresh.reason);
+			deliveryLog.record(envelope.id, "received", `dropped: ${fresh.reason}`);
+			setStatus("ready", `dropped envelope from ${envelope.sender}: ${fresh.reason}`);
 			continue;
 		}
 		try {
@@ -198,14 +198,14 @@ async function pollOnce() {
 					state.registryCache.set(envelope.sender, key);
 				}
 			}
-			if (!key) throw new Error("no registry key for " + envelope.sender);
+			if (!key) throw new Error(`no registry key for ${envelope.sender}`);
 			await A2AProtocol.verifyMessage(key.publicKeyPem, envelope);
 			deliveryLog.advance(envelope.id, "received", "signature verified");
 			const adapter = (self.A2A_ADAPTERS || []).find((a) => a.match && a.match(location));
 			if (adapter) await adapter.injectReply(envelope.body);
 			deliveryLog.advance(envelope.id, "executed", "injected to surface");
 		} catch (e) {
-			setStatus("ready", "dropped unverifiable message from " + envelope.sender + ": " + String((e && e.message) || e));
+			setStatus("ready", `dropped unverifiable message from ${envelope.sender}: ${String((e && e.message) || e)}`);
 		}
 	}
 }
@@ -241,7 +241,7 @@ function pollLoop() {
 async function pairWithCode(base, code) {
 	if (!state.keypair) throw new Error("no identity keypair yet - boot first");
 	const body = A2APairing.buildClaimRequest(code, state.agentId, state.keypair.publicKeyPem);
-	const res = await fetch(base.replace(/\/$/, "") + "/api/connector/claim", {
+	const res = await fetch(`${base.replace(/\/$/, "")}/api/connector/claim`, {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
 		body: JSON.stringify(body),
