@@ -1,3 +1,7 @@
+/* global chrome, self, A2AProtocol, A2ADelivery, A2APairing */
+// ^ MV3 service-worker ambient globals: `chrome` (extension API) and the
+//   modules loaded by the importScripts() calls below. Declared here so
+//   Node-side tooling stops flagging the worker environment as undefined.
 // A2A Bridge — background service worker (spec: A2A_EXTENSION_SPEC.md §1.1).
 // The ONLY trusted part: holds the Ed25519 keypair (device-local, never
 // exported to content scripts or servers), owns signing/verification, the bus
