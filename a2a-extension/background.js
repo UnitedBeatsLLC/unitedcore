@@ -201,7 +201,7 @@ async function pollOnce() {
 			if (adapter) await adapter.injectReply(envelope.body);
 			deliveryLog.advance(envelope.id, "executed", "injected to surface");
 		} catch (e) {
-			setStatus("ready", "dropped unverifiable message from " + envelope.sender);
+			setStatus("ready", "dropped unverifiable message from " + envelope.sender + ": " + String((e && e.message) || e));
 		}
 	}
 }
@@ -257,3 +257,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
 	else if (msg.type === "a2a.pair") pairWithCode(msg.base, msg.code).then((c) => reply({ ok: true, tenantId: c.tenantId, transportId: c.transportId })).catch((e) => reply({ ok: false, error: String(e.message || e) }));
 	return true; // async reply
 });
+
+// Boot the worker (identity + registry enrollment + poll loop). LOUD on
+// failure - never silent, never half-awake (spec §1.1).
+boot().catch((e) => setStatus("no-boot", String((e && e.message) || e)));
