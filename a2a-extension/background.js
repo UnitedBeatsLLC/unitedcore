@@ -21,6 +21,10 @@ importScripts("a2a-delivery.js");
 importScripts("pairing.js");
 importScripts("adapters/museai.js");
 
+// The importScripts() modules + worker globals, bound as locals so strict
+// tooling sees real declarations (MV3 provides all of these at runtime).
+const { A2AProtocol, A2ADelivery, A2APairing, chrome, location } = globalThis;
+
 // Per-envelope delivery states (consensus failure mode 4) — bounded log.
 const deliveryLog = A2ADelivery.createLog(200);
 
@@ -201,7 +205,7 @@ async function pollOnce() {
 			if (!key) throw new Error(`no registry key for ${envelope.sender}`);
 			await A2AProtocol.verifyMessage(key.publicKeyPem, envelope);
 			deliveryLog.advance(envelope.id, "received", "signature verified");
-			const adapter = (self.A2A_ADAPTERS || []).find((a) => a.match && a.match(location));
+			const adapter = (globalThis.A2A_ADAPTERS || []).find((a) => a.match && a.match(location));
 			if (adapter) await adapter.injectReply(envelope.body);
 			deliveryLog.advance(envelope.id, "executed", "injected to surface");
 		} catch (e) {
