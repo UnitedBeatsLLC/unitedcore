@@ -41,6 +41,7 @@ The demo must carry a real prospect end-to-end without mocks, silent fallbacks, 
 
 ## M5 — The platform flywheel
 
+- [x] **A2A universal browser extension program** (started 2026-12-03): extension client **consensus-complete** — K1 canonical transport live-proven vs the kernel ingress (accept/replay/forge/unregistered all verified), K5 delivery-semantics vocabulary + clock-skew bounds (strict 7-state machine), K6 least-privilege (CI-enforced manifest) + wake-race fail-closed, status popup. Spec: `AngelAgent/docs/A2A_EXTENSION_SPEC.md` + `A2A_INTEROP.md`; consensus: `docs/ai/planning/CONSENSUS_PLAN.md` Round 3 ("Hermes via HyperHarness" 2–1). Kernel-side K2 (deliveredVia policy) / K3 (coordinator channel) / K4 (mutual-fingerprint pairing) / K5 persistence on the HyperNexus lane's K-plan.
 - [ ] Lane marketplace (public Skills, published Lanes + recruiting forms) as a product surface
 - [ ] Angel pick + core-knowledge builder flows surfaced in dashboard
 - [ ] White-label per bureau estate (add-on-scoped roots, secure_link leasing — already shipped in repo) exposed in the app

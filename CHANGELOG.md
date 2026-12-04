@@ -1,5 +1,10 @@
 # Changelog — shiftbeat
 
+## 1.12.29 — 2026-12-03 (portfolio sweep + knowledge consolidation)
+- MEMORY.md: daemon/process + lint-runner hazard doctrines burned in (zombie servers, stale lint STOPs, formatter races, basePath gotcha, UMD export pattern).
+- ROADMAP M5: A2A extension program status recorded (client consensus-complete; kernel K2–K5 on the HyperNexus lane).
+- Pin catch-up: aicrm `9fe5073` (50/50). Workspace sweep: active lanes healthy; hobby long-tail inventoried. U3/U4 green.
+
 ## 1.12.28 — 2026-12-03 (rehearsal #4: Load pipeline root-caused)
 - **Step 5's "Load pipeline" root-caused:** the board lives under aicrm's `/aicrm` basePath (`/aicrm/api/pipelines/board` → 401 login-gated as designed; bare `/api/...` → 404). Fixed the `#aicrmBase` default + DEMO-SCRIPT step 5/T-30 (basePath, login, pre-warm). **All 7 demo beats now rehearsed live.**
 - Lint retirements: `module` export → `globalThis.A2AFormat`; unused `path`/`dir` removed; template literal + optional chain in manifest tests. Suite 17/17.
