@@ -1,5 +1,12 @@
 # Handoff — ShiftBeat
 
+## 2026-12-03 (pi / gemini-3-flash-preview) — Two-connector landscape + pin catch-up (v1.12.30)
+
+- **The AngelAgent lane shipped their own connector** while we built ours: `AngelAgent/connectors/extension/` (v0.42.0 — MV3 worker, `envelope.js` core, muse adapter with **verified injection**, popup) + **backend pairing** (one-time loopback codes, tenant-pinned tokens, unpair revokes = **K4 their way**) + fault-injection F1–F6 (v0.42.2) + they **consolidated both specs into `A2A_EXTENSION_SPEC.md`** (single canonical spec now). Pin caught up: `AngelAgent @ 8ebaa5d` (**94/94** verified).
+- **Two implementations, one contract** (healthy — second implementation = conformance proof). Complementary split: **theirs = pairing + backend integration; mine (`unitedcore/a2a-extension/`) = K1 live-proven transport + K5 delivery machine + K6 CI-enforced least-privilege/wake-race.** Convergence candidates post-demo: port my K5/K6 client hardening into their connector; point my boot at their pairing endpoint once stable. Full record: CONSENSUS_PLAN Round 3 addendum.
+- **Empty-blob doctrine applied on every commit now** (`git show HEAD:FILE | wc -l` after push).
+- Machine at close: U3/U4 green, suite 17/17, pins `AngelAgent @ 8ebaa5d` (94/94) / `aicrm @ 9fe5073` (50/50).
+
 ## 2026-12-03 (pi / gemini-3-flash-preview) — Portfolio sweep + hazard doctrines (v1.12.29)
 
 - **Workspace sweep:** all four active lanes (HyperNexus, bobfilez, AngelAgent, aicrm) committed today — healthy churn. Hobby/legacy long-tail (bob* family, JWildfire, MilkDrop3…) inventoried Nov-stale and deliberately untouched. `aicrm @ 9fe5073` pinned (50/50 — the lane cleared tsc debt 58→0 and wrote their own post-demo idea set).

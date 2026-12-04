@@ -1,5 +1,8 @@
 # Changelog — shiftbeat
 
+## 1.12.30 — 2026-12-03 (two-connector landscape + pin catch-up)
+- AngelAgent lane shipped `connectors/extension/` + backend pairing (K4 their way) + F1–F6 fault injection; specs consolidated into A2A_EXTENSION_SPEC.md. **Two implementations, one contract** — split recorded (theirs: pairing/backend; mine: K1 transport + K5/K6 client hardening). Pin `8ebaa5d` (94/94). Empty-blob doctrine applied.
+
 ## 1.12.29 — 2026-12-03 (portfolio sweep + knowledge consolidation)
 - MEMORY.md: daemon/process + lint-runner hazard doctrines burned in (zombie servers, stale lint STOPs, formatter races, basePath gotcha, UMD export pattern).
 - ROADMAP M5: A2A extension program status recorded (client consensus-complete; kernel K2–K5 on the HyperNexus lane).
