@@ -1,5 +1,24 @@
 # Changelog — shiftbeat
 
+## 1.12.34 — 2026-12-05 (repo sync + merge-engine sweep + governance truth-sync)
+
+- Executive-protocol sync pass: `git fetch --all --tags` clean; root `main` == `origin/main`; zero open feature branches in root.
+- Merge engine: aicrm `jules-3434254056450392757-d9850c0f` = 0 unique commits (fully merged; **retained**, retention-first policy); AngelAgent local `main` fast-forwarded `eca43b4` → `b1ae1e2`; pins untouched (AngelAgent 96bcdfb, aicrm 75e857e).
+- Governance: backfilled 1.12.32 + 1.12.33 changelog/version entries (6c0fab1 shipped with none; VERSION.md stuck at 1.12.31 below the v1.12.32 commit message).
+- Known artifact: stray remote-tracking ref named bare `origin` in root + both submodules (AI-tool accident pattern); retained + flagged.
+
+## 1.12.33 — 2026-12-05 (dashboard + tooling + test improvements, 869 insertions)
+
+- `dashboard/app.js` (+88) onboarding-per-business storage fixes; `import.html` (+269) and `showcase.html` (+422) reworked; `serve-dashboard` / `pin-hygiene` / `check-doc-freshness` / `archive-merged-branches` scripts improved.
+- `tests/dashboard-onboarding-storage.test.mjs` (+58), `tests/validate-hierarchy.test.mjs` (+97).
+- `a2a-extension/test/conformance.test.mjs` removed (superseded); AngelAgent + aicrm submodule pointer bumps (AngelAgent → 96bcdfb).
+- Landed as `6c0fab1` ("Recovered progress per Protocol #378").
+
+## 1.12.32 — 2026-12-05 (two-implementation A2A conformance suite, 27/27)
+
+- `a2a-extension/test/conformance.test.mjs`: local K1 core vs AngelAgent surface-pair core; classic `node:crypto` KeyObjects after `webcrypto.generateKeyPairSync` crash; tamper cases assert rejection (verifyMessage throwing = by-design).
+- Landed as `f208519`. Removed one release later (1.12.33) as superseded.
+
 ## 1.12.31 — 2026-12-03 (K4 pairing client + worker boot fix + live proof)
 
 - `pairing.js`: spec §4.2 claim payload + fail-closed response validation (unpinned/short tokens rejected before storage). `background.js`: `a2a.pair` → `pairWithCode`; private key stays in the worker; connector token tenant-pinned (GAP-1). Pairing contract: operator code by hand, loopback-only, one-time, 10-min TTL.
