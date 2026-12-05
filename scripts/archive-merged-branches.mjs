@@ -15,41 +15,47 @@ const stamp = new Date().toISOString().slice(0, 10);
 // Wrap execSync so a non-git cwd or bad ref fails with a clear message instead of
 // an unhandled throw — this script runs in automation, it must degrade legibly.
 const run = (cmd) => {
-  try {
-    return execSync(cmd, { encoding: "utf8" }).trim();
-  } catch (err) {
-    console.error(`command failed: ${cmd}\n${err.message}`);
-    process.exit(2);
-  }
+	try {
+		return execSync(cmd, { encoding: "utf8" }).trim();
+	} catch (err) {
+		console.error(`command failed: ${cmd}\n${err.message}`);
+		process.exit(2);
+	}
 };
 
 // Branches that must never be archived, plus the branch we are standing on.
 const current = run("git rev-parse --abbrev-ref HEAD");
 const protectedHeads = new Set([current, "main", "master", "HEAD"]);
 
-const merged = run("git for-each-ref --merged HEAD --format=%(refname:short) refs/heads/")
-  .split("\n")
-  .map((s) => s.trim().replace(/^'|'$/g, "")) // cmd.exe keeps single quotes literal on Windows
-  .filter(Boolean)
-  .filter((b) => !protectedHeads.has(b))
-  .filter((b) => !b.startsWith(".archived-")); // idempotent: never re-archive
+const merged = run(
+	"git for-each-ref --merged HEAD --format=%(refname:short) refs/heads/",
+)
+	.split("\n")
+	.map((s) => s.trim().replace(/^'|'$/g, "")) // cmd.exe keeps single quotes literal on Windows
+	.filter(Boolean)
+	.filter((b) => !protectedHeads.has(b))
+	.filter((b) => !b.startsWith(".archived-")); // idempotent: never re-archive
 
 if (!merged.length) {
-  console.log("No merged local branches outside the protected set. Nothing to do.");
-  process.exit(0);
+	console.log(
+		"No merged local branches outside the protected set. Nothing to do.",
+	);
+	process.exit(0);
 }
 
 let archived = 0;
 for (const b of merged) {
-  const target = `.archived-${b}-${stamp}`;
-  if (apply) {
-    run(`git branch -m "${b}" "${target}"`);
-    console.log(`archived: ${b} -> ${target}`);
-  } else {
-    console.log(`would archive: ${b} -> ${target}`);
-  }
-  archived++;
+	const target = `.archived-${b}-${stamp}`;
+	if (apply) {
+		run(`git branch -m "${b}" "${target}"`);
+		console.log(`archived: ${b} -> ${target}`);
+	} else {
+		console.log(`would archive: ${b} -> ${target}`);
+	}
+	archived++;
 }
-console.log(apply
-  ? `\nDone: ${archived} branch(es) archived. Restore with: git branch -m <.archived-name> <name>`
-  : `\nDry run: ${archived} branch(es) would be archived. Re-run with --apply.`);
+console.log(
+	apply
+		? `\nDone: ${archived} branch(es) archived. Restore with: git branch -m <.archived-name> <name>`
+		: `\nDry run: ${archived} branch(es) would be archived. Re-run with --apply.`,
+);

@@ -25,24 +25,25 @@ items as if they were build work.
 
 ---
 
-## U1 — Live coordination-probe dashboard card ⭐ highest value
+## U1 — Live coordination-probe dashboard card ✅ DONE (2026-12-01, v1.12.8)
 
-- **Gap:** TODO line 24 — the System section has a **false-green status card**
-  (flagged in the Codex review). Verified: `dashboard/app.js` contains **no**
-  coordination / CDP / 9222 / :7778 probe logic at all.
-- **Requirement:** it must **probe, never assume green**.
-- **Scope:** add a card to `dashboard/app.js` that reports, at poll time:
-  1. Edge CDP 9222 reachable? (open tabs / no tabs / unreachable — all distinct)
-  2. HyperNexus kernel :7778 REST health (real HTTP probe)
-  3. HyperNexus MCP **stdio** status (distinct from REST — they differ; the
-     stdio bridge has been pipe-closed while REST works)
-  Each tri-state must render as green/amber/grey **only** from the probe result.
-- **Touches:** `dashboard/app.js` (and `styles.css` if needed)
-- **Acceptance:**
-  1. With the kernel down, the card shows a non-green state (never default green).
-  2. REST-up + stdio-down renders as a distinct mixed state.
-  3. No code path can render green without a successful probe.
-- **Deps:** none · **Size:** M · **Class:** coupled · **Parallel-safe:** single writer
+- **Status: already built and committed.** TODO line 24 is checked off:
+  *"DONE 2026-12-01 (v1.12.8): probes live, rows start 'unchecked', green
+  requires a parsed ok payload; surfaces the kernel's `mcpStatus`"*.
+- **Verified against the acceptance bar below — all three criteria met:**
+  1. Rows start `unchecked — press Probe channels` (`renderChannelsIdle`).
+  2. Green requires a parsed, expected payload; an unexpected body renders
+     `warn … not counted as healthy`.
+  3. Three distinct probes: `chanCdp` (:9222), `chanKernel` (:7778 REST),
+     `chanMcp` (MCP stdio via `/api/system/status`) — REST vs stdio are
+     reported separately, which was the point.
+- **Correction to an earlier draft of this plan:** it claimed the probe logic
+  was absent. That was wrong — the conclusion came from a `head -15`-truncated
+  grep that cut off the match at line 500. Do not re-implement this.
+- **Follow-ups are NOT this repo:** kernel null-origin CORS + MCP stdio bridge
+  fix, both routed to the HyperNexus lane (see HANDOFF).
+- **A concurrent lane has an uncommitted reformat of `dashboard/app.js` in
+  flight — leave that file alone.**
 
 ## U2 — Record PDF provenance in docs/PRESENTATIONS.md
 
@@ -77,10 +78,11 @@ items as if they were build work.
 
 ```
 parallel:   U2, U4   (independent, small)
-single:     U1       (the real engineering value)
 route:      U3       -> HyperNexus H5
+done:       U1       (2026-12-01, v1.12.8 — do not re-implement)
 blocked:    owner-gated five
 ```
 
-**U1 is the only item with real engineering substance here.** Everything else is
-documentation, hygiene, or a hand-off. Budget accordingly.
+With U1 complete, **nothing in this repo has significant engineering substance
+left.** U2 is documentation, U4 is hygiene, U3 is a hand-off, and the other five
+wait on Robert. This repo is effectively parked until an owner decision lands.

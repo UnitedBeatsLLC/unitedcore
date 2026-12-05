@@ -337,18 +337,33 @@ test("channel probe: unchecked default, dead channels never show green", async (
 	const textOf = (id) =>
 		ui
 			.nodes(id)
-			.flatMap((n) => [n.textContent, ...(n.kids || []).filter((x) => typeof x === "string")])
+			.flatMap((n) => [
+				n.textContent,
+				...(n.kids || []).filter((x) => typeof x === "string"),
+			])
 			.join("");
 	// Idle: all rows unchecked before any probe — never assumed green.
 	for (const id of ["chanCdp", "chanKernel", "chanMcp"])
 		assert.ok(textOf(id).includes("unchecked"), `${id} starts unchecked`);
 	await ui.el("chanProbeBtn").onclick();
-	assert.ok(textOf("chanCdp").includes("unreachable"), "dead CDP shows unreachable");
-	assert.ok(textOf("chanKernel").includes("unreachable"), "dead kernel shows unreachable");
+	assert.ok(
+		textOf("chanCdp").includes("unreachable"),
+		"dead CDP shows unreachable",
+	);
+	assert.ok(
+		textOf("chanKernel").includes("unreachable"),
+		"dead kernel shows unreachable",
+	);
 	const mcp = textOf("chanMcp");
-	assert.ok(mcp.includes("unknown") && mcp.includes("per-process"), "MCP is honest about being unprobeable");
+	assert.ok(
+		mcp.includes("unknown") && mcp.includes("per-process"),
+		"MCP is honest about being unprobeable",
+	);
 	for (const id of ["chanCdp", "chanKernel", "chanMcp"])
-		assert.ok(!textOf(id).includes("live"), `${id} never claims live when nothing answered`);
+		assert.ok(
+			!textOf(id).includes("live"),
+			`${id} never claims live when nothing answered`,
+		);
 });
 
 test("channel probe: green requires a parsed payload; MCP fallback surfaces as degraded", async () => {
@@ -356,16 +371,28 @@ test("channel probe: green requires a parsed payload; MCP fallback surfaces as d
 	const ui = boot(s, {
 		fetchImpl: (url) => {
 			const u = String(url);
-			if (u.includes(":9222")) return Promise.resolve({ ok: false, json: async () => null });
+			if (u.includes(":9222"))
+				return Promise.resolve({ ok: false, json: async () => null });
 			if (u.includes("/api/health"))
-				return Promise.resolve({ ok: true, json: async () => ({ ok: true, service: "hypernexus-go", version: "1.0.88", uptimeSec: 600 }) });
+				return Promise.resolve({
+					ok: true,
+					json: async () => ({
+						ok: true,
+						service: "hypernexus-go",
+						version: "1.0.88",
+						uptimeSec: 600,
+					}),
+				});
 			if (u.includes("/api/system/status"))
 				return Promise.resolve({
 					ok: true,
 					json: async () => ({
 						data: {
 							mcpStatus: {
-								bridge: { fallback: "go-local-mcp-inventory", procedure: "mcp.getStatus" },
+								bridge: {
+									fallback: "go-local-mcp-inventory",
+									procedure: "mcp.getStatus",
+								},
 								connectedCount: 0,
 								initialized: true,
 								serverCount: 4,
@@ -380,14 +407,23 @@ test("channel probe: green requires a parsed payload; MCP fallback surfaces as d
 	const textOf = (id) =>
 		ui
 			.nodes(id)
-			.flatMap((n) => [n.textContent, ...(n.kids || []).filter((x) => typeof x === "string")])
+			.flatMap((n) => [
+				n.textContent,
+				...(n.kids || []).filter((x) => typeof x === "string"),
+			])
 			.join("");
 	await ui.el("chanProbeBtn").onclick();
 	const cdp = textOf("chanCdp");
-	assert.ok(cdp.includes("reachable"), "CDP reachability is what a page can prove");
+	assert.ok(
+		cdp.includes("reachable"),
+		"CDP reachability is what a page can prove",
+	);
 	assert.ok(!cdp.includes("live"), "CDP never claims more than reachability");
 	const kernel = textOf("chanKernel");
-	assert.ok(kernel.includes("live") && kernel.includes("1.0.88"), "kernel green on parsed ok payload");
+	assert.ok(
+		kernel.includes("live") && kernel.includes("1.0.88"),
+		"kernel green on parsed ok payload",
+	);
 	assert.ok(kernel.includes("10 min"), "kernel shows uptime");
 	const mcp = textOf("chanMcp");
 	assert.ok(mcp.includes("degraded"), "bridge fallback is degraded, not green");

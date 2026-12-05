@@ -501,14 +501,27 @@ async function probeChannels() {
 	for (const [id, label] of CHANNELS)
 		$(id).replaceChildren(h("b", {}, label + " "), h("small", {}, "probing…"));
 	const set = (id, label, state, detail) =>
-		$(id).replaceChildren(h("b", {}, label + " "), h("small", { class: state }, detail));
+		$(id).replaceChildren(
+			h("b", {}, label + " "),
+			h("small", { class: state }, detail),
+		);
 	// Edge CDP serves /json/* with no CORS headers — reachability is all a web
 	// page can honestly prove.
 	try {
 		await fetch("http://127.0.0.1:9222/json/version", { mode: "no-cors" });
-		set("chanCdp", "Edge CDP 9222", "ok", "reachable — a debugging endpoint answers on :9222 (version is same-origin only; CDP sends no CORS headers)");
+		set(
+			"chanCdp",
+			"Edge CDP 9222",
+			"ok",
+			"reachable — a debugging endpoint answers on :9222 (version is same-origin only; CDP sends no CORS headers)",
+		);
 	} catch {
-		set("chanCdp", "Edge CDP 9222", "down", "unreachable — nothing answering on :9222 (start Edge with --remote-debugging-port=9222)");
+		set(
+			"chanCdp",
+			"Edge CDP 9222",
+			"down",
+			"unreachable — nothing answering on :9222 (start Edge with --remote-debugging-port=9222)",
+		);
 	}
 	// HyperNexus kernel: full read when CORS allows (localhost origins), honest
 	// downgrade to reachability from file:// (Origin: null is not echoed).
@@ -517,31 +530,80 @@ async function probeChannels() {
 		const j = await (await fetch("http://127.0.0.1:7778/api/health")).json();
 		if (j && j.ok === true && j.version) {
 			kernelReadable = true;
-			set("chanKernel", "HyperNexus kernel REST :7778", "ok", `live — ${j.service} ${j.version}, up ${Math.round((j.uptimeSec || 0) / 60)} min`);
+			set(
+				"chanKernel",
+				"HyperNexus kernel REST :7778",
+				"ok",
+				`live — ${j.service} ${j.version}, up ${Math.round((j.uptimeSec || 0) / 60)} min`,
+			);
 		} else
-			set("chanKernel", "HyperNexus kernel REST :7778", "warn", "responding but unexpected payload — not counted as healthy");
+			set(
+				"chanKernel",
+				"HyperNexus kernel REST :7778",
+				"warn",
+				"responding but unexpected payload — not counted as healthy",
+			);
 	} catch {
 		try {
 			await fetch("http://127.0.0.1:7778/api/health", { mode: "no-cors" });
-			set("chanKernel", "HyperNexus kernel REST :7778", "warn", "reachable but unreadable here — the kernel echoes CORS for localhost origins but not for file:// (Origin: null); open this dashboard via http://localhost for versions");
+			set(
+				"chanKernel",
+				"HyperNexus kernel REST :7778",
+				"warn",
+				"reachable but unreadable here — the kernel echoes CORS for localhost origins but not for file:// (Origin: null); open this dashboard via http://localhost for versions",
+			);
 		} catch {
-			set("chanKernel", "HyperNexus kernel REST :7778", "down", "unreachable — kernel not answering on :7778");
+			set(
+				"chanKernel",
+				"HyperNexus kernel REST :7778",
+				"down",
+				"unreachable — kernel not answering on :7778",
+			);
 		}
 	}
 	// MCP stdio is per-process, so the kernel's own report is the source of truth.
 	try {
-		const j = await (await fetch("http://127.0.0.1:7778/api/system/status")).json();
+		const j = await (
+			await fetch("http://127.0.0.1:7778/api/system/status")
+		).json();
 		const m = j && j.data && j.data.mcpStatus;
 		if (!m)
-			set("chanMcp", "HyperNexus MCP stdio", "warn", kernelReadable ? "kernel reachable but reports no mcpStatus — stdio must be verified in the harness that owns it" : "unknown — /api/system/status unreadable here (MCP stdio is per-process; failures look like 'pipe is being closed, os error 232')");
+			set(
+				"chanMcp",
+				"HyperNexus MCP stdio",
+				"warn",
+				kernelReadable
+					? "kernel reachable but reports no mcpStatus — stdio must be verified in the harness that owns it"
+					: "unknown — /api/system/status unreadable here (MCP stdio is per-process; failures look like 'pipe is being closed, os error 232')",
+			);
 		else if (m.bridge && m.bridge.fallback)
-			set("chanMcp", "HyperNexus MCP stdio", "warn", `degraded — ${m.serverCount || 0} servers / ${m.toolCount || 0} tools inventoried, ${m.connectedCount || 0} connected; bridge falling back to ${m.bridge.fallback} (${m.bridge.procedure}) — stdio upstream unavailable`);
+			set(
+				"chanMcp",
+				"HyperNexus MCP stdio",
+				"warn",
+				`degraded — ${m.serverCount || 0} servers / ${m.toolCount || 0} tools inventoried, ${m.connectedCount || 0} connected; bridge falling back to ${m.bridge.fallback} (${m.bridge.procedure}) — stdio upstream unavailable`,
+			);
 		else if ((m.connectedCount || 0) > 0)
-			set("chanMcp", "HyperNexus MCP stdio", "ok", `live — ${m.serverCount || 0} servers / ${m.toolCount || 0} tools, ${m.connectedCount} connected`);
+			set(
+				"chanMcp",
+				"HyperNexus MCP stdio",
+				"ok",
+				`live — ${m.serverCount || 0} servers / ${m.toolCount || 0} tools, ${m.connectedCount} connected`,
+			);
 		else
-			set("chanMcp", "HyperNexus MCP stdio", "warn", `initialized but 0 connected — ${m.serverCount || 0} servers / ${m.toolCount || 0} tools inventoried`);
+			set(
+				"chanMcp",
+				"HyperNexus MCP stdio",
+				"warn",
+				`initialized but 0 connected — ${m.serverCount || 0} servers / ${m.toolCount || 0} tools inventoried`,
+			);
 	} catch {
-		set("chanMcp", "HyperNexus MCP stdio", "warn", "unknown — /api/system/status unreadable here (MCP stdio is per-process; failures look like 'pipe is being closed, os error 232')");
+		set(
+			"chanMcp",
+			"HyperNexus MCP stdio",
+			"warn",
+			"unknown — /api/system/status unreadable here (MCP stdio is per-process; failures look like 'pipe is being closed, os error 232')",
+		);
 	}
 }
 $("chanProbeBtn").onclick = probeChannels;

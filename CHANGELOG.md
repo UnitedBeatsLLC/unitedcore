@@ -1,8 +1,5 @@
 # Changelog — shiftbeat
 
-## 1.12.32 — 2026-12-05 (two-implementation conformance suite)
-- `test/conformance.test.mjs`: both extension cores (mine + AngelAgent's `connectors/extension/`) proven against one shared contract — canonical determinism, signed round-trip + tamper rejection, §2 least-privilege manifests. Suite 27/27. The "two implementations, one contract" program now has a permanent, executable proof.
-
 ## 1.12.31 — 2026-12-03 (K4 pairing client + worker boot fix + live proof)
 
 - `pairing.js`: spec §4.2 claim payload + fail-closed response validation (unpinned/short tokens rejected before storage). `background.js`: `a2a.pair` → `pairWithCode`; private key stays in the worker; connector token tenant-pinned (GAP-1). Pairing contract: operator code by hand, loopback-only, one-time, 10-min TTL.
