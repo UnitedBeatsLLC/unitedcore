@@ -28,3 +28,10 @@
 3. **UnitedBeats runs on UnitedCore, publicly.** Dogfooding dashboard as a public status page (our own deals, decisions, cash position live). Confidence play for prospects; recruiters see a real company.
 4. **Commission-split calculator embed.** Free viral widget for brokerages (the thing every agent argues about); captures leads into the order-form pipeline.
 5. **Port the dashboard to a native shell (Tauri) once Electron UX is proven.** The tray landed upstream (v0.27) — go native when the surface stabilizes, not before.
+
+## 2026-12-06 — rehearsal-informed additions
+
+1. **The demo IS the onboarding (rehearsal-as-sales-ritual).** The tenant-zero runbook (AngelAgent `docs/tenant-zero/ONBOARDING.md`) turns every demo into a live rehearsal: the prospect provisions their own tenant from the stage. "Switching costs" objection dies when the switching already happened during the pitch.
+2. **Tenant-suggester at the empty-input edge (audit B1 follow-on).** The fix fails loud on an empty tenant switch; the next step is to offer valid tenant ids from the registry in that exact moment — turn the error into the fastest path.
+3. **Import-conformance kit.** The Summit Realty seed (7 layers + 7 flow rules) proved the messy-data pipeline; generalize it as a conformance kit importers can run against their own export files — a validator that says "your spreadsheet will provision cleanly" before anyone commits.
+4. **Rehearsal ledger as a trust surface.** The 7-day tenant-zero soak ledger (8 criteria daily, mirrored off-host) is exactly the artifact enterprise buyers ask for ("prove the platform was healthy every day last month") — publish the green ledger as a status page.
