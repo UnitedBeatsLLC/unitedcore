@@ -33,3 +33,14 @@
 
 - Single source: `VERSION.md`; `CHANGELOG.md` mirrors; commit messages carry the version string. Never hardcode versions in app logic.
 - Business-state changes must update `docs/STATUS.md` in the same commit; disputed facts get a verify-block until Robert/Bobbi rule.
+
+## Windows node_modules native-binary corruption — diagnosis & repair (2026-12-05)
+
+Symptom: tests fail with `ERR_MODULE_NOT_FOUND` on paths that "should" exist (e.g. `vite/dist/node/chunks/config.js`), or `Cannot find module .../index.node` / empty Error at `bundleAndLoadConfigFile`. Root cause class: node_modules entries have package METADATA (README/package.json) but the native/real payload (`.node`, `.exe`, dist chunks) is missing — interrupted installs. Complication: `npm install` cannot repair it here because npm's TLS stack fails against the registry (`ERR_SSL_TLSV1_ALERT_PROTOCOL_VERSION`, 4 retries) while curl reaches the same registry fine.
+
+Repair procedure (nondestructive; recursive deletion is policy-blocked):
+1. Identify the broken package dir (metadata-only listing).
+2. `mv` it to `<name>.corrupt-bak` (archive, never delete).
+3. Read the exact version from the sibling package that depends on it (`node_modules/rollup/package.json`, `node_modules/esbuild/package.json`, ...) — never install "latest"; natives must version-match.
+4. `curl https://registry.npmjs.org/@scope/name/-/name-VERSION.tgz -o x.tgz` then `mkdir <name>.new && tar -xzf x.tgz -C <name>.new --strip-components=1`, then `mv <name>.new <name>`.
+Repaired this way (all four, one session): vite dist chunks, @rollup/rollup-win32-x64-msvc 4.64.0, @esbuild/win32-x64 0.28.2 (esbuild.exe), @libsql/win32-x64-msvc 0.5.29 (index.node). Result: aicrm suite 50/50 green (matches pins CI).
