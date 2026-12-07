@@ -3,4 +3,4 @@
 	url = https://github.com/UnitedBeatsLLC/AngelAgent.git
 [submodule "aicrm"]
 	path = aicrm
-	url = https://github.com/RealEstateCRMLLC/aicrm.git
+	url = https://github.com/UnitedBeatsLLC/coreconsole.git
