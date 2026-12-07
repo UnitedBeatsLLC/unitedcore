@@ -2,5 +2,5 @@
 	path = AngelAgent
 	url = https://github.com/UnitedBeatsLLC/AngelAgent.git
 [submodule "aicrm"]
-	path = aicrm
+	path = coreconsole
 	url = https://github.com/UnitedBeatsLLC/coreconsole.git
