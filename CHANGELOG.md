@@ -1,5 +1,31 @@
 # Changelog — shiftbeat
 
+## 1.12.35 — 2026-12-08 (batch-script validation sweep + portfolio branch reconciliation)
+
+**Script-validation sweep (all 80 root scripts):** two landmines defused —
+`RESET_WORKSPACE.bat` was a machine-scale blanket-taskkill (one run would kill
+the agent runtime, both QA scheduled tasks mid-flight, any in-flight git push,
+and the HyperNexus kernel); rewritten surgical with dry-run default,
+infrastructure exclusions, tracked canonical `.ps1` (f04c466). `full_sync.sh`
+masked every push failure (`2>/dev/null` + `--force-with-lease` fallback +
+`|| true`) — the exact error-masking family that hid GitLab quota rejections;
+both push sites now fail loudly and never force-push (084ec97). 0 embedded
+secrets across the sweep; `fix_recursive_errors.sh` reviewed-acceptable
+(scoped to unregistered embedded `.git` dirs); `meta_install`/`prime_install`
+upstream minified installers, out of scope.
+
+**Branch reconciliation (Executive Protocol STEP 2):** portfolio-wide scan of
+all workspace repos. Product-repo feature branches already fully integrated by
+prior sweeps; `superdawmcp dynamic-schemas-submodules` (28 commits) verified
+**fully redundant** (empty tree diff vs main — merge-commits only); HyperNexus
+lane branches (`clean-main`, `feat/mimo-plugin-max-surface`,
+`fix/functionality-hardening`, `fix/test-local-embed`) hold **cherry-pick
+duplicates of work already in main** (verified e.g. pi-addon memory_search
+fix present in main) — not merged, per Protocol Sync Guardrail (two prior repo
+wipes from blind merges on this repo). Upstream/fork branches excluded per
+protocol. Verdict: nothing mergeable that is not redundant, already
+integrated, or upstream.
+
 ## 1.12.34 — 2026-12-05 (repo sync + merge-engine sweep + governance truth-sync)
 
 - Executive-protocol sync pass: `git fetch --all --tags` clean; root `main` == `origin/main`; zero open feature branches in root.
