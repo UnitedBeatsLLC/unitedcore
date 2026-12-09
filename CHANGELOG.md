@@ -1,5 +1,13 @@
 # Changelog — shiftbeat
 
+## 1.12.36 — 2026-12-09 (structural map + AngelAgent pin sync)
+
+STRUCTURE.md generated (Executive Protocol STEP 3.3): submodule locations,
+remote URLs, pinned commits (AngelAgent `2d4fb32` = v0.43.42 deployed,
+nested HyperNexus `fc7022b`, coreconsole `75e857e`) plus the pin-is-truth and
+no-blind-merge rules inline. AngelAgent gitlink synced to the deployed
+v0.43.42.
+
 ## 1.12.35 — 2026-12-08 (batch-script validation sweep + portfolio branch reconciliation)
 
 **Script-validation sweep (all 80 root scripts):** two landmines defused —

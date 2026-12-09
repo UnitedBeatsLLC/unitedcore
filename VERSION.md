@@ -1,5 +1,7 @@
 # Version
 
+**1.12.36** — 2026-12-09. **Structural map + pin sync.** STRUCTURE.md generated (STEP 3.3); AngelAgent gitlink -> deployed v0.43.42. See CHANGELOG.
+
 **1.12.35** — 2026-12-08. **Batch-script validation sweep + portfolio branch reconciliation.** 80 root scripts swept: RESET_WORKSPACE rewritten surgical (was machine-scale taskkill), full_sync push-masking fixed, 0 secrets. Branch sweep: all product branches already integrated or redundant (superdawmcp empty-tree; HyperNexus lane branches = cherry-pick dupes of main, not merged per guardrail). See CHANGELOG.
 
 **1.12.34** — 2026-12-05. **Repo sync + merge-engine sweep + version-governance truth-sync.** Executive-protocol pass over unitedcore: fetch/tags clean, `main` == `origin/main`, no open feature branches in the root repo. Submodule sweep: aicrm `jules-3434254056450392757-d9850c0f` verified **0 unique commits** (fully merged; retained, retention-first) ; AngelAgent local `main` caught up `eca43b4` → `b1ae1e2` (pin untouched). Governance: VERSION.md had drifted below the v1.12.32 commit message and 6c0fab1 shipped without a changelog entry — both backfilled below. Stray `refs/remotes/origin`-style ref in root+submodules flagged (AI-tool artifact; harmless, retained).
