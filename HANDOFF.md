@@ -1,5 +1,14 @@
 # Handoff — ShiftBeat
 
+## 2026-12-10 (mimo / MiMo Desktop) — Pin catch-up + U4 drift fix (v1.12.37 close-out)
+
+- **Gap since the 12-04 entry:** v1.12.32–1.12.36 landed across lanes (A2A conformance suite then superseded, 869-line dashboard/tooling recovery, batch-script sweep killing the `RESET_WORKSPACE.bat` blanket-taskkill + `full_sync.sh` push-masking landmines, portfolio branch reconciliation — zero stranded work, STRUCTURE.md STEP 3.3). Details are in CHANGELOG; this entry covers the 12-10 sync pass.
+- **U4 caught the previous pin sync's own miss** — v1.12.36 moved the AngelAgent gitlink to `2d4fb32` but left `8ebaa5d` claims in DEPLOY.md, docs/STATUS.md (×2) and docs/ANGELAGENT-PARITY.md. The checker catches its author again; all four fixed, STRUCTURE.md regenerated, U3+U4 green at close.
+- **AngelAgent pin advanced `2d4fb32` (v0.43.42) → `c3559bf` (v0.44.40)** per the standing bump-on-release rule. **VERIFY re-run live at the pin, not copied from their changelog: backend 117/117 + tests/ 141/141 = 258/258.** Their v0.43.x hardening line (tenant-scope P0, proxy-aware claim-gate fix, CSP/HSTS, self-hosted fonts, production audit 0 findings) and v0.44.x audit/tooling line (crawl surface + ?view= deep links, tool-invoke probe 23 contract checks, crud-success probe 24/24, dual-agent audit fixes, Store-wrapper parity) folded into STATUS/ANGELAGENT-PARITY prose.
+- **coreconsole pin HELD at `75e857e`** even though origin/main is at `6bcda03` (v0.14.45): the working tree's `dev.db` + `package-lock.json` modifications overlap the upstream delta (101 files) — checkout would fight local state that isn't this lane's to discard. Owner lane advances it (or says the local state is stale and it can be stashed-labeled).
+- **Suites at close:** a2a-extension **23/23** (run per-file — `node --test a2a-extension/test/` directory mode mis-resolves on this Node 22, same quirk as `tests/`), dashboard-onboarding 10/10, validate-hierarchy 6/6, U3/U4 green. AngelAgent's backend is zero-dependency (no `npm install` needed to verify in-submodule).
+- **Owner items unchanged:** first-client send (Dan Kennedy / brokerage), binder edition call (v5 file vs v4 prose — Robert), $1 Mercury test charge.
+
 ## 2026-12-04 (mimo / MiMo Desktop) — v1.12.31 docs sync + K4 live proof landed (v1.12.31 close-out)
 
 - **Caught up across harnesses** (HANDOFF/VERSION/CHANGELOG/TODO/ROADMAP/MEMORY, pi session tails, git log). Found: v1.12.31 code already committed (K4 pairing client + 4 hotfixes) but **docs still claimed 1.12.30** — closed that gap this cycle (VERSION/CHANGELOG/HANDOFF).

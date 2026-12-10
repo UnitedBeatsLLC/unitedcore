@@ -1,12 +1,12 @@
 # Structural Map — submodules, remotes, pinned commits
 
-> Auto-generated 2026-12-09 (Executive Protocol STEP 3.3). Regenerate after pin
+> Auto-generated 2026-12-10 (Executive Protocol STEP 3.3). Regenerate after pin
 > changes. The gitlink pin in the super-repo is the source of truth for what
 > ships; the working tree may run ahead between syncs.
 
 | Location | Remote | Pinned commit | Date | Head subject |
 |---|---|---|---|---|
-| `AngelAgent` | https://github.com/UnitedBeatsLLC/AngelAgent.git | `2d4fb32a95b4` | 2026-12-09 | release: v0.43.42 - self-hosted fonts; production audit spotless (0 fi |
+| `AngelAgent` | https://github.com/UnitedBeatsLLC/AngelAgent.git | `c3559bf` | 2026-12-09 | docs(todo): roadmap/todo updates (retention sweep, protocol #404) |
 | `AngelAgent/HyperNexus` | (nested under AngelAgent - HyperNexus kernel pin) | `fc7022b74429` | (see HyperNexus repo log) | shared kernel pin (convoy-lane coordinated) |
 | `coreconsole` | https://github.com/UnitedBeatsLLC/coreconsole.git | `75e857e0eb5c` | 2026-12-04 | feat(demo): rebuild demo-screenshots.mjs for real (self-contained CDP  |
 

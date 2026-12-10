@@ -1,5 +1,20 @@
 # Changelog — shiftbeat
 
+## 1.12.37 — 2026-12-10 (pin catch-up + U4 drift fix + protocol close-out)
+
+AngelAgent pin advanced `2d4fb32` (v0.43.42) → `c3559bf` (v0.44.40 — crawl
+surface, tool-invoke/crud-success probes, dual-agent audit fixes,
+Store-wrapper parity). VERIFY re-run green at the new pin: backend 117/117 +
+tests/ 141/141 = **258/258**. **U4 `pin-hygiene` caught 4 stale pin claims**
+(DEPLOY.md, docs/STATUS.md ×2, docs/ANGELAGENT-PARITY.md all still said
+`8ebaa5d` from before 1.12.36's gitlink move) — fixed and STRUCTURE.md
+regenerated; both checkers green. coreconsole pin **held** at `75e857e`:
+working tree (dev.db, package-lock.json) overlaps its upstream delta
+(`75e857e..6bcda03`, v0.14.45) — local state is not ours to discard; owner
+lane advances it. Local suites green: a2a-extension 23/23 (per-file runs;
+directory mode mis-resolves on Node 22), dashboard-onboarding 10/10,
+validate-hierarchy 6/6. HANDOFF.md caught up through the 12-05→12-10 gap.
+
 ## 1.12.36 — 2026-12-09 (structural map + AngelAgent pin sync)
 
 STRUCTURE.md generated (Executive Protocol STEP 3.3): submodule locations,

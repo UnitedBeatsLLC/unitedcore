@@ -1,5 +1,7 @@
 # Version
 
+**1.12.37** — 2026-12-10. **Pin catch-up + U4 drift fix + protocol close-out.** AngelAgent gitlink advanced `2d4fb32` (v0.43.42) → `c3559bf` (v0.44.40), VERIFY re-run green at pin (258/258). U4 caught 4 stale pin claims left by 1.12.36's pin sync (DEPLOY/STATUS/ANGELAGENT-PARITY still claimed `8ebaa5d`) — fixed, STRUCTURE.md regenerated. coreconsole pin HELD at `75e857e` (dirty tree overlaps upstream delta — not ours to blow away). Suites: a2a 23/23, dashboard onboarding 10/10, validator 6/6. See CHANGELOG.
+
 **1.12.36** — 2026-12-09. **Structural map + pin sync.** STRUCTURE.md generated (STEP 3.3); AngelAgent gitlink -> deployed v0.43.42. See CHANGELOG.
 
 **1.12.35** — 2026-12-08. **Batch-script validation sweep + portfolio branch reconciliation.** 80 root scripts swept: RESET_WORKSPACE rewritten surgical (was machine-scale taskkill), full_sync push-masking fixed, 0 secrets. Branch sweep: all product branches already integrated or redundant (superdawmcp empty-tree; HyperNexus lane branches = cherry-pick dupes of main, not merged per guardrail). See CHANGELOG.
