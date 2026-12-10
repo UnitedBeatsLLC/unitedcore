@@ -8,6 +8,8 @@
 // since docs may shorten SHAs).
 // Scope is deliberately narrow: current-state docs only (history files like
 // HANDOFF.md/CHANGELOG.md cite old pins on purpose and would false-positive).
+// TODO.md is mixed — open lines are current state, closed ones are history —
+// so resolved/struck lines are dropped before matching.
 // USAGE: node scripts/pin-hygiene.mjs   (exit 1 on drift)
 
 import { execSync } from "node:child_process";
@@ -21,6 +23,8 @@ const DOCS = [
 	"DEPLOY.md",
 	"docs/ANGELAGENT-PARITY.md",
 	"docs/STATUS.md",
+	"docs/AICRM-INTEGRATION.md",
+	"TODO.md",
 	"README.md",
 ];
 
@@ -48,7 +52,14 @@ let checked = 0;
 for (const doc of DOCS) {
 	const p = join(ROOT, doc);
 	if (!existsSync(p)) continue; // README may not exist; others are guarded by U3
-	const text = readFileSync(p, "utf8");
+	let text = readFileSync(p, "utf8");
+	if (doc === "TODO.md") {
+		// Resolved checkboxes and struck-through lines are history, not claims.
+		text = text
+			.split("\n")
+			.filter((l) => !/^\s*- \[x\]/.test(l) && !l.includes("~~"))
+			.join("\n");
+	}
 	for (const hit of text.matchAll(pinRe)) {
 		const [, name, sha] = hit;
 		const gitlink = gitlinks[name];

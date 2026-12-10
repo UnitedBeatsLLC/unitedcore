@@ -1,6 +1,6 @@
 # aicrm Integration — Owner Console for the Agentic Hierarchy
 
-**Submodule:** `aicrm/` → [RealEstateCRMLLC/aicrm](https://github.com/RealEstateCRMLLC/aicrm) @ `517b984` (the same pin RealEstateCRM carries), v0.13.1, Next.js 15 on port 3007. Init: `git submodule update --init aicrm`. Edit aicrm in its own repo; bump the pin here (AngelAgent rule applies to every submodule).
+**Submodule:** `coreconsole/` → [UnitedBeatsLLC/coreconsole](https://github.com/UnitedBeatsLLC/coreconsole) (repo renamed from RealEstateCRMLLC/aicrm; the app still ships as "aicrm") — current pin `coreconsole @ 75e857e` (v0.13.1), Next.js 15 on port 3007. Init: `git submodule update --init coreconsole`. Edit the app in its own repo; bump the pin here (AngelAgent rule applies to every submodule).
 
 ## Why aicrm is here
 

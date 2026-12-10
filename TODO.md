@@ -31,7 +31,7 @@
 
 ## Repo hygiene
 
-- [ ] Bump `AngelAgent` submodule pin whenever AngelAgent releases; keep `AngelAgent/HyperNexus` pin in AngelAgent's repo, not here. (Pin is currently fresh @ `8ebaa5d` = v0.42.2 two-connector + K4 their way, verified 94/94 2026-12-03 — enforce mechanically with `node scripts/pin-hygiene.mjs`. Note: `aicrm` working tree is dirty @ `e35871f` — another lane's in-flight work; committed pin stays `9fe5073` until they verify.)
+- [ ] Bump `AngelAgent` submodule pin whenever AngelAgent releases; keep `AngelAgent/HyperNexus` pin in AngelAgent's repo, not here. (Current pin `AngelAgent @ c3559bf` = v0.44.40, verified 258/258 2026-12-10 — enforce mechanically with `node scripts/pin-hygiene.mjs`. Note: `coreconsole` (repo renamed from aicrm; the app still ships as "aicrm" v0.13.1) is held at `coreconsole @ 75e857e` below origin/main (`6bcda03` = v0.14.45) — another lane's working tree carries in-flight changes (dev.db, package-lock.json) overlapping the upstream delta; that lane verifies and advances the pin.)
 - [x] Pilot contract template + onboarding runbook added: `agreements/pilot-msa.md` (Robert-review before external use) + `onboarding/pilot-onboarding-runbook.md` (delivery checklist, Shadow Week, acceptance test, rollback/offboarding).
 - [x] Delivery checklist + Shadow Week leave-behind template (P3) - shipped 2026-11-30: docs/SHADOW_WEEK_LEAVE_BEHIND.md + printable docs/assets/shadow-week-leave-behind.html (placeholders, sign-off line, adopted tagline).
 - [ ] Record each imported PDF's source thread/date + matching doc version in `docs/PRESENTATIONS.md`.

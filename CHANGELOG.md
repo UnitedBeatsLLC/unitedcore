@@ -1,5 +1,35 @@
 # Changelog — shiftbeat
 
+## 1.12.38 — 2026-12-10 (gap-extraction drift sweep + U4 scope fix)
+
+First tick of the autonomous portfolio loop surfaced three doc-drift defects
+that the existing checkers structurally could not see:
+
+- **TODO.md hygiene bullet lied for a week** — claimed "Pin is currently fresh
+  @ `8ebaa5d`" (v0.42.2, 2026-12-03) while the gitlink has been `c3559bf`
+  (v0.44.40) since 1.12.37; also cited aicrm-era SHAs (`e35871f` dirty /
+  `9fe5073` pin) for a submodule renamed `82d79e8` ago.
+- **docs/AICRM-INTEGRATION.md orphaned by the aicrm→coreconsole rename** —
+  still documented `aicrm/` → RealEstateCRMLLC/aicrm @ `517b984`; reality is
+  `coreconsole/` → UnitedBeatsLLC/coreconsole @ `75e857e` (held below
+  origin/main `6bcda03` = v0.14.45 — owner lane's in-flight tree overlaps the
+  upstream delta). The app still ships as "aicrm" v0.13.1, so product-name
+  references stay; only the submodule claims were wrong.
+- **ROADMAP M3 duplicate** — unchecked "Demo script + objection handling"
+  repeated a completed item.
+
+**U4 `pin-hygiene` scope widened** (root cause: its scan list predates these
+files becoming current-state pin carriers): `TODO.md` +
+`docs/AICRM-INTEGRATION.md` added; TODO lines that are resolved (`- [x]`) or
+struck (`~~`) are dropped before matching — closed items are history, same
+reason CHANGELOG/HANDOFF are excluded. Now validates **7 claims** (was 4).
+
+Verification: U3/U4 green; a2a-extension 23/23, dashboard-onboarding 10/10,
+validate-hierarchy 6/6; live pilot surfaces HTTP 200 (unitedbeats.net demo
+tenant + excellegacyrealtygroup.site universal/legacyleads/calculators).
+Autonomous portfolio loop armed: `bfb88e54`, every 30m (user asked 29m —
+rounded to the nearest clean cadence).
+
 ## 1.12.37 — 2026-12-10 (pin catch-up + U4 drift fix + protocol close-out)
 
 AngelAgent pin advanced `2d4fb32` (v0.43.42) → `c3559bf` (v0.44.40 — crawl

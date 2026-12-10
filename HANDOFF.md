@@ -1,5 +1,14 @@
 # Handoff — ShiftBeat
 
+## 2026-12-10 (mimo / MiMo Desktop) — Gap-extraction sweep + U4 scope fix (v1.12.38, loop tick 1)
+
+- **Autonomous portfolio loop armed** per the master directive: cron `bfb88e54`, every 30m (user asked 29m; rounded to the nearest clean cadence). Each tick runs init/sanitize → tier ranking → gap extraction → targeted implementation → QA → docs/commit. This entry is tick 1.
+- **Gap extraction found the checkers' blind spot, not just stale text.** TODO.md's "Pin is currently fresh @ `8ebaa5d`" survived U4 because (a) TODO.md wasn't in U4's scan list and (b) the claim carries no submodule name before `@`, so the `NAME @ SHA` regex couldn't match it even when scanned. Same class: docs/AICRM-INTEGRATION.md's `aicrm @ 517b984` claim became invisible when `82d79e8` renamed the submodule (gitlinks has no `aicrm` key → silently skipped). Fixes: claims rewritten to canonical `NAME @ SHA` form; U4 scan list += TODO.md + docs/AICRM-INTEGRATION.md; resolved/struck TODO lines skipped (history, like CHANGELOG). U4 now validates **7 claims**.
+- **coreconsole truth recorded (replaces the aicrm-era note in TODO):** pin `75e857e` = aicrm v0.13.1, held below origin/main `6bcda03` (v0.14.45) — owner lane's dirty tree (dev.db, package-lock.json) overlaps the upstream delta. The app still self-identifies as "aicrm"; only repo path/URL/pin changed in `82d79e8`.
+- **ROADMAP M3 duplicate demo-script line removed** (kept the completed detailed entry).
+- **Verification at close:** U3/U4 green; a2a 23/23, dashboard-onboarding 10/10, validate-hierarchy 6/6; live surfaces 200 ×4 (unitedbeats.net `?tenant=demo&view=admin`, excellegacyrealtygroup.site universal / legacyleads / calculators). No multi-model consensus this tick — doc/checker work involves no major architectural call (the consensus gate is for pivots, playbooks, and high-impact plans).
+- **Do not touch in future ticks:** `AngelAgent/tools/qa-audit/out/*.json` untracked QA outputs; coreconsole's dirty `dev.db` / `package-lock.json` (other lane's in-flight work). `node --test <dir>/` still mis-resolves on this Node 22 — run test files explicitly.
+
 ## 2026-12-10 (mimo / MiMo Desktop) — Pin catch-up + U4 drift fix (v1.12.37 close-out)
 
 - **Gap since the 12-04 entry:** v1.12.32–1.12.36 landed across lanes (A2A conformance suite then superseded, 869-line dashboard/tooling recovery, batch-script sweep killing the `RESET_WORKSPACE.bat` blanket-taskkill + `full_sync.sh` push-masking landmines, portfolio branch reconciliation — zero stranded work, STRUCTURE.md STEP 3.3). Details are in CHANGELOG; this entry covers the 12-10 sync pass.

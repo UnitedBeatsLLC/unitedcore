@@ -1,5 +1,7 @@
 # Version
 
+**1.12.38** — 2026-12-10. **Gap-extraction drift sweep + U4 scope fix.** Three stale-doc defects the checkers structurally could not see: TODO.md still claimed `8ebaa5d` (v0.42.2) as "currently fresh"; docs/AICRM-INTEGRATION.md still pointed at the pre-rename `aicrm/` → RealEstateCRMLLC @ `517b984` (repo is `coreconsole/` → UnitedBeatsLLC @ `75e857e` since `82d79e8`); ROADMAP M3 carried a duplicate unchecked demo-script line. U4 scan list widened to TODO.md + docs/AICRM-INTEGRATION.md (resolved/struck lines skipped as history) — now validates 7 pin claims. Suites green (a2a 23/23, dashboard 10/10, validator 6/6); live pilot surfaces 200 ×4. Autonomous portfolio loop armed (30m). See CHANGELOG.
+
 **1.12.37** — 2026-12-10. **Pin catch-up + U4 drift fix + protocol close-out.** AngelAgent gitlink advanced `2d4fb32` (v0.43.42) → `c3559bf` (v0.44.40), VERIFY re-run green at pin (258/258). U4 caught 4 stale pin claims left by 1.12.36's pin sync (DEPLOY/STATUS/ANGELAGENT-PARITY still claimed `8ebaa5d`) — fixed, STRUCTURE.md regenerated. coreconsole pin HELD at `75e857e` (dirty tree overlaps upstream delta — not ours to blow away). Suites: a2a 23/23, dashboard onboarding 10/10, validator 6/6. See CHANGELOG.
 
 **1.12.36** — 2026-12-09. **Structural map + pin sync.** STRUCTURE.md generated (STEP 3.3); AngelAgent gitlink -> deployed v0.43.42. See CHANGELOG.
