@@ -1,5 +1,52 @@
 # Changelog — shiftbeat
 
+## 1.12.41 — 2026-12-11 (PRESENTATIONS source register + QA leg close-out + sales-laptop checklist)
+
+Closes the U2 leftover TODO (source thread/date + matching doc version for every
+imported print asset) and records the remaining dual-agent QA legs from the
+v1.12.39 crawl.
+
+**`docs/PRESENTATIONS.md`** — one row per file in `docs/assets/`:
+
+- `pavement-binder-v5.pdf` — muse.ai UnitedBeats thread, Bobbi's Library
+  re-attached copy, orig 2026-11-25 / import 2026-11-30, matching doc version
+  **v5** (older STATUS prose said v4 — drift flagged, Robert's edition call).
+- `shiftbeat-print-pack-v4.pdf` — same capture, **v4** (older prose said v3).
+- `united-beats-print-packet-2026-11-25.pdf` — same capture, dated edition.
+- `shiftbeat-demo-printout.pdf` — same capture, **unversioned** (no vN in any
+  index — recorded honestly, not invented).
+- `shadow-week-leave-behind.html` — repo-authored 2026-11-30, source form.
+
+Explicit non-rows: standalone tier-sheet PDF **does not exist** (folded into
+Print Pack v4 p.4); `PROVENANCE.md` is the byte-level companion, not an asset.
+STATUS.md's stale "PDFs are not yet files in any repo" claim corrected (import
+completed 2026-11-30).
+
+**QA legs (v1.12.39 crawl remainder):**
+
+- **Local form exercise — green.** Throwaway headless Edge + local
+  `serve-dashboard` (own PID only). Root redirect confirmed live
+  (`/` → 302 → `/dashboard/index.html`, assets 200). `addRole` form filled with
+  `[QA-AUDIT-TEST]` payloads and submitted through the real `onsubmit` path
+  (localStorage-backed); layer appeared in the tree; cleanup removed the QA
+  keys (0 residual). `import.html` controls present; demo-seed button **not**
+  clicked (mutates). No live-tenant admin forms touched — conservative scope.
+- **Muse.ai parallel sweep — incomplete.** Prompt delivered to the existing
+  `muse.ai` tab (visible as `You:` at 1:03 PM; Input.insertText + Enter, no
+  tab create/close). No assistant reply in the poll window — the surface was
+  busy with a **pre-existing** unrelated task ("Sending the message to Gregory
+  Pelloni", left untouched). Recorded as incomplete rather than fabricated.
+- **Independent leak sweep — clean.** 6 live URLs (unitedbeats.net home + 2
+  demo views, excellegacyrealtygroup.site ×3): 0 localhost/127.0.0.1/file://
+  leaks in HTML, no ACAO on same-origin GETs, no Set-Cookie SameSite issues on
+  those responses. Local dashboard's localhost defaults (apiBase/aicrmBase,
+  HyperNexus health) are intentional ops fields, not public-surface leaks.
+
+**`docs/SALES-LAPTOP-CHECKLIST.md`** — ROADMAP "channel probes green on a clean
+machine" checklist authored (Edge CDP + HyperNexus REST + MCP stdio). Live
+run on an actual clean sales laptop is still Robert's pass; this is the
+mechanical checklist so that pass is one page, not a scavenger hunt.
+
 ## 1.12.40 — 2026-12-11 (serve-dashboard root-origin asset fix)
 
 The v1.12.39 dual-agent QA local smoke leg found one real minor defect:

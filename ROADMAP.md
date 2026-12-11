@@ -29,7 +29,7 @@ The demo must carry a real prospect end-to-end without mocks, silent fallbacks, 
 - [x] Seeded demo account (Dan Kennedy showcase) — **`hierarchy/demo-summit-realty.json` ships + is test-guarded** (Summit Realty Group: 5 roles/1 office, negotiation-floor + lead-response rules, referral lane with expiry, binary acceptance test embedded); anonymous read-only app access still open
 - [x] Demo script + objection handling (single workflow, fixed fee, binary acceptance, money-back) — **`docs/DEMO-SCRIPT.md`** (7-step walkthrough, sales-laptop checklist, break-glass honesty rules)
 - [x] Public showcase surface: **`dashboard/showcase.html`** — anonymous READ-ONLY Summit Realty view (org tree, canon rules, acceptance test, CTA; print-ready; zero state writes; XSS-safe DOM construction). Remaining: looping demo video + print binder run.
-- [ ] Channel probes green on a clean machine (Edge CDP + HyperNexus REST + MCP stdio) as a sales-laptop checklist
+- [ ] Channel probes green on a clean machine (Edge CDP + HyperNexus REST + MCP stdio) as a sales-laptop checklist — **checklist authored** 2026-12-11 (`docs/SALES-LAPTOP-CHECKLIST.md`); live run on an actual clean sales laptop still open (Robert)
 
 ## M4 — Multi-tenant production
 

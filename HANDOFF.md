@@ -1,5 +1,16 @@
 # Handoff — ShiftBeat
 
+## 2026-12-11 (mimo / MiMo Desktop) — PRESENTATIONS register + QA close-out (v1.12.41)
+
+- **U2 TODO closed:** `docs/PRESENTATIONS.md` now carries a source-thread/date + matching-doc-version row for every file in `docs/assets/`. Built from `docs/assets/PROVENANCE.md` + the 2026-11-30 muse.ai import record (muse.ai UnitedBeats thread, Bobbi's Library re-attached copies, originals 2026-11-25). Honest unknowns preserved: demo printout is unversioned (no vN anywhere), there is no standalone tier-sheet PDF, binder edition (v5 file vs v4 prose) is still Robert's call. STATUS.md stale "not yet files in any repo" claim fixed.
+- **QA legs closed:**
+  - Local form exercise **green** (throwaway headless Edge, own PID only): `/` redirect live, addRole `[QA-AUDIT-TEST]` fill+submit through the real onsubmit path, cleanup 0 residual. Live admin forms deliberately not touched.
+  - Muse.ai parallel sweep **incomplete**: prompt delivered to the existing tab (Input.insertText + Enter) and visible as `You:`; no reply because that surface was busy with a **pre-existing** "Sending the message to Gregory Pelloni" task — left untouched. Do not treat this as a product defect; it is an unmet parallel-QA leg.
+  - Independent leak sweep **clean**: 6 live URLs, 0 localhost/file:// leaks, no CORS/SameSite findings on those GETs. Local dashboard localhost fields are intentional ops defaults.
+- **`docs/SALES-LAPTOP-CHECKLIST.md`** authored for the ROADMAP "channel probes on a clean machine" item (Edge CDP + HyperNexus REST + MCP stdio + local dashboard). Live run on an actual clean sales laptop is still Robert's pass.
+- **Do not touch:** `AngelAgent/tools/qa-audit/out/*.json`; coreconsole dirty `dev.db` / `package-lock.json`. coreconsole pin held at `75e857e`. Temp QA scripts (`tmp-*.mjs`) are scratch and not committed.
+- **Verification at close:** U3/U4 green, a2a 23/23, dashboard-onboarding 10/10, validate-hierarchy 6/6.
+
 ## 2026-12-11 (mimo / MiMo Desktop) — Dashboard root-origin asset fix (v1.12.40)
 
 - **QA defect found and fixed:** `scripts/serve-dashboard.mjs` served `dashboard/index.html` at `/`, so the page's relative refs (`styles.css`, `app.js`) 404'd at root. `/` now 302-redirects to `/dashboard/index.html`. Re-smoke clean: redirect + all five `/dashboard/*` assets 200. This was the one real blocking-ish local defect from the v1.12.39 dual-agent QA smoke; production routes stayed clean.

@@ -53,7 +53,7 @@ Execution playbook: [onboarding/pilot-onboarding-runbook.md](../onboarding/pilot
 
 ## Sales & print assets
 
-Canonical inventory is umbrella `docs/PRESENTATIONS.md` (sibling `unitedbeats` repo on the fleet machine — not part of this clone). **The PDFs still live only in Bobbi's muse.ai Library — they are not yet files in any repo.** Text-canonical versions live in this repo's `docs/`; PDFs are renderings, not sources.
+Canonical inventory is umbrella `docs/PRESENTATIONS.md` (sibling `unitedbeats` repo on the fleet machine — not part of this clone). **PDFs were imported into `docs/assets/` on 2026-11-30** (Muse lane via CDP blob capture of Bobbi's re-attached muse.ai Library copies; bytes verified). In-repo source register: [docs/PRESENTATIONS.md](PRESENTATIONS.md). Text-canonical versions live in this repo's `docs/`; PDFs are renderings, not sources.
 
 ### What to print (the binder)
 
@@ -64,9 +64,9 @@ Full provenance (title → source → date → bytes): [docs/assets/PROVENANCE.m
 3. **Shadow Week leave-behind ×5** — print from `docs/assets/shadow-week-leave-behind.html`, one per print-map slot.
 4. Supporting (print only if needed at the meeting): Print Pack v4 (12 pp, incl. demo/second-meeting playbook), United Beats print packet (2026-11-25 edition, office set).
 
-### Open TODO on assets
+### Assets TODO
 
-Import the PDFs into `shiftbeat/docs/assets/` from Bobbi's muse.ai Library (source = the muse.ai UnitedBeats thread), then record each file path + source date here. Blocked 2026-11-27: muse.ai browser session was logged out (see TODO).
+~~Import the PDFs into `shiftbeat/docs/assets/` from Bobbi's muse.ai Library~~ — **DONE 2026-11-30.** Source thread/date + matching doc version recorded in [docs/PRESENTATIONS.md](PRESENTATIONS.md) (2026-12-11). Remaining owner call: binder edition (v5 file vs v4 prose).
 
 ## Open decisions — Robert (or Robert/Lum) only
 
