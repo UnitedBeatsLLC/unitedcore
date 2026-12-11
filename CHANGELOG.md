@@ -1,5 +1,49 @@
 # Changelog — shiftbeat
 
+## 1.12.39 — 2026-12-10 (U5 dry-run harness: unmocked Day-0→Day-14, 20/20)
+
+Consensus row 6 (`docs/ai/planning/CONSENSUS_PLAN.md`) asked for the unmocked
+Excel Legacy Day-0→Day-14 dry-run: provision → employee flow-rule approval →
+console decision → aicrm audit no-chat-leak → teardown, with a written
+breakage list. The preflight (`scripts/dry-run-preflight.mjs`) only proved the
+surfaces were UP; this release ships the lifecycle harness itself.
+
+**`scripts/u5-dryrun.mjs`** boots the real AngelAgent backend in-process
+(throwaway `ANGELAGENT_DB`, `PORT=0` ephemeral bind — never fights the user's
+:4173 demo) and drives every leg through the real HTTP API. No stubs.
+
+Legs (day-staged, all green, **written breakage list empty**):
+
+- **D0 provision** — `POST /api/tenants/provision` with a synthetic Excel
+  Legacy-shaped hierarchy → 3 roles + 3 agents, every agent tenant-attributed
+  (no `default` drift), heartbeat prewarm reported (warm accepted, notice
+  rejected-visibly by the send-time flow-rule gate), cross-tenant audit
+  isolation clean against the seeded `demo` tenant.
+- **D1 employee flow-rule approval** — flow-rule PUT without
+  `notifyEmployees=true` refused with 400 (the gate is live); with it, the
+  change is stored and `flow_rules.updated` audit row carries
+  `shownToEmployees: true`. Employee session (role=followup) requests
+  `message.send` → pending **send**-class approval; `record.delete` is denied
+  by the role allowlist (fail-closed).
+- **D2 console decision** — `POST /api/approvals/:id/decide` on both paths:
+  approved + denied, each landing an `approval.approved` / `approval.denied`
+  audit row under the right tenant.
+- **D14 no-chat-leak + teardown** — employee chat carries a unique sentinel;
+  the employee's own view sees it (privacy positive), the owner cross-user
+  read returns `messages: []` / `employee-private`, and the sentinel is absent
+  from every surface the aicrm/owner console reads (audit, approvals,
+  aggregates, tasks, flow-rules, sessions) and from raw audit rows. The
+  operator export legitimately contains employee chat (backup, not a leak
+  boundary) and is recorded as informational. Teardown refuses a missing
+  `confirm=<tenantId>`, the cascade sweeps sessions/messages/approvals/audit
+  (plus agents/secureMessages/nonces), and the R-3 contract holds: torn-down
+  tenant resolves to **clean 404** on both `/api/audit` and `/api/tenant`, with
+  a `tenant.deleted` tombstone retained (deletion reconstructable).
+
+Scope note (stated in the harness output so nobody over-reads it): the tenant
+is synthetic and the LLM provider is `mock` (no live key in a dry run); every
+gate, audit row, privacy boundary and cascade is production code.
+
 ## 1.12.38 — 2026-12-10 (gap-extraction drift sweep + U4 scope fix)
 
 First tick of the autonomous portfolio loop surfaced three doc-drift defects

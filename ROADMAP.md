@@ -12,7 +12,7 @@ The demo must carry a real prospect end-to-end without mocks, silent fallbacks, 
 - [x] Honest health (probe card, unmasked MCP fallback) — v1.12.8/v1.12.9
 - [x] Pin advance + lock (AngelAgent v0.32.0) + fresh-clone reproducibility contract — v1.12.9
 - [x] Served origins (`scripts/serve-dashboard.mjs`); `file://` demoted to demo-only — v1.12.9
-- [x] **U5 dry-run harness**: preflight shipped (`scripts/dry-run-preflight.mjs`); **superseded in substance by tenant-zero ACCEPTED 7/7** at the platform level (AngelAgent v0.36.0, "United Beats living on the platform") — console/audit hardening continues under M2
+- [x] **U5 dry-run harness**: preflight shipped (`scripts/dry-run-preflight.mjs`, 7/7 live probes) **and** the full unmocked Day-0→Day-14 lifecycle harness (`scripts/u5-dryrun.mjs`, v1.12.39 — 20/20 legs green, written breakage list empty: provision → flow-rule approval → console decision → no-chat-leak sweep → teardown + clean-404 contract). Platform-level tenant-zero ACCEPTED 7/7 (AngelAgent v0.36.0) already stood; the console/audit no-leak legs that continued under M2 are now proven live
 - [ ] One-page pilot order form signed (retargeted per Robert ground truth: Dan Kennedy demo + brokerage prospects; Hank/Excel Legacy off the pipeline)
 - [ ] HyperNexus MCP stdio transport fix (cross-lane) + dashboard probe green
 
