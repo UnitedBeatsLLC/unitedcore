@@ -1,6 +1,6 @@
 # Handoff — ShiftBeat
 
-## 2026-12-10 (mimo / MiMo Desktop) — U5 dry-run harness landed (v1.12.39)
+## 2026-12-11 (mimo / MiMo Desktop) — U5 dry-run harness landed (v1.12.39)
 
 - **`scripts/u5-dryrun.mjs` closes consensus row 6** (CONSENSUS_PLAN): the unmocked Excel Legacy Day-0→Day-14 dry-run — provision hierarchy → employee flow-rule approval → console decision → aicrm audit no-chat-leak → teardown — with a written breakage list. **20/20 legs green, breakage list empty.** Residual scope after the platform-level tenant-zero ACCEPTED 7/7 (AngelAgent v0.36.0) was the console/audit hardening piece; this harness proves it live (the no-leak legs are exactly that).
 - **How to re-run:** `node scripts/u5-dryrun.mjs` (`--json` for machine output; exit 1 on any broken leg). Boots the real AngelAgent backend in-process on a throwaway DB with `PORT=0` — daemon-safe (server closed in the same process), never binds :4173. No install needed (AngelAgent backend is zero-dep). Skips nothing: it needs the submodule checked out at the pin (`AngelAgent @ c3559bf`).

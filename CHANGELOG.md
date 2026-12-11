@@ -1,6 +1,6 @@
 # Changelog — shiftbeat
 
-## 1.12.39 — 2026-12-10 (U5 dry-run harness: unmocked Day-0→Day-14, 20/20)
+## 1.12.39 — 2026-12-11 (U5 dry-run harness: unmocked Day-0→Day-14, 20/20)
 
 Consensus row 6 (`docs/ai/planning/CONSENSUS_PLAN.md`) asked for the unmocked
 Excel Legacy Day-0→Day-14 dry-run: provision → employee flow-rule approval →
