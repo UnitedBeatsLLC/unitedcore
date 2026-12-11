@@ -1,5 +1,33 @@
 # Changelog — shiftbeat
 
+## 1.12.40 — 2026-12-11 (serve-dashboard root-origin asset fix)
+
+The v1.12.39 dual-agent QA local smoke leg found one real minor defect:
+`scripts/serve-dashboard.mjs` special-cased `/` by serving
+`dashboard/index.html` at the root URL. The page's relative asset refs
+(`styles.css`, `app.js`) then resolved to `/styles.css` and `/app.js` and 404'd.
+The canonical `/dashboard/index.html` entry was always fine — only the root
+entry was broken.
+
+**Fix:** `/` (and the empty pathname) now 302-redirects to
+`/dashboard/index.html`, so relative refs resolve under `/dashboard/` as
+intended. Path-traversal guard and MIME map unchanged.
+
+**Re-smoke** (ephemeral `PORT` env, kill only the PID we spawned — never sweep
+port owners):
+
+- `/` → **302** `location: /dashboard/index.html`
+- `/dashboard/index.html` → 200 `text/html`
+- `/dashboard/styles.css` → 200 `text/css`
+- `/dashboard/app.js` → 200 `text/javascript`
+- `/dashboard/import.html`, `/dashboard/showcase.html` → 200
+- `/styles.css`, `/app.js` → 404 (correct — those paths are not the asset home)
+
+Scope note: this is a local-dev static server used to give the dashboard a real
+`http://` origin (consensus 2026-12-01: `file://` / `Origin: null` is an
+anti-pattern). Production surfaces on unitedbeats.net / excellegacyrealtygroup.site
+were already clean in the same QA pass (11 routes, 0 blocking defects).
+
 ## 1.12.39 — 2026-12-11 (U5 dry-run harness: unmocked Day-0→Day-14, 20/20)
 
 Consensus row 6 (`docs/ai/planning/CONSENSUS_PLAN.md`) asked for the unmocked

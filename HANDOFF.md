@@ -1,5 +1,13 @@
 # Handoff — ShiftBeat
 
+## 2026-12-11 (mimo / MiMo Desktop) — Dashboard root-origin asset fix (v1.12.40)
+
+- **QA defect found and fixed:** `scripts/serve-dashboard.mjs` served `dashboard/index.html` at `/`, so the page's relative refs (`styles.css`, `app.js`) 404'd at root. `/` now 302-redirects to `/dashboard/index.html`. Re-smoke clean: redirect + all five `/dashboard/*` assets 200. This was the one real blocking-ish local defect from the v1.12.39 dual-agent QA smoke; production routes stayed clean.
+- **Daemon doctrine reminder (from this tick's own miss, restated for the next operator):** start the static server with `PORT=<n>` env — argv `--port` is ignored — and kill **only the PID you spawned**. A prior probe mistook a foreign listener on :8765 for ours and cleaned it up by port-owner PID; that rule is "never sweep a port owner you didn't spawn." Known services checked intact afterward (HyperNexus 7778/7779, Omnifeed 3001, Bobcoin 5174).
+- **Re-run:** `PORT=8799 node scripts/serve-dashboard.mjs` then open `http://localhost:8799/` (lands on `/dashboard/index.html` with assets intact).
+- **Do not touch:** `AngelAgent/tools/qa-audit/out/*.json`; coreconsole dirty `dev.db` / `package-lock.json`. coreconsole pin held at `75e857e`.
+- **Verification at close:** U3 green (VERSION 1.12.40 in CHANGELOG), U4 green, a2a 23/23, dashboard-onboarding 10/10, validate-hierarchy 6/6.
+
 ## 2026-12-11 (mimo / MiMo Desktop) — U5 dry-run harness landed (v1.12.39)
 
 - **`scripts/u5-dryrun.mjs` closes consensus row 6** (CONSENSUS_PLAN): the unmocked Excel Legacy Day-0→Day-14 dry-run — provision hierarchy → employee flow-rule approval → console decision → aicrm audit no-chat-leak → teardown — with a written breakage list. **20/20 legs green, breakage list empty.** Residual scope after the platform-level tenant-zero ACCEPTED 7/7 (AngelAgent v0.36.0) was the console/audit hardening piece; this harness proves it live (the no-leak legs are exactly that).

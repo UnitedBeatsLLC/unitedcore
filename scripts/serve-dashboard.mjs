@@ -28,9 +28,13 @@ const MIME = {
 createServer(async (req, res) => {
 	try {
 		const rel = decodeURIComponent(new URL(req.url, "http://x").pathname);
-		const file = normalize(
-			join(ROOT, rel === "/" ? "dashboard/index.html" : rel),
-		);
+		// Redirect "/" to the canonical path so relative asset refs (styles.css,
+		// app.js) resolve under /dashboard/ instead of 404ing at the root.
+		if (rel === "/" || rel === "") {
+			res.writeHead(302, { location: "/dashboard/index.html" });
+			return res.end();
+		}
+		const file = normalize(join(ROOT, rel));
 		if (!file.startsWith(ROOT + sep) && file !== ROOT) {
 			res.writeHead(403);
 			return res.end("forbidden");
