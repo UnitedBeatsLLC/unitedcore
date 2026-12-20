@@ -1,12 +1,13 @@
 # Builder Prompt
 
 > **Provenance.** This repo carries the canonical builder prompt (bob prompt #1),
-> as directed by Robert (Dec 18, 2026). The canonical text is **prompts.txt**
-> (13,170 bytes, SHA-256 eadb1ac0258f0b376a914ef4eb6907750c9671f63719e8f0fcd9b472d3c14e04)
-> — the current canonical edition, adopted by Robert on Dec 18, 2026 ("adopt
-> new prompt"), superseding the 10,181-byte first edition of the same day. It
-> is placed verbatim in the slot below; the same text sits in this repo's root
-> as `prompts.txt`, the standard file.
+> as directed by Robert (Dec 18, 2026). The canonical text is **prompt-cycle.txt**
+> (13,446 bytes, LF, SHA-256 33c2adec2c05d3bdb87b05061deee4af519aa06ceed6b3f7d92422ca3f9f2340)
+> — builder prompt v3, adopted by Robert on Dec 18, 2026 (FINAL ruling, 22:41,
+> "One UI by Default"), superseding both the v2 "Always-Show" edition and the
+> 10,181-byte first edition of the same day. `prompt-cycle.txt` is the only
+> byte-exact canonical source; `prompts.txt` is the standard CRLF mirror
+> (13,546 bytes). The v3 text is placed verbatim in the slot below.
 
 ## BASE PROMPT SLOT — BOB PROMPT #1
 
