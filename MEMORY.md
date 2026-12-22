@@ -34,6 +34,21 @@
 - Single source: `VERSION.md`; `CHANGELOG.md` mirrors; commit messages carry the version string. Never hardcode versions in app logic.
 - Business-state changes must update `docs/STATUS.md` in the same commit; disputed facts get a verify-block until Robert/Bobbi rule.
 
+## Standing directives (Robert, via main chat, Dec 22, 2026)
+
+**Cache-cheap continuation rule** (relaxes Dec 20 no-blanket-dev-cycles hold, warm-cache continuation only):
+1. Continue projects when cache makes development progress cheap — when context is warm (loaded project state, files already read, warm prompt/context cache), KEEP GOING past a natural cycle stopping point and take the cheap progress rather than idling the cache away.
+2. If a cycle would NOT be cheap (cold context, no cache advantage) — PAUSE less-critical projects for now.
+3. Exception: a less-critical project already primed (warm cache, state loaded, mid-thread) whose continuation is very cheap keeps running; do not pause it mid-prime just because it is less-critical.
+
+**Boundaries that do NOT move**: no sends, billing, credentials, or irreversible actions without Robert's word; big changes still go to Robert via main; push + deploy to prod on passing tests stays as ruled Dec 21.
+
+**Robert's cut list — FINAL CLASSIFICATION (Dec 22, superseding earlier amendments)**: ESSENTIAL — all 12 running tabs run regardless: hypernexus, hyperharness, bg, fwber, realestatecrm, unitedcore, unitedbeats, angelagent, aicrm, bible2, hyperporno, sitcom. LESS-CRITICAL: none currently. The cache rule's pause half has no live targets; it remains standing guidance for any future classification Robert makes. PAUSED (stay paused regardless) — atlas-engine, omniaudio, omnimesh, omniinput, bobmarks, bobsgame-native-bridge, chamber-law, basilisk-iii. The lane's stand-down watcher is retired — no tab is stopped under the cache rule.
+
+**unitedcore is ESSENTIAL** — continue as normal.
+
+**Promotion & copy directive (Robert, Dec 22, 2026)**: (1) CONTINUE DEVELOPMENT OF ALL — keep developing; do not stall waiting for a fresh go. (2) KEEP PROMOTING — promotion of properties across all channels continues inside standing outreach rules (honest live offers, prices visible, no spam, suppression lists and caps respected; sends to NEW recipients and anything billing/credential/irreversible still gate on Robert's word). (3) KEEP COPY CURRENT — copy on app websites and property pages must reflect latest verified status; when status changes, update copy in the same pass; never let public copy claim more than the verified state. Not a resume order for the 8 paused tabs.
+
 ## Windows node_modules native-binary corruption — diagnosis & repair (2026-12-05)
 
 Symptom: tests fail with `ERR_MODULE_NOT_FOUND` on paths that "should" exist (e.g. `vite/dist/node/chunks/config.js`), or `Cannot find module .../index.node` / empty Error at `bundleAndLoadConfigFile`. Root cause class: node_modules entries have package METADATA (README/package.json) but the native/real payload (`.node`, `.exe`, dist chunks) is missing — interrupted installs. Complication: `npm install` cannot repair it here because npm's TLS stack fails against the registry (`ERR_SSL_TLSV1_ALERT_PROTOCOL_VERSION`, 4 retries) while curl reaches the same registry fine.
